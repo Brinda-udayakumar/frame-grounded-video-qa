@@ -1,0 +1,132 @@
+[
+ {
+  "start": 0.0,
+  "end": 226.84,
+  "text": "All right, I think we can circle back and get started here. So I'm Ava, and welcome to Lecture 2 of Success 191. And we're going to focus today in this talk on sequence modeling, which is a very, very powerful and general paradigm that has become super relevant today, especially with the onset of these very powerful language models. And so just about an hour ago, Alexander introduced us to this idea of neural networks and built the intuition about neural networks from the bottom up. And we focused specifically on these class of models known as feed-forward models and so when we turn our attention to applying neural networks to sequential processing and sequential modeling of data we'll see how this modeling paradigm requires a different way of thinking right because we now have data that's resolved in time and we'll go through similarly to build up the intuition and the modeling framework step by step from the ground up. So with that, we're going to start again with a very intuitive example, which as you'll see throughout the course is kind of one of our things that we really hold very near and dear in terms of building up intuition about these concepts. So to do that, let's start with this very simple example where I've given you an image of a ball in a 2D space here, and I'm going to ask you, okay, can you predict where it will go next? Without any prior information about the ball's history, anything that you say is going to be a guess on its next position, a guess, a random proposal about where the ball is going to travel to. However, if in addition to the current location of the ball, I were to give you a sequence of information back in time and ask you to use this in context to now predict where the ball is going to travel to next, the problem now becomes much easier. And I think we can all agree on what's the most likely next path or trajectory of the ball in this problem. So this is really the core idea behind many sequence modeling problems, where we have this data that's resolved in time or can be modeled as a sequence of information and we want to make a prediction about the state of the system. And so beyond that simple example, sequential data, as Alexander mentioned, is truly all around us, right? As I'm speaking and I'm projecting these audio waveforms, that is a sequence that can be split up into a series of chunks of sound waves. Similarly, with text, we can think about breaking that text up into a sequence of individual characters or individual words. And beyond these examples, sequential data is really, really all around us, from medical signals to financial time series, like modeling the stock market, to biology and chemistry and the life sciences and thinking about biological sequences and modalities, to patterns of movement, to videos, to weather. All around us, there are these problems that can be thought of from a sequential modeling perspective. And so that gives us a concrete notion of how we can bring this idea of sequence modeling to the real world. But what are some tasks that we now could think about training neural networks to facilitate in this context? In lecture one, we talked about the simple example of classification binary"
+ },
+ {
+  "start": 226.84,
+  "end": 246.3,
+  "text": "classification yes or no will I pass this class given a student as input produce a 0 1 prediction about pass versus fail we can also do similar classification type problems or tasks with sequences right we can think about taking a body of text"
+ },
+ {
+  "start": 246.3,
+  "end": 252.12,
+  "text": "let's say a tweet and assigning a emotion or a sentiment as a class label"
+ },
+ {
+  "start": 252.12,
+  "end": 259.2,
+  "text": "to that text on the other hand we could go rather from sequence to one output we"
+ },
+ {
+  "start": 259.2,
+  "end": 264.84,
+  "text": "could have one input and produce a sequence of output so say in the image"
+ },
+ {
+  "start": 264.84,
+  "end": 269.82,
+  "text": "captioning world or the vision language world where given an image we want to"
+ },
+ {
+  "start": 269.82,
+  "end": 406.3,
+  "text": "Transcription by CastingWords input and produce a sequence of output. So say in the image captioning world or the vision language world, where given an image, we want to train a neural network to produce text describing the content of that image. That also falls into this paradigm of sequence modeling. And also we can think about many inputs going to many outputs. So if you want to translate text or audio from one language to another, we have to do this transformation of learning a function to map English text to, let's say, text in Mandarin. So these are some three examples of core types of modeling tasks we can bring to the sequence sequence modeling world and so today we're going to think about these types of problems and we're going to build up intuition about how we can actually define different types of neural network architectures to tackle the unique features of these types of sequence modeling problems. And so the first core part of this lecture is going to be around this idea of building neurons that have a notion of recurrence that allows them to process time resolved or sequential data one step at a time. And I think this topic is something that when I was first learning machine learning and deep learning was something I myself had a struggle to wrap my head around and so what we've tried to do with this next block of content is really build a fundamental intuition about how this concept works building from the ground, and connecting back to what Alexander introduced with feed-forward models to actually build up that intuition effectively. So to do that, let's first go back to the perceptron, right, our building block of neural networks, and go step by step to the sequence modeling world. When we looked at the perceptron, we had this kind of diagram, this function where we have a set of inputs. Let's call them x1 through xm. And we have an individual perceptron unit that takes these inputs, multiplies each of them by a weight, applies a non-linearity,"
+ },
+ {
+  "start": 406.3,
+  "end": 408.1,
+  "text": "a non-linear activation function"
+ },
+ {
+  "start": 408.1,
+  "end": 411.48,
+  "text": "to produce an output y hat."
+ },
+ {
+  "start": 411.48,
+  "end": 414.62,
+  "text": "And so we saw that we can have multiple inputs"
+ },
+ {
+  "start": 414.62,
+  "end": 417.42,
+  "text": "going in to this perceptron,"
+ },
+ {
+  "start": 417.42,
+  "end": 421.52,
+  "text": "and you can think of these as inputs at a particular time."
+ },
+ {
+  "start": 421.52,
+  "end": 423.7,
+  "text": "We also saw how we can stack"
+ },
+ {
+  "start": 423.7,
+  "end": 547.96,
+  "text": "these individual perceptrons together to build out a layer of a neural network. And so what you're seeing here is that extension, right? Where in green, we have this layer of individual perceptrons where we can map multidimensional input to a multidimensional output. But so far, even though we have a have a multi-dimensional input does this have a notion of time steps or of sequence no not yet and so to get there let's take this diagram and collapse it down and simplify it a bit so all I'm showing you here is that inner layer of the stack of perceptrons collapsed into this layer-wise block, right, shown here in green. And our inputs are going to be x of t, x at some time step t, and they're going to be fed into this layer and producing an output y hat. But we're still just considering the input at a particular time step and we're denoting that by the marker little t this is nothing different than what we saw in the first lecture right we're just beginning to get this this notion that this is processing information from just one time step now let's's flip this on its side. So we've just rotated this 90 degrees, input vector going into the layer, getting our output vector. What if we had this sequential data over time? And let's say we took our same feedforward model and tried to apply it time step by time step over and over again. If we did that, we would see something like this, where at time step zero, we take our input, pass it through our neural network layer, produce an output y hat. We did this at time step one, do the same thing, pass in the input, produce an output at time step two, so on."
+ },
+ {
+  "start": 548.8,
+  "end": 560.64,
+  "text": "And even if we did this time step to time step, we'd be applying our neural network function to the inputs and predicting outputs, but still they're not connected at all, right?"
+ },
+ {
+  "start": 560.7,
+  "end": 562.38,
+  "text": "These time steps are isolated."
+ },
+ {
+  "start": 563.0,
+  "end": 586.62,
+  "text": "We're just treating X of zero at time step zero, X of 1 at time step 1, so on and so forth. But really, the core thing with sequential data is that there is some relation between the inputs at time step t to the inputs at time step t minus 1, t minus 2, and so on and so forth, just like the example with the"
+ },
+ {
+  "start": 586.62,
+  "end": 629.14,
+  "text": "ball. If we treat the time steps in isolation, we have no information about the past trajectory of the ball. But if we connect the time steps together, then we can use that past history to make a better prediction about the current state or the future state. and so this to to this a little more, what that is saying is that the predicted output at a later time step, say t equals 2, should depend somehow on the inputs at the prior time steps, say x of 1, x of 0. And so we want a way to preserve this information and carry it forward"
+ },
+ {
+  "start": 629.14,
+  "end": 884.32,
+  "text": "to make predictions at later time steps. And the idea behind doing this is to link and relate the network's computations at the particular time step to the past history of the prior time steps. So let's try by doing exactly that. What this diagram is now showing is by connecting these outputs and the states at these past time steps, we're linking the computation of the network across time. Specifically, we can introduce this notion of an internal state of the network. And we're going to denote this using the variable h, where this is going to be actually maintained by the neural network itself and pass on time step to time step. So we get this idea of of sort of memory of this internal state of the neural network that's going to depend not only on the past computations but also the input at that time step. What this means very concretely is when the network makes a prediction at time step t, that's going to be a function of not only the input at that time step, but also the past memory or the state that's captured in this variable of state h of t minus one. So that past memory. And you can see that concretely in this example in the middle where prediction at time step one depends on input at time step one as well as the past state. And so this is this core idea of what we think of as recurrence, meaning simply how can we link in just one network right the network is not you know we're not creating new networks per time step it's still one network but we're connecting the information from the past computations to the predictions at a particular time step and so because this output this prediction is a function of both the current input and the past memory, we describe these neural networks via this recurrence relation. And so you can show this on the left here, where we have this notion of a cycle, this looping, which shows that H of T is being recurrently provided to the network at these different time steps to make the predictions. And on the right, we just see that kind of rolled out over these time steps. It's in a way, to me, it's a clearer visualization of what is actually going on. And so this core idea of maintaining an internal state, H of T, updating it per individual time steps, and using that to inform the predicted output, is the core intuitive idea behind a very large class of neural networks called recurrent neural networks, or RNNs. And this is really the key to understanding these frameworks of RNNs. So we're going to continue to build up from this foundation to gain more and more understanding about the behavior of these neural networks. So let's formalize this a bit more. As we saw, this core idea is to maintain the internal state, update it at each time step as the sequence is processed dynamically. And so the way we do this is via this recurrence relation, which defines how that update actually occurs per unit time. Now, making this more concrete, this notion of this cell state, H of T, is going to be a function parametrized by a set of weights, just like with forward networks, just like with any network we're going to see throughout this course, right? we always define these updates according to these learnable sets of weights,"
+ },
+ {
+  "start": 886.48,
+  "end": 895.44,
+  "text": "and that state update depends on the current input and the prior state from the prior time step right cell state is a function"
+ },
+ {
+  "start": 896.16,
+  "end": 902.32,
+  "text": "defined by a set of weights w that depends on the input and the old state"
+ },
+ {
+  "start": 903.2,
+  "end": 1187.64,
+  "text": "and with an rnn type model we use that same function and set of parameters at every time step. And when we actually train the model, as we'll see, those weights get updated per training step. So another way to get more intuition from this is also to look at an example in pseudocode. So let's go through that, through the algorithm for the state update of these state-based models, and get a better sense of how these networks work. So we start by initializing the state to something, let's say 0, 0, 0, 0. And our prediction here is going to look at text. Text we break it up into a sequence of words and our task is to predict the next word in the sentence so we take our input sentence and we take our initialized rnn with its initialized state and then we iterate time step by time step, word by word in that sentence, and call a function of the RNN to generate a prediction and update the hidden state per word, right, per time step. And at the end, once we've stepped through all the words so far in the sentence, we can get a prediction for the next word by taking the output of the RNN at that last time step, right? So this is really a core idea behind this idea of next word prediction. One way to approach it is by going step by step, word by word, through a sentence and predicting the, and learning this relation kind of recursively over time so as we kind of saw right with an RNN we need to update both the state and predict an output so to take this to the last level of concrete concreteness and and bring a little bit math into this, our relationship here is we're given this input vector, we first update the hidden state, and we're going to apply a function to do this. To break this down, it maybe looks a little intimidating at first with multiple variables here, multiple weights, but it's really very similar to the neural net operations that we saw in lecture one that Alexander introduced. Just like before, we have multiplications by weight matrices, right? Sets of weights that are applied to both the past hidden state and the input, and we take those, sum them together, and apply a nonlinear activation function right that's the tanh hyperbolic tangent function here and that gives our hidden state update and to do the output prediction we take a another weight matrix and transform the hidden state and predict the output and importantly right these three sets of weight matrices are learned. We start them. We initialize them. And over the course of the training of the RNN, we update the parameters of these weight matrices through gradient descent and the similar algorithms of training the neural network that we saw in lecture one 1. So putting this all together, right, how does this come together? We have our RNN with this recurrent loop-like relation, and we saw that we can unroll this step-by-step across these time steps and visualize the RNN that way. When we do that, we break it down from time step 0 to time step 1, so on and so forth, all the way up to time step T, whatever the length of the input is. And across all these steps, we're making these predictions at these individual time steps. We can make the weight matrices explicit, showing the weight matrix that maps input to the hidden state, the hidden state weight matrix, as well as the output. And we reuse these same matrices at every time step. When we make a forward pass, a call through the model to actually generate the prediction, because we're generating predictions at each time step, that means we can compute a loss at each individual time step. And we can sum them together to get an overall loss that gives us the whole predictive loss over the entire sequence."
+ },
+ {
+  "start": 1187.74,
+  "end": 1190.14,
+  "text": "So that gives us a broken down way"
+ },
+ {
+  "start": 1190.24,
+  "end": 1194.18,
+  "text": "of how this RNN forward pass, a call to the model,"
+ },
+ {
+  "start": 1194.28,
+  "end": 1198.08,
+  "text": "actually occurs in practice."
+ },
+ {
+  "start": 1198.18,
+  "end": 1200.0,
+  "text": "We can go through."
+ }
+]

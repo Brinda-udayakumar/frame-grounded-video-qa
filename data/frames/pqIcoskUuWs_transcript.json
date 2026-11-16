@@ -1,0 +1,127 @@
+[
+ {
+  "start": 0.0,
+  "end": 485.94,
+  "text": "Hi everybody, welcome back to Introduction to Deep Learning, day two. Today we're going to be talking about a part of intelligence that I think most of us probably take extremely for granted, and that's the sense of sight. So sight and vision, these are one of the most important human senses, and most of us rely on vision every single day, right? It's everything from navigating the physical world, locomoting, manipulating the physical world, to just even recognizing other objects, other humans, other objects, and so on. Now, what is vision, right? Vision is to know what is where by looking, right? But in reality, actually, vision is so much more than just recognizing an image or recognizing what's in an image. It's actually about understanding the dynamics of your scene, of your environment as well. So take the scene, for example. We can build computer vision systems that can identify objects in the scene, of course, right? So identify, for example, that we have cars, that we have people, but actually vision, true vision, is more about just identifying these objects. It's actually about understanding that, okay, the two cars on the left are not actually the same, right? The car that's on the road is likely stopped, and it stopped for a causal reason. It stopped because there are pedestrians about to cross the road, but it will probably move again in the near future, whereas the car in the far left is probably stationary, right, it's probably parked on the side of the road. Even though these are two cars, they behave very differently. And immediately when you see this picture, all of this information kind of floods in. And it goes, obviously, even more detailed. The longer you look at this picture, the more details that come, and you can actually identify not just what's in the image, but the causal relationships between everything that are actually guiding and driving all of the behaviors that happen through this scene so deep learning is really bringing forward this new wave of understanding all of this in deep rich information in a very rich environment right in a very rich computer vision system right these are these are algorithms that you've probably seen a lot in the press, in the media. This expands from everything from robotics to mobile computing, biology, healthcare, medicine, autonomous driving, you know, accessibility, and so on. There's so many different applications of vision because, quite honestly, we as humans rely on vision so much in our daily lives as well, right? Deep learning has really taken, from the beginning, a lot of really recognition-style approaches to computer vision, right? Not focusing as much on the behaviors and focusing much more on the classification, the recognition. This really started primarily in a lot of industrial applications with facial detection systems. Facial detection first, and then facial recognition second. Detection is just detecting a face, recognizing it, goes one layer beyond it to actually relate that face to a particular person or identity. Another common example that you've probably seen a lot is self-driving cars. Understanding what is around a self-driving car to be able to navigate its environment. Here's an example of a self-driving car that we actually built in this building it actually lives right downstairs a couple floors below where you're sitting and this was built as part of a MIT Toyota collaboration and it's it's a radically different type of self-driving car but it actually relates to today's lecture because it is driven entirely using a single end-to-end computer vision system. There's no mapping in this car. So in some sense it actually behaves much more like a human would drive because humans also don't rely on HD maps. We only drive based off of our two eyes and also based off of a low dimensional map, not a high dimensional map. Low dimensional map being something like Google Maps or something like that on your phone. And of course, all these other applications that we'll see throughout the lecture today, healthcare, medicine, diagnosing different types of diseases directly from x-ray scans or other medical imaging scans. Now, I started this lecture by actually saying we take a lot of this for granted, right? And I really think that's true, right? And for a computer vision system, we probably need to also go back to the foundations to understand how all of this is represented to a computer, right? Because computers don't have eyes, right? And they actually don't see in color space, they see in numbers, right? So what does an image look like to a computer well to a computer images are also just numbers right and suppose we have a picture of Abraham Lincoln like you see here this picture is nothing more than just a matrix a 2d matrix of numbers we can represent this looking across the rows and the columns every cell in this matrix is just a single value and that value could correspond in this example to the brightness of that cell brightness ranging from zero to one with one being the most bright now this is a very simplistic representation but it's actually extremely powerful right it covers already the full space of all grayscale images and if we wanted to cover the space of colored images as well, we would simply extend this to not be a single two-dimensional matrix, but now a two-dimensional matrix times three, because we have three primary colors, red, green, blue. And if we mix those together, each one of which is a one-dimensional 2D matrix, then we can have a colored image represented to a computer. So to a computer, grayscale images are nothing more than just 2D images or 2D matrices. And RGB images are nothing more than three-dimensional matrices, where the third dimension is exactly size three. Now, two common types of machine learning algorithms for computer vision tasks are, like we saw in yesterday's class, in both lectures, regression and classification. Let's start with the classification example to start with computer vision, because it's much simpler, right? So let's say on the left-hand side, we have this image, and it's represented presented as a matrix that you can see in the middle. And our task is that we want to identify or recognize who is in this image. Right. So it's a classification task is ultimately going from this input of two dimensional space into a one dimensional vector of fixed size. And we define the fixed size based off of known categories, known people that we may want to recognize. So we may want to classify this person into one of four categories in this example, Lincoln, Washington, Jefferson, or Obama. And given these unstructured pixel inputs in grayscale on the left-hand side, can a machine learning model identify which of these four classes it belongs to right so in order to identify these images obviously our pipeline needs to be able to tell what is unique and differentiated about each one of these four categories right so let's let's consider that in a bit more detail right how does it actually do this in order to detect what's relevant in a whole, we first need to detect what's relevant at these feature levels, right? What are the patterns that make up each of these different categories? So for each type of president, what are the features on their face that make up this person and differentiate it from each other person in that category? So for example, this is a very common theme that you'll see out through today, is that classification is simply done by detecting these lower level features and then composing them together in order to detect and classify the higher level groups. So for example, if you wanted to detect faces, you as a human might start by detecting eyes, noses, ears. If you see those things in an image, you're probably looking at"
+ },
+ {
+  "start": 485.94,
+  "end": 645.94,
+  "text": "something like a face. Likewise, if you're looking for cars, you may look for lower level features like wheels, license plates, headlights, et cetera. Same thing for houses, doors, windows, steps are the building blocks of those things. And you can decompose those even further, right? In order to detect a door, you may be looking for a rectangle with four corners. Now, one way to solve this problem is to leverage the knowledge about a particular field. So like I just said, if you want to detect houses, you as humans, you know what a house looks like, so you can decompose that knowledge of what houses look like into the underlying lower level features. So you could use your own knowledge to say the domain knowledge of what houses look like, I'm going to define these lower-level features. And then you could basically build a classification pipeline to first detect those lower-level features and then thereby detect the higher-level structures across them. But of course, there's a big problem with this approach is that humans are very, we take a lot of this for granted again, like I said. So even detecting or knowing what to look for in, let's say, a house is a really hard problem for us to define. And in fact, there are so many different variations amongst houses that defining what makes up a house is actually really hard, right? So there are viewpoint variations, there are illumination variations that change the color of the scene, size variations, etc. So many both intra-class variations, variations within the class, as well as across different types of classes, as well that you want to make sure that you cover the entire space. So ultimately, this problem really turns into more of a problem of saying, how can you identify those lower level features that are truly representative across the full space of a particular class, while still being differentiated across those features from other classes as well? So even though our pipeline could use features that we as humans pre-define or manually define, this is where this task really starts to break down for human level recognition because we as humans are just not very good at clearly defining what those lower level features should be. And this is, again, due to the incredibly diverse variability of different types of images. So the question really is, how can we do better than this? And the answer is that we want a way to both extract those features, but simultaneously learn what the good features even should be that we should be looking for in an image. Now, we can use a neural network-based approach for this"
+ },
+ {
+  "start": 645.94,
+  "end": 649.06,
+  "text": "and learn directly from data this hierarchy."
+ },
+ {
+  "start": 649.06,
+  "end": 650.5,
+  "text": "And we saw some of these examples"
+ },
+ {
+  "start": 650.5,
+  "end": 653.2,
+  "text": "yesterday in the class already, is"
+ },
+ {
+  "start": 653.2,
+  "end": 656.02,
+  "text": "that we want to build this hierarchy of features"
+ },
+ {
+  "start": 656.02,
+  "end": 658.3,
+  "text": "where the hierarchy is learned through the depth"
+ },
+ {
+  "start": 658.3,
+  "end": 660.4,
+  "text": "of our layers in our neural network,"
+ },
+ {
+  "start": 660.4,
+  "end": 662.82,
+  "text": "with every layer kind of identifying something"
+ },
+ {
+  "start": 662.82,
+  "end": 665.72,
+  "text": "key from the image and basically doing sub-classification"
+ },
+ {
+  "start": 665.72,
+  "end": 669.94,
+  "text": "problems as we go deeper and deeper into the model."
+ },
+ {
+  "start": 669.94,
+  "end": 1006.56,
+  "text": "I just want to say thank you so much for joining us today. with every layer kind of identifying something key from the image and basically doing sub classification problems as we go deeper and deeper into the model and neural networks allow us to do exactly this they allow us to learn visual features and from visual data what the underlying patterns of that data are so if you observe a lot of houses for example you show a neural network a lot of houses it should be able to uncover what are the core underlying very, very low level features that exist across all houses, and then build those up and compose them into higher level features. And again, this is nothing new. We saw exactly the same paradigm in lecture one using fully connected networks. And then we saw the same paradigm again using recurrent and sequence model networks in lecture two. Now, I wanna pose this as a problem now for lecture three, because in lecture one, we did learn about the fully connected paradigm, and you can have these multiple hidden layers going from a one-dimensional input on the left-hand side to a one-dimensional output on the right-hand side. On the right-hand side, the one-dimensional output could be a classification output. But the problem we should focus on is more the input, right? The input here is a one-dimensional input. And let's say we wanted to use what we learned in lecture one now for image classification as well. Well, what that would mean is that we have a two-dimensional image that we need to feed into our one-dimensional input of our neural network. How would we do this? Well, the way that people have done this is that they flatten the image. So you take your two-dimensional image, you squash it, and you put it in one dimension, and immediately you kill all of the spatial information amongst your image. But it's OK. You have still a lot of of information still there and the hope is that you know can your network still learn it just by observing a lot of those flattened one two-dimensional images but hopefully you can appreciate that just by doing this one operation even though in theory this could be learned with a one-dimensional network you've really killed or you've lobotomized so much of the learning capacity of this model just by flattening this input, right? Before you've even started anything with your neural network, you've really handicapped the model. And furthermore, you also have a ton of parameters in this network. So think, for example, just a 100 by 100 pixel image. That's 10,000 dimensional 1D vector that you'll get flattened to. That means your input dimension is already 10,000 dimensions, again, before you even start your neural network. And these fully connected layers are fully connected, which means that you have 10,000 to your hidden layer. So your first matrix multiply is already 10,000 by something, right? Some big number again, right? This will really, again, blow up the number of parameters in your model. It's not an efficient way at all, and it's not feasible in practice to operate like this. So instead, we ask ourselves, right? What are the more structured ways that we can learn features that are also a bit more closely aligned to how we as humans operate in this two-dimensional space as well? And really, it comes down to we want to be able to leverage spatial information. We want to leverage the spatial structure in images. We don't want to throw it out before we even start the learning process. Now, to do this, let's not flatten our image into 1D. Let's keep it in a two-dimensional spatial image array of pixel values. And then one way that we could use the spatial structure inherent in the image is simply to represent or to connect not every pixel in our entire image to every neuron in the hidden layer in the next layer but to connect only a patch of pixels in the image to the next neuron in the hidden layer right so because we're only operating at a small patch we're encouraging now spatial connectivity spatial relationships because we're only looking at a small receptive field in the in the image. But at the same time, we're also preserving a lot of efficiency, because now we're not forcing the network to look at everything. We're only looking at one small patch and being focused on that local patch. So notice here how the region of interest on the input layer influences this one neuron in the hidden layer here. This neuron has no influence from anything else in the rest of the image. Now, of course, to define connections across the rest of the image, because we don't want to look only at that one point, at that one point in the image, we want to look at the entire image. We can extend this by just doing this patch-based approach, not just for one patch in the image, but for all patches patches in the image so we basically slide this patch across the image and now we can see how the hidden layer and every neuron in the hidden layer relates to a single patch in the input layer but each one is kind of locally receiving information from a patch on the input side, right. In this way, we have solved this problem of taking into account spatial information, right, because now we do look and we preserve the spatial information within each patch, but we also can enforce or maintain some efficiency in the model as well, because now we're not learning a bunch of fully connected layers. We're really focusing at each patch level independently. And we can basically now also say we want to learn a feature, like what is a feature from each patch? We can now say, we can try to define what that would look like with this paradigm as well. So let's look at this in a bit more detail"
+ },
+ {
+  "start": 1006.56,
+  "end": 1007.64,
+  "text": "on how we could look at this"
+ },
+ {
+  "start": 1007.64,
+  "end": 1010.04,
+  "text": "from a feature learning perspective like we saw earlier."
+ },
+ {
+  "start": 1010.82,
+  "end": 1013.78,
+  "text": "So in practice, this operation that I just described to you,"
+ },
+ {
+  "start": 1013.96,
+  "end": 1017.32,
+  "text": "this patch-based operation where we look at every patch"
+ },
+ {
+  "start": 1017.32,
+  "end": 1019.52,
+  "text": "as opposed to the entire image,"
+ },
+ {
+  "start": 1019.84,
+  "end": 1020.8,
+  "text": "this is called a convolution,"
+ },
+ {
+  "start": 1021.08,
+  "end": 1023.7,
+  "text": "basically sliding these patches across the image."
+ },
+ {
+  "start": 1024.38,
+  "end": 1186.12,
+  "text": "We'll think of this first at a high level, right? Suppose we have this 4x4 filter that you see here, right, in red. This is a filter, I'll call it, because it is going to operate on the input side. And it just means that it is represented. This filter is defined, not just represented, it is defined by 14 numbers, right? It's defined by 14 numbers on the input image, the pixels. It's also defined by 14 numbers right it's defined by 14 numbers on the input image the pixels it's also defined by 14 more numbers which are the weights of the filter right so we actually have just like we saw in the previous lectures we have the inputs to a neuron we also have for every input we have a weight so we have here four by four inputs and also four byby-four weights that define that filter. Those four-by-four weights will undergo the same operation that we saw in lectures yesterday. They will be element-wise multiplied by the inputs, adding a bias, applying a non-linearity. The only difference is that now we just do this repeatedly across the entire input. And that's exactly how to think of convolutions at a high level. Instead of learning these filters across the entire flattened one-dimensional image, we're going to focus on smaller filters, apply the same equation that we saw yesterday, matrix multiply, add a bias, and apply a non-linearity, but just slide it across every time. And you're probably wondering now, you know, the connection between these 16 numbers and the features, the high-level features that we were talking about before, right? So we were talking about we want to detect features in these images, right? Think of things like doors for detecting houses. But how do these features, you know know relate to the 16 numbers that these kernels or these filters are learning let's make this a bit more concrete in this example so suppose we want to classify an X if this was an image we want to classify if this is an image of an X the letter X right and for simplicity let's only consider images that are either black or white. I'll define a black pixel with negative one, white pixel with positive one. And to classify, we can already see that, okay, this is clearly not possible by simply just doing an equality between the left and the right images because both of these are images of Xs, but they're clearly very different if you just look at their equality, right? So we need to be able to do this in a more feature-based approach. Okay, so instead of looking at the entire image, let's take what we just learned. Let's look at this patch by patch. And every patch, let's look for different features. So for example, we'll look for one patch that is this diagonal in this orientation, right? This 45-degree diagonal in this orientation. This is the green patch."
+ },
+ {
+  "start": 1186.12,
+  "end": 1189.64,
+  "text": "We'll see if we can match this green patch on both sides."
+ },
+ {
+  "start": 1189.64,
+  "end": 1192.24,
+  "text": "And yes, we can see this patch on both sides."
+ },
+ {
+  "start": 1192.24,
+  "end": 1195.42,
+  "text": "We also look for a crossing feature."
+ },
+ {
+  "start": 1195.42,
+  "end": 1198.78,
+  "text": "And this we can also see on both sides, the orange patch."
+ },
+ {
+  "start": 1198.78,
+  "end": 1200.0,
+  "text": "And again, finally, we look"
+ }
+]

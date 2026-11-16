@@ -1,0 +1,427 @@
+[
+ {
+  "start": 0.0,
+  "end": 29.0,
+  "text": "Okay. Let me get started for today. So for today, first of all, I'm going to spend a few minutes talking about a couple more neural net concepts, including actually a couple of the concepts that turn up in assignment two. Um, um, then the bulk of today is then going to be"
+ },
+ {
+  "start": 29.0,
+  "end": 33.64,
+  "text": "moving on to introducing what are language models."
+ },
+ {
+  "start": 33.64,
+  "end": 37.76,
+  "text": "Um, and then after introducing language models,"
+ },
+ {
+  "start": 37.76,
+  "end": 39.34,
+  "text": "we're going to, um,"
+ },
+ {
+  "start": 39.34,
+  "end": 42.0,
+  "text": "introduce a new kind of neural network,"
+ },
+ {
+  "start": 42.0,
+  "end": 44.7,
+  "text": "which is one way to build language models,"
+ },
+ {
+  "start": 44.7,
+  "end": 47.12,
+  "text": "which is recurrent neural networks."
+ },
+ {
+  "start": 47.12,
+  "end": 49.92,
+  "text": "Um, they're important thing to know about,"
+ },
+ {
+  "start": 49.92,
+  "end": 65.52,
+  "text": "And I'll see you next time. a new kind of neural network which is one way to build language models, which is recurrent neural networks. They're important thing to know about and we use them in assignment three, but they're certainly not the only way to build language models. In fact, probably a lot of you already know that there's this other kind of neural network called transformers, and we'll get onto those after we've done recurrent neural nets."
+ },
+ {
+  "start": 66.36,
+  "end": 71.64,
+  "text": "Talk a bit about problems with recurrent neural networks and well if I have time I'll get on to the"
+ },
+ {
+  "start": 72.46,
+  "end": 79.68,
+  "text": "recap. Before getting into the content of the class, I thought I could just spend a minute on giving you the stats of who is in"
+ },
+ {
+  "start": 80.5,
+  "end": 82.5,
+  "text": "CS224N."
+ },
+ {
+  "start": 82.88,
+  "end": 146.84,
+  "text": "Who's in CS224N kind of looks like the pie charts they show in CS106A these days. Um, except more grad students, I guess. Um, so the four big groups are the computer science undergrads, the computer science grads, um, the undeclared undergraduates, and the, um, NDO grads. So this is a large portion of the SCPD students though some of them are in the computer science grads. So that makes up about 60% of the audience and if you're not in one of those four big groups you're in the other 40% and everybody is somewhere so there are lots of other interesting groups down here so. So the bright orange down here, that's where the math and physics PhDs are. Up here, I mean, interestingly, we now have more statistics grad students than there are synthesis undergrads. It didn't used to be that way around in NLP classes. And one you know, one of my favorite groups, the little"
+ },
+ {
+  "start": 146.84,
+  "end": 154.62,
+  "text": "magenta group down here, these are the humanities undergrads. Yay, humanities undergrads."
+ },
+ {
+  "start": 156.08,
+  "end": 162.64,
+  "text": "In terms of years, it breaks down like this. First year grad students are the biggest group,"
+ },
+ {
+  "start": 162.64,
+  "end": 169.46,
+  "text": "tons of juniors and seniors, and a couple of brave frosh. Are there any brave frosh here today?"
+ },
+ {
+  "start": 165.18,
+  "end": 167.64,
+  "text": "You know what I'm saying? um, first-year grad students are the biggest group, tons of juniors and seniors, and a couple of brave frosh."
+ },
+ {
+  "start": 167.64,
+  "end": 169.8,
+  "text": "Are any brave frosh here today?"
+ },
+ {
+  "start": 169.8,
+  "end": 174.84,
+  "text": "Yeah. Um, okay."
+ },
+ {
+  "start": 174.84,
+  "end": 177.0,
+  "text": "Um, welcome. Yeah."
+ },
+ {
+  "start": 177.0,
+  "end": 181.26,
+  "text": "So, um, modern neural networks,"
+ },
+ {
+  "start": 181.26,
+  "end": 185.9,
+  "text": "especially language models, are enormous."
+ },
+ {
+  "start": 185.9,
+  "end": 346.12,
+  "text": "Um, this chart's sort of out of date because it only goes up to 2022, but it's sort of actually hard to make an accurate chart for 2024, because in the last couple of years, um, the biggest language model makers have in general stopped saying how large their language models are in terms of parameters. But at any rate, they're clearly huge models which have over 100 billion parameters. And so large and then deep in terms of very many layers, neural nets, are a cornerstone of modern NLP systems. We're going to be pretty quickly working our way up to look at those kind of deep models. But I just sort of, for starting off with something simpler, I did just wanna kind of key you in for a few minutes into a little bit of history, right? Um, so, um, the last time neural nets were popular was in the 80s and 90s, and that was when people worked out the back propagation algorithm. Jeff Hinton and colleagues made famous the back propagation algorithm that we've looked at. And that allowed the training of neural nets with hidden layers. Um, and so, but in those days, pretty much all the neural nets with hidden layers that were trained, were trained with one hidden layer. You had the input, the hidden layer, and the output, and that's all that there was. And the reason for that was for a very, very long time, people couldn't really get things to work with more hidden layers. So that only started to change in the resurgence of what often got called deep learning. But anyway, back to neural nets, started around 2006. And this was one of the influential papers at the time, Greedy Layer-Wise Training of Deep Neural Networks by Yoshua Bengio and colleagues. And so right at the beginning of that paper, they observed the problem. However, until recently, it was believed too difficult to train deep multi-layer neural networks. Empirically, deep networks were generally found to be not better, and often worse, than neural networks with one or two hidden layers. Jerry Tesoro was actually a faculty member who worked very early on autonomous driving with neural networks. As this is a negative result, there's not been much report in the machine learning literature."
+ },
+ {
+  "start": 346.12,
+  "end": 351.34,
+  "text": "So that really, although people had neural networks and"
+ },
+ {
+  "start": 351.34,
+  "end": 355.72,
+  "text": "back propagation and recurrent neural networks we're going to talk about today,"
+ },
+ {
+  "start": 355.72,
+  "end": 360.0,
+  "text": "that for a very long period of time,"
+ },
+ {
+  "start": 360.0,
+  "end": 361.96,
+  "text": "15 years or so,"
+ },
+ {
+  "start": 361.96,
+  "end": 366.2,
+  "text": "things seemed completely stuck in that you couldn't,"
+ },
+ {
+  "start": 366.2,
+  "end": 369.98,
+  "text": "although in theory it seemed like deep neural networks should be promising,"
+ },
+ {
+  "start": 369.98,
+  "end": 373.64,
+  "text": "in practice, um, they didn't work."
+ },
+ {
+  "start": 373.64,
+  "end": 378.62,
+  "text": "And so, it really then took some new developments that happened in"
+ },
+ {
+  "start": 378.62,
+  "end": 383.98,
+  "text": "the late 2000s decade and then more profoundly in the 2010s decade,"
+ },
+ {
+  "start": 383.98,
+  "end": 390.22,
+  "text": "to actually figure out how we could have deep neural networks that actually"
+ },
+ {
+  "start": 390.22,
+  "end": 391.22,
+  "text": "work"
+ },
+ {
+  "start": 391.22,
+  "end": 392.22,
+  "text": "together."
+ },
+ {
+  "start": 392.22,
+  "end": 393.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 393.22,
+  "end": 394.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 394.22,
+  "end": 395.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 395.22,
+  "end": 396.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 396.22,
+  "end": 397.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 397.22,
+  "end": 398.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 398.22,
+  "end": 399.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 399.22,
+  "end": 400.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 400.22,
+  "end": 401.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 401.22,
+  "end": 402.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 402.22,
+  "end": 403.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 403.22,
+  "end": 404.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 404.22,
+  "end": 405.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 405.22,
+  "end": 406.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 406.22,
+  "end": 407.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 407.22,
+  "end": 408.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 408.22,
+  "end": 409.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 409.22,
+  "end": 410.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 410.22,
+  "end": 411.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 411.22,
+  "end": 412.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 412.22,
+  "end": 413.22,
+  "text": "Thank you."
+ },
+ {
+  "start": 413.22,
+  "end": 407.24,
+  "text": "Thank you. Thank you. Thank you. And I mean, I think, you know... about some of those things in this class and coming up with classes."
+ },
+ {
+  "start": 407.24,
+  "end": 411.56,
+  "text": "And I mean, I think the tendency when you see"
+ },
+ {
+  "start": 411.56,
+  "end": 415.8,
+  "text": "the things that got neural networks to work much better,"
+ },
+ {
+  "start": 415.8,
+  "end": 422.78,
+  "text": "like the natural reaction is to sort of shrug and be"
+ },
+ {
+  "start": 422.78,
+  "end": 426.62,
+  "text": "underwhelmed and think is this all there is to it?"
+ },
+ {
+  "start": 426.62,
+  "end": 429.92,
+  "text": "This doesn't exactly seem like difficult science."
+ },
+ {
+  "start": 429.92,
+  "end": 926.5,
+  "text": "I'll see you next time. is to sort of shrug and be underwhelmed and think, oh, is this all there is to it? This doesn't exactly seem like difficult science. And in some sense, that's true. There are fairly little introductions of new ideas and tweaks of things. But nevertheless, a handful of little ideas and tweaks of things turn things around from a field that was sort of stuck for 15 years going nowhere and which nearly everyone had abandoned because of that to suddenly turning around and there being the ability to train these deeper neural networks which then behaved amazingly better as machine learning systems than other things that had preceded them and dominated for the intervening time. So, that took a lot of time. So, what are these things? One of them, which you can greet with a bit of a yawn in some sense, is doing better regularization of neural nets. So regularization is the idea that beyond just having a loss that we want to minimize in terms of describing the data, we want to in some other ways manipulate what parameters we learn so that our models work better. And so, normally we have some more complex loss function that does some regularization. The most common way of doing this is what's called L2 loss, where you add on this parameters squared term at the end. And this regularization says, it'd be kind of good to find a model with small parameter weights. So you should be finding the smallest parameter weights that will explain your data well. And there's a lot you can say about regularization, these kind of losses. They get talked about a lot more in other classes, um, like CS229 machine learning. And so, um, I'm not gonna say very much about it. This isn't a machine learning theory class. Um, but I do just wanna sort of, um, put in one note that's very relevant to what's happened in recent neural networks work. So the classic view of regularization was we needed this regularization to prevent our networks from overfitting, meaning that they would do a very good job at modeling the training data, but then they would generalize badly to new data that was shown. And so the picture that you got shown was this, that as you train on some training data, your error necessarily goes down. However, after some point you start learning specific properties of things that happen to turn up in those training examples and that you're learning things that are only good for the training examples, and so they won't generalize well to different pieces of data you see at test time. So, if you have a separate validation set or a final test set, you would- and you've traced out the error or loss on that validation or test set that after some point it would start to go up again. This is a quirk in my bad PowerPoint, it's just meant to go up. And the fact that it goes up is then you have over-fit your training data. And making the parameters numerically small is meant to lessen the extent to which you over-fit on your training data. This is not a picture that modern neural network people believe at all. Instead, the picture has changed like this. We don't believe that overfitting exists anymore, but what we are concerned about is models that will generalize well to different data. Um, so that when we train, you know, so in classical statistics, the idea that you could train billions of parameters like large neural nets now have, um, would be seen as ridiculous because you could not possibly estimate those parameters well, um, and so you just have all of this noisy mess. But what's actually been found is that, yeah, it's true you can't estimate the numbers well, but what you get is a kind of an interesting averaging function from all these myriad numbers and if you do it right, what happens is as you go on training, that for a while it might look like you're starting to overfit. But if you keep on training in a huge network, not only will your training loss continue to go down very infinitesimally, but your validation loss will go down as well. And so, on huge networks these days, we train our models so that they overfit to the training data almost completely, right? So that if you train a huge network now on a training set, you can essentially train them to get zero loss, you know, maybe it's 0.0000007 loss or something, but you can train them to get zero loss because you've got such rich models you can perfectly fit, memorize the entire training set. Now classically that would have been seen as a disaster because you've over fit the training data. With modern large neural networks, it's not seen as a disaster because providing you've done regularization well, that your model will also generalize well to different data. However, the flip side of that is normally this kind of L2 regularization or similar ones, like L1 regularization, aren't strong enough regularization to achieve that effect. And so neural network people have turned to other methods of regularization of which everyone's favorite is dropout. So this is one of the things that's on the assignment. And at this point, I should or something, because the way dropout is done, the way dropout is presented here is sort of the original formulation. The way dropout is presented on the assignment is the way it's now normally done in deep learning packages. So there are a couple of details that vary a bit, and let me just present the main idea here, and, um, not worry too much about the details of the math. So, the idea of dropout is at training time, um, every time you are doing a piece of training with an example, what you're going to do is inside the middle layers of the neural network, you're just going to throw away some of the inputs. And so technically, the way you do this is you have a random mask that you sample each time of zeros and ones. You do a Hadamard product of that with the data, so some of the data items go to zero, and you have different masks each time. So, for the next, um, thing, you know, I've now masked out, um, something different this time. And so, you're just sort of randomly throwing away the inputs. And the effect of this is that you're training the model that it has to be robust and work well and make as much use of every input as it can. It can't decide that it can be extremely reliant on, you know, component 17 of the vector because sometimes it's just going to randomly disappear. So, if there are other features that you could use instead"
+ },
+ {
+  "start": 926.5,
+  "end": 929.04,
+  "text": "that would let you work out what to do next,"
+ },
+ {
+  "start": 929.04,
+  "end": 932.58,
+  "text": "you should also know how to make use of those features."
+ },
+ {
+  "start": 932.58,
+  "end": 936.06,
+  "text": "So at training time, you randomly delete things."
+ },
+ {
+  "start": 936.06,
+  "end": 938.74,
+  "text": "At test time, sort of for efficiency,"
+ },
+ {
+  "start": 938.74,
+  "end": 942.68,
+  "text": "but also quality of the answer, you don't delete anything."
+ },
+ {
+  "start": 942.68,
+  "end": 944.32,
+  "text": "You keep all of your weights,"
+ },
+ {
+  "start": 944.32,
+  "end": 966.1,
+  "text": "but you just rescale things to make up for the fact that you used to be dropping things. Okay. So, what- there are several ways that you can think of explaining this. One motivation that's often given is that this prevents feature co-adaptation. So, rather than a model being able to learn"
+ },
+ {
+  "start": 966.1,
+  "end": 968.94,
+  "text": "complex functions of feature 7,"
+ },
+ {
+  "start": 968.94,
+  "end": 971.72,
+  "text": "8, and 11 can help me predict this,"
+ },
+ {
+  "start": 971.72,
+  "end": 974.8,
+  "text": "it knows that some of the features might be missing."
+ },
+ {
+  "start": 974.8,
+  "end": 979.44,
+  "text": "So, it has to sort of make use of things in a more flexible way."
+ },
+ {
+  "start": 979.44,
+  "end": 983.5,
+  "text": "Another way of thinking of it is that there's been a lot of work on"
+ },
+ {
+  "start": 983.5,
+  "end": 1125.64,
+  "text": "model ensembles where you can sort of mix together different models and improve your results. If you're training with dropout, it's kind of like you're training with a huge model ensemble because you're training with the ensemble of the power set, the exponential number of every possible dropout of features all at once, and that gives you a very good model. So there are different ways of thinking about it. I mean if you've seen naive Bayes and logistic regression models before, you know, I kind of think a nice way to think of it is that it gives us sort of a middle ground between the two because for naive Bayes models, you're weighting each feature independently, just based on the data statistics, doesn't matter what other features are there. In a logistic regression, weights are set in the context of all the other features, and with dropout, you're somewhere in between. You're seeing the weights in the context of some of the other features, but different ones will disappear at different times. But, you know, following work that was done at Stanford by Stefan Varga and others, generally these days people regard dropout as a form of feature-dependent regularization, and he shows some theoretical results as to why to think of it that way. Okay, I think we've implicitly seen this one. But vectorization is the idea, no four loops always use vectors, matrices, and tensors, right? The entire success and speed of deep learning works from the fact that we can do things with vectors matrices and tensors. So you know if you're writing for loops in any language but especially in Python things run really slowly. If you can do things with vectors and matrices even on CPU things run at least an order of magnitude faster and well what everyone really wants to move to doing in deep learning is running things on GPUs or sometimes now neural processing units and then you're getting you know two three orders of magnitude of speed up so do always think about I should be doing things with vectors and matrices. If I'm writing a for loop for"
+ },
+ {
+  "start": 1125.64,
+  "end": 1129.5,
+  "text": "anything that isn't some very superficial bit of input processing,"
+ },
+ {
+  "start": 1129.5,
+  "end": 1132.84,
+  "text": "I've almost certainly made a mistake and I should be working"
+ },
+ {
+  "start": 1132.84,
+  "end": 1137.5,
+  "text": "out how to do things with vectors and matrices."
+ },
+ {
+  "start": 1137.5,
+  "end": 1139.92,
+  "text": "And that's kind of things like dropout."
+ },
+ {
+  "start": 1139.92,
+  "end": 1142.32,
+  "text": "You don't want to write a for loop that"
+ },
+ {
+  "start": 1142.32,
+  "end": 1186.5,
+  "text": "goes through all the positions and set some of them to zero. You want to be sort of using a vector operation with your mask. Um, two more I think. Um, parameter initialization. I mean, this one might not be obvious, but when we start training our neural networks, in almost all cases, it's vital that we initialize the parameters of our matrices to some random numbers. And the reason for this is if we just start with the, if we just start with our matrices all zero or some other constant,"
+ },
+ {
+  "start": 1186.5,
+  "end": 1192.04,
+  "text": "normally the case is that we have, um, symmetry."
+ },
+ {
+  "start": 1192.04,
+  "end": 1197.32,
+  "text": "So, it's sort of like in this picture when you're starting on this saddle point,"
+ },
+ {
+  "start": 1197.32,
+  "end": 1200.0,
+  "text": "um, that, you know, it's symmetric to the left,"
+ }
+]

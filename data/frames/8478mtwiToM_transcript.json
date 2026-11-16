@@ -1,0 +1,227 @@
+[
+ {
+  "start": 0.0,
+  "end": 73.4,
+  "text": "Today we're going to talk about search. I know you're going to turn blue with yet another lecture on search. Those of you who are taking computer science subjects, you've probably seen it in 6.01. You'll see it again in a theory course. But we're going to do it for a little different purpose. I want you to develop some intuition about how various kinds of search work. And I want to talk a little bit about search as a model of what goes on in our heads. And toward the end, if there's time, I'd like to do a demonstration for you of something never before demonstrated to a 6034 class, because it was only completed last spring, and some finishing touches were added by me this morning. Always dangerous, but we'll see what happens. So there's Cambridge. You all recognize it, of course, you might want to get from some starting position S to some goal position G."
+ },
+ {
+  "start": 73.4,
+  "end": 147.04,
+  "text": "So you'll hire a cab and hope for the search position over, starting position over here. I've had cab drivers like this in New York. But it's not a very good path. It's the path of a thief. Let's change the way that the search is done to that of a beginner, an honest beginner. Not too bad. Now let's have a look at how the search would happen if the cab driver was a Ph.D. in physics now after his third post-doc. These are not actually traversed."
+ },
+ {
+  "start": 147.06,
+  "end": 149.42,
+  "text": "These are just things that the"
+ },
+ {
+  "start": 149.42,
+  "end": 150.9,
+  "text": "guy was thinking about,"
+ },
+ {
+  "start": 151.0,
+  "end": 153.54,
+  "text": "and that is the very best of all possible paths."
+ },
+ {
+  "start": 154.6,
+  "end": 156.46,
+  "text": "So the thief does a horrible job."
+ },
+ {
+  "start": 156.54,
+  "end": 157.86,
+  "text": "The beginner does a pretty good job,"
+ },
+ {
+  "start": 157.92,
+  "end": 159.86,
+  "text": "but not an optimal job."
+ },
+ {
+  "start": 160.02,
+  "end": 161.5,
+  "text": "This is the optimal job"
+ },
+ {
+  "start": 161.5,
+  "end": 163.38,
+  "text": "as produced by the"
+ },
+ {
+  "start": 163.38,
+  "end": 166.26,
+  "text": "PhD in physics after his third postdoc."
+ },
+ {
+  "start": 168.64,
+  "end": 169.86,
+  "text": "So would you like to understand"
+ },
+ {
+  "start": 169.86,
+  "end": 386.22,
+  "text": "We'll be right back. This is the optimal job as produced by the PhD in physics after his third post-doc. So would you like to understand how those all work? The answer, of course, is yes. So I want to talk to you about procedures that are different from the way that you just solved this problem. I imagine that if I said, can you please find a path from s to g, you would, within a few seconds, find a pretty good path, not the optimal one, but a pretty good one, using your eyes. And we're not going to tell you about how that works, because we don't know how that works. But we do know that problem solving with our eyes is an important part of our total intelligence. And we'll never have a complete theory of human intelligence until we can understand the contributions of the human visual system to solving everyday problems, like finding a pretty good path in that map. But alas, we can't talk about that, because we don't know how to do it. We're working on it, but we don't know how to do it. So I'm not going to use Cambridge in my illustrations. There's too much there to work through in an hour. So we're going to use this map over here, which has been designed to illustrate a few important points. So you, too, can find a path through that graph pretty easily with your eyes. But our programs don't have eyes, and they don't have visually grounded algorithms. So they're going to have to do something else. And the very first kind of search we want to talk about is called the British Museum approach. This is a slur against at least the British Museum, if not the entire nation. Because the way you do a British Museum search is you find every possible path. So it will be helpful to have a diagram of all possible paths on the board. So we're going to start with a British Museum search. And from the starting position, it's clear that you You can go from S to either A or B. And already, there's an important quiz point. Whenever we have these kinds of problems on a quiz, we ask you to develop the tree associated with the search in lexical order, So the nodes there under S are listed alphabetically, just to have an orderly way of doing it. So from A, we can go either B or D. And another convention of the subject, another thing you have to keep in mind in quizzes, is that we don't have these searches bite their own tail. So I could have said that if I'm at A, I can also go back to S, but no path is ever allowed to bite itself. We go around and enter and get back to a place that's already on the path. Now, if I go on to B first, that means that I could go here from B. I could go to either A or C. This is getting fat pretty fast, but let's see. SAB, the only place I can go is C, and then to E. SAD, without biting my own tail and going back to A, the only place I can go is G. SBA, I can only go to D, and then to G. And finally, SBC, I can only go to E. So that is the complete set of paths as produced by any"
+ },
+ {
+  "start": 386.22,
+  "end": 391.9,
+  "text": "program that you feel you'd like to write that finds all"
+ },
+ {
+  "start": 391.9,
+  "end": 393.48,
+  "text": "possible paths."
+ },
+ {
+  "start": 393.48,
+  "end": 396.8,
+  "text": "I haven't been very precise about how to do that, because"
+ },
+ {
+  "start": 396.8,
+  "end": 398.72,
+  "text": "you don't have to be."
+ },
+ {
+  "start": 398.72,
+  "end": 400.8,
+  "text": "You can't save much work by being clever, because you have"
+ },
+ {
+  "start": 400.8,
+  "end": 403.6,
+  "text": "to find everything."
+ },
+ {
+  "start": 403.6,
+  "end": 647.28,
+  "text": "So that's the British Museum expansion of the tree. So what have I done? I've been playing around with a map. I showed you an example of a map. And pretty soon, you're going to think that search is about maps. So before going even another tiny step, I want to emphasize that. Search is not equal to maps. Search is about choice. And I happen to illustrate these searches with maps because they are particularly cogent. But search is not about maps. It's about the choices you make when you're trying to make decisions. So these things I'm going to be talking to you about today are choices you make when you explore the map. But you can make other kinds of choices when you're exploring other kinds of things. And in fact, at the end, if there's time, I'll show you how you do searches when you're solving problems in a humanities class. So that's the British Museum algorithm. Search is not about maps. Our first gold star idea, search is about choice. But for our illustration, search is about maps. So the first kind of search we want to talk about that's real is depth-first search. And the idea of depth-first search is that you barrel ahead in a single-minded way. So from S, your choices are A or B. And you always go down the left branch by convention. So from S, we go to A. From A, we have two choices. We can go to either B or D, following our lexical convention. After that, we can go to C. And after that, we can go to E. And too bad for us, we're stuck. What are we going to do? We've got into a dead end. All is lost. But of course, all isn't lost because we have the choice of backing up to the place where we last made a decision and choosing another branch. So that process is called, variously, backup or backtracking. So at this point, we would say, ah, dead end. The first place we find when we back up the tree where we made a choice is when we chose B instead of D. So we go back up there and take the other route, SAD now goes to G, and we're done. So we're going to make a little table here of things that we can embellish our basic searches with. And one of the things we can embellish our basic searches with is this backtracking idea. Now, backtracking is not relevant for the British Museum algorithm, because you've got to find everything and you can't quit when you've found one path. But you'd always want to use backtracking with depth-first search because you may plunge on down and miss the path that gets to the goal. Now you might ask me, is backtracking therefore always part of depth-first search? And you can read textbooks that do it either way. Count on it. If we give you a search problem on a quiz, we'll tell you whether or not your search is supposed to use backtracking. We consider it to be an optional thing. It would be pretty stupid not to use this optional thing when you're doing depth-first search, but we'll separate these ideas out and call it an optional add-on."
+ },
+ {
+  "start": 647.28,
+  "end": 651.58,
+  "text": "So that's depth-first search, very simple."
+ },
+ {
+  "start": 651.58,
+  "end": 766.08,
+  "text": "Now the natural companion to depth-first search will be breadth-first search. And the way it works is you build up this tree level by level. And at some point, when you scan across a level, you'll find that you've completed the path that goes to the goal. So level by level, S can go to either A or B. A can go either to B or D. And B can go to either A or C. So you see what we're doing. We're going level by level. And we haven't hit a level with a goal yet, so we've got to keep going. Note that we're building up quite a bit of stuff here. There's quite a lot of growth in the size of the path set that we're keeping in mind. At the next level, we have B going to C, D going to G, A going to D, and C going to E. And now, when we scan across, we do hit G, so we found a path with breadth-first search, just as we found a path with depth-first search. Now you might say, well, why don't you just quit when you hit G? Implementation detail. We'll talk about a sample implementation. You can write it any way you want. Now that we know what these searches are, let's speed things up a little bit here and do a couple searches that now have names. So the first type will be depth first. Boom. That's the one that produces the thief path. And then we could also do a breadth first search, which we"
+ },
+ {
+  "start": 766.08,
+  "end": 1086.18,
+  "text": "haven't tried yet. What do you suppose is going to happen? Is it going to be fast, slow, produce a good path, produce a bad path? I don't know. Let's try it. I had to speed it up, you see, because it's doing an awful lot of search. It's generating an awful lot of paths. Finally, I got a path. Is it the best path? I don't think so. But we're not going to talk about optimal paths today. We're just going to talk about pretty good paths, heuristic paths. Oh, well, let's move the starting position here in the middle. Do you think breadth-first search is going to be stupid? I think it's going to be pretty stupid. Let's see what happens. It searches a lot to the left, which you would never do with your eye. Let me slow that down just to demonstrate it. It finds a shorter path because it's right there in the middle. But it spends a lot of its time looking off to the left. It's pretty stupid. But that's how it. So now that we've got two examples of searches on the table, I'd like to just write a little flow chart for how the search might work. Because if I do that, then it'll be easier for us to see what kind of small differences there are between the implementations of these various searches. So what we're going to do is we're going to develop a waiting list, a queue, a line, whatever you like to call it. Let's call it queue. We're going to develop a queue of paths that are under consideration. So the first step in our algorithm will be to initialize our Q. And I think what I'll do is I'll simulate depth-first search on this problem, like up there on the left, using this algorithm. So I need to have some way of representing my paths. And what I'm going to do is I'm going to betray my heritage as a Lisp programmer, because I'm just going to put these up as if they were Lisp S expressions. So to begin with, I just have one path, and it has only one node in it, S. That's the whole path. So the next thing I do after I initialize the Q is I extend the first path on the Q. So when I extend S, I get two paths. I get S goes to A, and I get S goes to B. So I take the first one off the front of the queue, and I put back the two that are produced by extending that path. Now, after I've extended the first path on the queue, I have to put those extended paths onto the queue. In here, there's an explicit step where I've checked to see if that first path is a winner. If it's not, I extend it, and I have to put those paths onto the queue. So I'll say that what I do is I enqueue, e, n, q, e, u, e. Now, I've done one step in this. Let me do another step. I'm going to take this first path off. I'm going to extend that path. And where do I put these new paths on the queue if I'm doing depth-first search? Well, I want to work with the paths that I've just generated. I'm taking this plunge down deep into the search tree. So since I want to keep going down into the stuff that I've just generated, where then do I want to put these new paths? At the end of the queue? Don't think so, because it's going to be a long time getting there. I want to put them on the front of the cube. And that's why SAB goes here, then SAD, and then that's SB. So SB is still there. That's still a valid possibility. But now I've stuck two paths in front of it, both of the ones I generated by taking a path off the front of the cube, discovering that it doesn't go to the goal, extending it, and putting those back on the queue. So I might as well complete this illustration here. While I'm at it, I take the SAB off, S-A-B, and I can go only there to C. But of course, I keep SAD and SB on the queue."
+ },
+ {
+  "start": 1089.02,
+  "end": 1093.82,
+  "text": "So now I take the front off the queue again, and I get S, A,"
+ },
+ {
+  "start": 1093.82,
+  "end": 1100.06,
+  "text": "B, C, E, and not to forget SAD and SB."
+ },
+ {
+  "start": 1103.34,
+  "end": 1105.76,
+  "text": "I take the first one off the queue."
+ },
+ {
+  "start": 1105.76,
+  "end": 1107.9,
+  "text": "Doesn't go to the goal."
+ },
+ {
+  "start": 1107.9,
+  "end": 1109.9,
+  "text": "I try to extend it, but there's nothing there."
+ },
+ {
+  "start": 1109.9,
+  "end": 1146.94,
+  "text": "I don't know. b, I take the first one off the queue. Doesn't go to the goal. I try to extend it, but there's nothing there. I've got reached a dead end. So in this operation, all I'm doing is taking the front one off the queue and shortening the queue. We're almost home. Now I take SAD off the queue, and I get SADG. And of course, I still have SB. But now the next time I visit the situation, I discover buried in a step here, in that first step, I discover a path that actually does get to the goal that I'm done."
+ },
+ {
+  "start": 1146.94,
+  "end": 1151.0,
+  "text": "So each time around, I initialize the queue."
+ },
+ {
+  "start": 1151.0,
+  "end": 1152.36,
+  "text": "I check to see if I'm done."
+ },
+ {
+  "start": 1152.36,
+  "end": 1154.06,
+  "text": "If not, I extend."
+ },
+ {
+  "start": 1154.06,
+  "end": 1157.82,
+  "text": "I take the extensions and put them somewhere on the queue."
+ },
+ {
+  "start": 1157.82,
+  "end": 1165.04,
+  "text": "And then I go back in."
+ },
+ {
+  "start": 1165.04,
+  "end": 1169.92,
+  "text": "And in here, there's a varied test which checks to see if"
+ },
+ {
+  "start": 1169.92,
+  "end": 1187.82,
+  "text": "We'll be right back. I go back in. And in here, there's a varied test which checks to see if we're done. So that's how the depth-first search algorithm works. And now, would we have to start all over again if we did breadth-first search? No, same algorithm. All the code we've got needs one line replaced, one line"
+ },
+ {
+  "start": 1187.82,
+  "end": 1189.16,
+  "text": "changed."
+ },
+ {
+  "start": 1189.16,
+  "end": 1191.36,
+  "text": "What do I have to do different in order to get a breadth"
+ },
+ {
+  "start": 1191.36,
+  "end": 1193.36,
+  "text": "first search out of this instead of a depth first"
+ },
+ {
+  "start": 1193.36,
+  "end": 1194.94,
+  "text": "search?"
+ },
+ {
+  "start": 1194.94,
+  "end": 1195.32,
+  "text": "Tanya?"
+ },
+ {
+  "start": 1195.32,
+  "end": 1196.88,
+  "text": "So here you put it on the cube."
+ },
+ {
+  "start": 1196.88,
+  "end": 1197.98,
+  "text": "And where do I put it on the cube?"
+ },
+ {
+  "start": 1197.98,
+  "end": 1198.88,
+  "text": "She says to change it."
+ },
+ {
+  "start": 1198.88,
+  "end": 1200.0,
+  "text": "In the back."
+ }
+]

@@ -1,0 +1,162 @@
+[
+ {
+  "start": 0.0,
+  "end": 207.36,
+  "text": "Good morning, everyone, or actually good afternoon, everyone. My name is Alexander Amini, and thank you all for joining us today in MIT 6S191, Introduction Deep Learning. We're super excited to welcome you to this class. My name is Alexander. I'll be your instructor along with Ava, who you'll hear from later today as well with the second lecture. This is a one-week bootcamp on everything deep learning. So you'll go from the very beginnings of neural networks all the way to some of the most recent LLM advances that we've had even up to last week, even we'll be covering the field. The pace of this field is really truly remarkable, right? And that's one thing that we'll keep touching back on throughout the course in a lot of detail that we want to see actually not just what the current state of the art is, but also remember how we got there. And I think it's really easy for us to become desensitized actually with a lot of the state of art with AI because there are so many amazing things happening and we really are on this exponential trend. It's really hard for us to actually remember where we were just a few years ago. So I think what better way to do that than to see it? So exactly one decade ago, we started teaching the class. We created this class nine years ago. We started teaching it nine years ago. One decade ago, in 2015, this was the state of the art in terms of facial image generation. So generating facial images. Fast forward a couple of years to 2018, you can already see a massive leap in quality. And then fast forward a couple more years, and you see that extend into a new dimension of time, into generating videos as well. In fact, this was a video that we generated for the class in 2020 to actually introduce the class. If you guys haven't seen this video, you should watch it online. It's on YouTube. It went a bit viral a few years ago when we started the class. Now, in the past few years, we've seen this revolution expand also into natural language as well. So in 2022, we had ChatGPT-3 released and launched to the public, followed shortly by GPT-4 in 2023. Now, the jump between 3.5 and 4 was oftentimes regarded as this massive leap in AI capabilities when we went from GPT-3.5 to GPT-4, because really everybody felt that the capabilities were vastly improved between these two models. And everybody could feel it. Even non-technical folks could really feel the capabilities come through. Now, what you couldn't really see or what you couldn't feel was what was happening behind all of those giant models. So GPT-4 was this incredible model, but this is what you don't see. Powering GPT-4 are these massive, and five, of course, as well, are these massive data centers, GPU data centers. They cost hundreds of millions of dollars to build and tons of infrastructure to maintain and to manage these different data centers. Now, these are for large language models we've also had this this"
+ },
+ {
+  "start": 207.36,
+  "end": 213.52,
+  "text": "this revolution of ai computing capability on small form factors as well right so just like"
+ },
+ {
+  "start": 213.52,
+  "end": 219.76,
+  "text": "we have large language models powered in the cloud we've also started to see small language models"
+ },
+ {
+  "start": 220.48,
+  "end": 249.08,
+  "text": "go directly down onto edge devices. Now, traditionally, this gap between large language models and small language models has been very large in a capability sense. We couldn't really accomplish huge jumps in capability in small language world that we've seen in the large language world. But let me show you actually what's happening right now. So I'm gonna switch over my screen to this screen, which is actually running, let's see, here."
+ },
+ {
+  "start": 249.42,
+  "end": 252.6,
+  "text": "So this is actually live on this phone running right here."
+ },
+ {
+  "start": 252.66,
+  "end": 254.64,
+  "text": "You can see everything that's happening on the phone."
+ },
+ {
+  "start": 255.58,
+  "end": 261.14,
+  "text": "So what I'll do is I'll show you actually a language model running entirely on this phone right now."
+ },
+ {
+  "start": 261.54,
+  "end": 262.96,
+  "text": "So we can ask it questions."
+ },
+ {
+  "start": 263.1,
+  "end": 467.24,
+  "text": "This should look very familiar to what you have seen with GPTs. So how are you doing? We can ask you very simple questions to start. Now, the thing that you'll notice here, if I swipe down from the top, this model is running entirely on airplane mode. There's no Wi-Fi connected to this phone. This is entirely offline. Everything that's being computed is running on the device itself now Of course, we can ask it more complex questions as well. So here's a question about Finding the zeros in this equation. It looks simple at first glance, but actually if you read it It's actually asking about it in z7 space. Does anybody know what z7 space is? is anybody yes exactly so it's in modulo seven the finite space of modulo seven we can ask it this question it can immediately know the answer you can check the answer it is indeed correct we can also ask it to maybe like give me more explanation right okay so it's able to do this now let me go back out and let me actually show you another demonstration now these models are also permeating beyond text language as well we can ask questions directly in audio language now these are models that are not converting from text to audio, audio to text. These are pure audio models that take audio in and directly output audio tokens out. So I can ask you the question, like, can you give me a step-by-step guide on how to give a really compelling talk? Sure. Start by clarifying your main message and who you're speaking to then sketch a simple outline with an intro a few key points and a strong conclusion next craft a few opening and closing lines that grab attention and leave a lasting impression and practice your delivery so you can adjust your pace and body language finally rehearse yourarse your talk, get feedback, and tweak any weak spots before the event. Right, so what have we seen? Right, so this is an end-to-end audio model. It means that the latency is extremely low, is what you'll probably notice there, because number one, you don't send anything to the cloud, so you don't have to wait for internet times. Everything runs on device. And you're directly processing audio. So it's extremely responsive. These are models that can actually understand your emotion because they don't convert audio to text. When you convert to text, you lose emotion. So you directly capture the emotion in the speech and you can directly convey the emotion back to the user. Now, this was a model actually developed by Liquid AI. It released about one week ago. It's multimodal. It can process all of these different modalities, text, audio, and vision. But there have been a ton of these model releases in the past few years, actually, since GPT first launched. And this problem that traditionally was having between large language models, the gap between large language models and small language models has always been around, right? This was actually a very special release for the community because of this context on the left-hand side. So I'll read it out just for everybody to see. So it's pretty crazy when you think about it. One of the biggest wow moments of GPT was the update from 3.5 to 4. And now this open source model that anybody can"
+ },
+ {
+  "start": 467.24,
+  "end": 472.96,
+  "text": "download and put on their phone with only 2 billion parameters is better than the original"
+ },
+ {
+  "start": 472.96,
+  "end": 478.96,
+  "text": "GPT-4 model in terms of every benchmark basically that comes out, right? And this is a model again"
+ },
+ {
+  "start": 478.96,
+  "end": 483.48,
+  "text": "that you can run entirely on your phone. It's open source. You can fine tune it on your own prem,"
+ },
+ {
+  "start": 484.18,
+  "end": 905.1,
+  "text": "right? So that's the pace of the field. That's why this class is happening at such an exciting time. So let's dive into it. This is what we'll learn in the class. Let's dive in by, first of all, laying some foundation of what exactly is deep learning. And to do that, we need to first understand what is intelligence. Because deep learning, at the heart of deep learning, is AI, right? So what is AI, first of all? AI is the practice of building artificial algorithms to process information in order to inform some future decisions, right? At its core, that's what we call intelligence, in fact, even. And artificial intelligence is just the ability for a machine to do that same ability, process information to inform a future decision. Now, machine learning is nothing more than a subset of AI that specifically does this without explicitly programming a computer on the steps of how to process that information. It's able to learn this from data, right? That's the differentiating point between AI and machine learning. And now deep learning is nothing more than a subset of machine learning, which focuses on the use of neural networks, specifically deep neural networks, to do this task of learning from data to inform future decisions and other tasks, right? So we'll circle around this theme of teaching computers to learn a task directly from raw data. That really is what this whole class is all about, and we'll learn about different models to do that, different ways and different algorithms to accomplish that main objective. This class is split between both technical lectures as well as hands-on project software labs. We'll have several new updates this year, especially towards the second half of the week where we start to cover a lot more of the new advances in AI and deep learning. And we'll conclude also with some guest lectures and some project presentation competitions that will give everybody the opportunity to win some awesome prizes yes also we John is graciously offered to host the top winners of the project presentation for TEDx MIT talks so who has not given a TEDx MIT talk probably most of this audience so this this is your opportunity to win a spot on the big stage and give a TEDxMIT talk as part of the project pitch competitions. The software labs are an excellent way to get hands-on and actually learn how to deploy and build what we learn about in the technical lectures directly with your own code and programming. We offer software labs in both TensorFlow and PyTorch. We'll talk more about this later today. Okay, so how do the project labs work? Right, so every day we have a dedicated software lab that helps mirror exactly what you learn in the technical lectures. Also, you learn this in the project labs as well. And every day covers on both sides, right? So starting with lab one today, where you'll be learning how to build a music generation model that can learn how to generate a certain style of music. Lab two, which is tomorrow, is going to be focused on computer vision and facial detection systems. And then lab three is a lab dedicated on large language modeling. You'll fine-tune your own large language model. You'll evaluate it. You'll see the whole process end-to-end from training all the way to evaluation and deployment. And finally, on the last day of this class, we'll cover a final project pitch competition. Three to five minutes, very Shark Tank-like style. You'll get get on stage You can work individually or in groups. We'll talk more about the details for this a bit later throughout the class This class has many amazing resources to help throughout the week. Please post to Piazza I think everybody here should have received a link for the Piazza, but please reach out to us if you haven't we also have some incredible TAS who you'll meet throughout the week and will help support if there's any questions all of these slides by the way are online on the website so feel free to grab any of these links or details from online as well and of course we have an incredible team myself and Ava are your main instructors but then we also have an incredible team of TAs, and we also have some incredible guest lectures lined up for Thursday and Friday as well that you'll definitely not want to miss. And finally, just a huge thanks and a call out to our sponsors who, without their support, this class is not possible at all. Okay, so now let's start with some of the fun stuff, and let's start by asking ourselves, first of all, a question that probably is pretty self-explanatory at this point, which is why do we actually care about deep learning so much? Why are you all here? Why are you so excited about this topic? The answer really boils down to what I believe is one thing. Traditional machine learning algorithms really require a level of hand engineering, human-guided hand engineering to teach computers how to perform a particular task. Deep learning is so exciting because it enables us to learn those rules that traditionally are driven by human engineering now by computers and by data, right? So the key idea here is to learn those features directly from data and to do that in a hierarchical fashion. So if we want to learn how to detect faces, for example, you may do that. As a human, how would you detect faces? And think from a first principles way. You would probably start by looking at an image and first detecting the lines in the image and composing those lines together to see if there are certain corners in certain parts of the image that resemble a face. And then putting those corners and different configurations together to see if you can configure an eye or a nose or a mouth. And if you detect any of those things, then it's even more inkling that you probably are looking at a face, right? Deep learning algorithms are extremely hierarchical in the same way. They build up features from very low-level features like lines and edges to higher-level shapes like corners and curves, all the way up to mid-level objects and higher-level objects as well. Now, applying the fundamental building blocks of how to learn those hierarchical representations is actually something that is not new and not very recent at all. A lot of these core algorithms have existed since the 1950s, 1970s. They really took off a lot. So why are we really now seeing this resurgence? And there are really three answers to this. One is big data. The data in the world has never been more prevalent than today. And these algorithms live off of data. This is what they are feeding off of, right? So they really need and require massive amounts of data that the world has now been able to provide. The second is hardware. Companies like AMD and Nvidia of course as well are"
+ },
+ {
+  "start": 905.1,
+  "end": 925.5,
+  "text": "providing new GPUs that are accelerating parallel computing and accelerating the development and the deployment of these algorithms and finally software that you'll get hands-on experience throughout this class that actually democratizes the ability to create train and deploy any of these models, even at relatively large scales."
+ },
+ {
+  "start": 927.22,
+  "end": 930.0,
+  "text": "Okay, so let's start with the fundamental,"
+ },
+ {
+  "start": 930.0,
+  "end": 931.8,
+  "text": "the most fundamental building block"
+ },
+ {
+  "start": 931.8,
+  "end": 935.04,
+  "text": "of what makes up pretty much every neural network."
+ },
+ {
+  "start": 935.04,
+  "end": 937.32,
+  "text": "And that is the single neuron, right?"
+ },
+ {
+  "start": 937.32,
+  "end": 939.68,
+  "text": "Also known as the perceptron, right?"
+ },
+ {
+  "start": 939.68,
+  "end": 942.36,
+  "text": "So this is really the most basic building block"
+ },
+ {
+  "start": 942.36,
+  "end": 944.52,
+  "text": "that's very important to understand"
+ },
+ {
+  "start": 944.52,
+  "end": 945.48,
+  "text": "when starting deep"
+ },
+ {
+  "start": 945.48,
+  "end": 973.52,
+  "text": "learning. Now, what is the idea of a single perceptron? At its core, it's actually extremely simple. Let's start by first talking about the forward propagation of information through this neuron. So if you have information and you're passing it through a neuron, we can define a set of the inputs to that neuron as x1 to xn, or here we call it xm, excuse me. Okay, so we have m inputs,"
+ },
+ {
+  "start": 973.72,
+  "end": 978.42,
+  "text": "1 to m, and this one neuron takes all of these inputs, and it has to create some output."
+ },
+ {
+  "start": 978.9,
+  "end": 982.82,
+  "text": "This is the goal of this neuron. Now, how do we do this? How does this neuron actually"
+ },
+ {
+  "start": 982.82,
+  "end": 989.76,
+  "text": "take those m inputs and compute its output? It does this by taking each of those inputs"
+ },
+ {
+  "start": 989.76,
+  "end": 1185.88,
+  "text": "Thanks for watching! neuron. Now, how do we do this? How does this neuron actually take those m inputs and compute its output? It does this by taking each of those inputs, multiplying every input with a corresponding weight, what's called a weight. Every input has a corresponding weight. So x1 corresponds to weight 1. x2 corresponds to weight 2. You multiply every weight with its corresponding input. And then you add up all of the answers. And then you pass this through to the output with one more exception, which is that you also pass it through what's called an activation function. Here it's denoted as g. So you multiply your inputs with your weights, add up everything into one number, and then pass it through some transformation, which we'll talk about in a second and that is your final answer that's one number that comes out of this neuron from M inputs that go in okay there's one more detail I left out of this which is that we can also have a what's called a bias term to this neuron as well so in addition to our M inputs on the left, we also have one more weight, W zero, which is called our bias. Now our bias is what can allow us to shift this function up or down, right? And I'll show a graphical example of this in a second. But the equation is still the same. We take every input, multiply it by corresponding weights, add a bias, pass through our non-linearity. So now that x and w are actually just lists of numbers, each of which are m-dimensional, we can actually write this in vector form, in linear algebra form. So the output now, y, is just obtained by taking the dot product between x and w, adding this bias, and passing through a non-linearity, right? This simplifies the equation, at least notation-wise, quite a lot, right, from the previous slide. Now, you might be wondering about this activation function that I mentioned previously. I said this is a nonlinear function, right? What does that mean? It just means that you're transforming something from the x-axis, that can be any real number, anything from negative infinity to infinity, into a new real number that sometimes is bounded, sometimes not, but that transformation is not linear. So here's one example of a nonlinear activation function. This is called the sigmoid activation function. It transforms any number on the x-axis into a new number between zero and one, right? In fact, there are many types of nonlinear activation functions that you'll get exposure with throughout this class. The sigmoid activation, which you see in the left hand side, is just one example of very common activation functions in neural networks. The central theme that links all of these together, though, is that they're all nonlinear. The activation function with sigmoid on the left is very commonly used for things like probabilities, because it always outputs between 0 and 1, which is the space that probabilities live in. On the right-hand side, you have activation functions that output between 0 and positive infinity, which is great for introducing non-negativity constraints into your models as well. And it's very simple, because it's actually just two linear functions with a non-linearity between them."
+ },
+ {
+  "start": 1188.18,
+  "end": 1190.1,
+  "text": "Okay, so now why do we actually even need activation functions, right?"
+ },
+ {
+  "start": 1190.1,
+  "end": 1192.6,
+  "text": "Why not just directly use the dot product"
+ },
+ {
+  "start": 1192.6,
+  "end": 1195.1,
+  "text": "that comes from our weights and our inputs?"
+ },
+ {
+  "start": 1195.1,
+  "end": 1196.72,
+  "text": "The point of an activation function"
+ },
+ {
+  "start": 1196.72,
+  "end": 1200.0,
+  "text": "is precisely to introduce non-linearities into our model."
+ }
+]

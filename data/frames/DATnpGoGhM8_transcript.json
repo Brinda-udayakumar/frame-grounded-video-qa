@@ -1,0 +1,117 @@
+[
+ {
+  "start": 0.0,
+  "end": 47.2,
+  "text": "This is a very chill, low-key first lecture, as usual, I'm not going to talk about anything deep. It's mostly just an introduction about this course and some of the materials that we're going to cover, some of the topics we're going to cover, and a very high level introduction of machine learning, still from a somewhat traditional viewpoint. So the teaching staff, this is me and Chris. I guess Chris is not here today, but he will start to teach from the next lecture. So basically, either me or Chris will come to the lecture to give the lecture. And I guess you can look him up. I don't necessarily have to introduce him that much."
+ },
+ {
+  "start": 48.46,
+  "end": 50.5,
+  "text": "He probably has an introduction for himself,"
+ },
+ {
+  "start": 50.58,
+  "end": 53.88,
+  "text": "but he works a lot on all kinds of AI, large language models,"
+ },
+ {
+  "start": 54.06,
+  "end": 56.5,
+  "text": "efficiency, database, everything."
+ },
+ {
+  "start": 57.88,
+  "end": 63.46,
+  "text": "And in my PhD, I worked a lot on theory for deep learning."
+ },
+ {
+  "start": 64.06,
+  "end": 125.5,
+  "text": "And over the years, I started to work on more empirical stuff. So these days, I'm working on AI for sciences, AI for math, self-improvement algorithms, and so on and so forth. Basically, like training large language models. So prerequisites, right? So I think, as usual, we require some background in probability and linear algebra. and these are some of the CS109 or CS116. This list of courses might be a little out of date. There are maybe equivalent courses on campus, which I'm not aware of. But generally speaking, we need to understand some of these buzzwords a little bit. If you don't know them, you can go to the, there are some kind of like, there's something called section, there's something called Friday TA lectures. So those are for some of the backgrounds that you may, that you can learn there. So, but generally speaking, if you don't know anything about this, you probably should take this course later."
+ },
+ {
+  "start": 129.52,
+  "end": 133.1,
+  "text": "But if you are just missing some aspects, then you can come to some of these Friday lectures to catch up with some of the basics."
+ },
+ {
+  "start": 133.98,
+  "end": 134.16,
+  "text": "Yeah."
+ },
+ {
+  "start": 134.42,
+  "end": 139.4,
+  "text": "And I think one highlight I would say is that it's still a pretty mathematically intense course."
+ },
+ {
+  "start": 140.3,
+  "end": 144.22,
+  "text": "We are trying to teach the basics, in some sense, the foundation of machine learning."
+ },
+ {
+  "start": 144.22,
+  "end": 245.44,
+  "text": "Not necessarily proving theorems, but just there are derivations, mathematical derivations, mathematical modeling formulations. We focus more on those as opposed to programming. So we try to understand the basics behind the algorithms and the code. So probability and linear algebra are pretty important for understanding some of this. So AI tools policy which is increasingly important these days. I use AI tools every day. So we do allow you to use tools but there are some restrictions. For example, you cannot copy the results from the tools to your submission. So in some sense, you can just only use them as a human collaborator. As if they are human collaborator or maybe superhuman collaborator. But not like let them generate codes that directly go into your questions. So there are a lot more details on the website and we're happy to clarify if there are any questions. So this rule probably sounds a little bit restrictive to some degree, but I think this is to, in some sense, what's the right word, to encourage you or to enforce the learning, like the updates of your brain. If you're just training like... If you're building an agent and the agent understands the materials, then you probably don't have to take this course, right? So this is more about... Not about training your own agent, it's about training yourself, like your synopsis. So at least that's my interpretation so far. But we are still taking a somewhat kind of like"
+ },
+ {
+  "start": 685.12,
+  "end": 725.2,
+  "text": "relatively traditional approach to think about machine learning, which I think still applies because I think in terms of in my probably biased view, I think the methodology of training models are still very similar to the old days. But the way we are using the models are very different. So for example, in the old days, I think if you use the machine learning in a company, you have to get complicated pipelines, get the data, tune the models, and so forth. But now, you just prompt. You just ask questions directly. You build some kind of skills in cloud code, so on and so forth. So I think we are probably not going to focus too much on using these models. We are not going to teach that much about how to use cloud code to write code. But we are more focusing on what's the fundamental technology to train these models. So that's why I think most of the existing content still apply. We we did drop some of the outdated stuff. So when I was reviewing some of these lectures just last week, I found surprisingly some of these definitions still kind of host, you know, this is 1959, it's basically like ages ago for machine learning, but somehow the definition still seems to be pretty much the right thing. Machine learning is a field of study that gives computers the ability to learn without being explicitly programmed. I think at that time, I think explicitly programmed means that you program some kind of like code to play chess. And that's what explicitly programming and learning means that you somehow use some data and you change some model to predict or to make the decisions on what moves you should make. And then in 1998, that's like 28 years ago, so Tom Mitchell, he's a professor at CMU, He said that a computer program is set to learn from experiences E with respect to some class of tasks T and performance measure P. If its performance at tasks T as measured by P improves with the experience E. I think there's probably a small typo there. Anyway, so I think this definition is very interesting because it mentions a few important components here, or concepts here. One is experiences. This is kind of like a different way to say data. And these days, experiences is even more broad because they are synthetic data you generate. In the thinking tokens, I'm not sure whether you're all familiar with that, but like the thinking tokens generated by the models. They are data from the web, they are data from the real world, they are human label data. All of these are kind of experiences and tasks. In the old days, the tasks were very specific. You have like an image classification, you have some kind of price prediction problems, so on and so forth. Each of them is a task. These days, you still have tasks, the concept of tasks, but it's more general purpose. You have one model that can solve a million tasks. And there's performance measure P, which is also very important because this is the accuracy, so on and so forth. Because you do need, in some sense, to drive the learning of these models. And I think, also, in the if clause, I think it's trying to emphasize that this model seems to be better and better if you train it for longer and longer with more and more data. And that's a very important thing for learning. So if you have more data, it's not improving, then it's not learning. So I guess for games, experience is data, the performance metrics, the winning rate, and the task is just the game. So these are the broad definitions. Let's try to kind of break down a little bit. So if you have a taxonomy, I don't think there's a consensus on what's the right taxonomy. I think the field is moving so fast so that there's no really consensus on anything because there's no even time to reach a consensus in some sense, right? Because sometimes at the moment you reach a consensus, the thing you are trying to have a consensus on is no longer important. So it's because people have moved to different techniques. But these kind of things, at least if you quote me on how do I classify machine learning techniques, nobody will find crazy. So I'm not saying this is the universal ground truth, but this is a reasonable view. So I think you have supervised learning, unsupervised learning, and reinforcement learning. And of course, there are a lot of intersections and even more intersections these days. And also, you know, you can think of this as tasks. You can also think of this as kind of like tools or methods, right? So especially these days, I think the tasks, you know, like I think people mostly think of these as problem methods or paradigms as opposed to the end goal. Because in some sense, nobody has the end goal of just doing super-hard-steering for one task. So, the end goal is always having general purpose, automatic learning agents, so on and so forth. But super-hard-steering is still used in building these agents. So you've probably heard of the word SFT. That's called supervised fine-tuning, which is one form of supervised learning. But they are more like tools, but not end-goals. Anyway, so I'm going to introduce all of this a little bit on a high level. So I guess supervised learning, maybe let's learning. Maybe let's think about this, you know, 15 years ago, if you study machine learning, this is probably one of the interesting applications, house price prediction. So given that I said it contains some examples and you want to predict what's the price for the house. So basically, it's kind of like each example is one property and you have like x axis is the feet and y is the price. So given the square feet, you want to predict the price. And if this is the only thing you are given, then okay, I guess I'm going to introduce some mathematical notation which we're going to use throughout the lecture. Of course, we're going to remind you about the notation. So often x is used to denote inputs, y is used to denote output. So here square feet is the input and price is the output. And you have many pairs of this because you have many properties and each property is a point. And the question is just that if it has x square feet, what's the price? And when you test it, you just say, I have an x and I want to know what is the corresponding Y. And as you can imagine, the simplest way is that you just fit some line and then when you predict, you just say, you read off the value of the line at the position of X is equal to 800. And in this case, probably fitting a square, quadratic functions are better, then you get a different prediction. And in lecture 2 and 3, I think we're going to cover some of this. How to fit a linear or quadratic functions to a data set? And what are the training algorithms? What's the optimizers? What's the loss functions? And what's the algorithms? So on and so forth. So of course, this is very simplistic because it's not only about the square feet. You probably also need to know the lot size. Then you have a two-dimensional problem. Now we have x1, x2 as inputs and you have y. And now if you visualize, you are in 3D settings. And just to clarify some of the the notations or the kind of like the, sorry,, every concept has probably more than one name, like there's so much Confucianism in the past, now actually there are fewer Confucianism because some of these words are no longer used. In the old days, I think features and inputs"
+ },
+ {
+  "start": 725.2,
+  "end": 1086.54,
+  "text": "are both referring to the values you are given and the price is the output you want to predict. And also sometimes people call it labels. I think I just tend to use input and output these days to avoid the confusion. But sometimes people still use the word labeling, which means that you give a label or give a design output you know to you provide the output for certain input right you can have human labels you can have machine labeling so on and so forth okay so and there's a concept between about the output type so and it's called regression versus classification. So if the output is a continuous variable, for example, price, then it's called regression. So if the output is a discrete variable, for example, a label something like, you know, Flamingo, for example, you can label the image with some kind of like tags, right? So if the output is a tag, then it's a discrete concept. And then it's called labels. And the problem to assign labels to the input is called classification. So for example, if you are trying to know whether it's a house or townhouse, then that's two discrete variables. Then it's one discrete variable with two options, then that's called classification. And if you have a classification problem, then you cannot draw the, you cannot visualize in the same way. So you, I think this is one of the ways to visualize. You have two dimensional inputs, right? So loss size and square feet, and then you can label with like a triangle or a circle. And you can see like the way to classify whether this is a house or townhouse is probably by building some kind of classifier that separates the plane into two parts and you say everything above the line is a house and everything below the line is a townhouse. Something like that. And in lecture 3-5, we are talking about classification and this is actually very important even for these days because all of these large-language models fundamentally is a classification problem. When you're predicting the next text, next token, or the next word, the word is a discrete label. So it's just that you have a lot of labels. You have like 50k. This is probably 250k different words or tokens. And you are classifying into all of those discrete choices. You have to choose one next word among 50k possible options. And then you can talk about even high-dimensional inputs. So the inputs, eventually, you want to know everything about this property to be able to predict the price. So you can have living size, lot size, floors, conditions, zip codes, so on and so forth. So eventually everything is a high dimensional problem. And also the outputs can be also high dimensional as well. You know, here I'm only having the price, but you can have even much more complicated outputs. So, and some just, you know, as you can imagine, there are some kind of applications, you know, image classification. So this is a classification problem because each image has a label like, you know, which is the main object in the image, flamingo, quark, quail, you know, so on and so forth, Egyptian cat. And this is actually at the beginning of this AI era. So basically, I think Fei-Fei, she's a professor at Stanford. So she and her team collected this one million, this data set called ImageNet, which has one million image and label pairs. And one million pairs at that time is really big. The second largest data set was like 50k. It's like 20X bigger than the second biggest one. And then Jeff Hinton and Alex Krasavsky and Leah Seskever, they published the famous AlexNet paper, which was trained on this dataset. And we see it works and gets fantastic performance. And that's pretty much the beginning of this era of AI. Of course, there are several waves in the last 10 years. There was the vision innovation and then people moved to language. And then at the beginning, the language model is of one form. And then later on, we have the large language models. So basically, that's how this last 10 years has evolved. But everything started with this. And this is a very, very big data set so that you can do this very simple classification problem at this point. In 2026, this is a problem that's supposed to be solved. It's one task, first of all. So the only thing you can do with this is you can label it, nothing else. You cannot ask any questions about these images. So it's only one million pairs. And the accuracy is only... At that point, the first paper, I think I remember the accuracy was only 50%. And now it's like 95%, maybe 97%. Anyway, so the x is the raw pixels of the image. And y is the main object, which is a discrete object. And they envisioned... there was a few years people study you know people actually still use these kind of tools to do bounding box, localization you can because each image is not only one object you can locate every object and have bounding box for them and in this case the y is the bounding boxes the output is the bounding boxes. How do you describe the bounding boxes? You describe it by four numbers. One number for the left bottom corner and two numbers for the left bottom corner. That's like x or y coordinates for the bottom left corner and the two numbers for the top right corner. And with these two corners, you uniquely identify the bounding box. So basically, outputs are four numerical numbers and input is still the raw pixels. And machine transition is one of the superstring problems. So basically, you just have the input, which is English. The output, it could be Chinese or any other languages or vice versa. And so this is x to y. By the way, in this course, we don't cover too much about applications."
+ },
+ {
+  "start": 1086.72,
+  "end": 1091.02,
+  "text": "We are mostly trying to teach a little bit about the fundamental techniques"
+ },
+ {
+  "start": 1091.02,
+  "end": 1096.78,
+  "text": "behind these applications and use more toy examples to demonstrate the techniques."
+ },
+ {
+  "start": 1097.46,
+  "end": 1100.06,
+  "text": "If you really cover the applications, I think there are other lectures,"
+ },
+ {
+  "start": 1100.32,
+  "end": 1102.74,
+  "text": "other courses on campus that are more useful."
+ },
+ {
+  "start": 1104.74,
+  "end": 1186.6,
+  "text": "And deep learning, as I said, is the technique that enables all of this. So basically, it's a network which is very complicated. You know, I'm showing small examples. But actually, there are millions of neurons or billions of neurons in it. And maybe not billions of neurons, but there are billions of parameters. Each parameter is actually some kind of edge. We're not going into details today. So in some sense, this is kind of simulating, to some degree, simulating the human brains. So the neurons are the nodes and the edges are the synapses. And you give this image to it and then it also puts the labels. And we're going to talk about the basics about this. How do you define networks? What are some of the basics on how you define them? What are the important things to pay attention to? And then most importantly, how do you train the models by computing the gradient? Because you're going to define loss functions and then you do the so-called backpropagation. And this backpropagation is how you automatically compute the gradient of such a complex model or function. And that's lecture 7 and 8. So, okay. So that's two-part learning. Let me see how much time I'm spending. Okay. Any questions? Feel free to interrupt me at any point."
+ },
+ {
+  "start": 1186.6,
+  "end": 1187.86,
+  "text": "This is a very low-key lecture."
+ },
+ {
+  "start": 1187.86,
+  "end": 1190.74,
+  "text": "I think I will only spend probably 15 minutes"
+ },
+ {
+  "start": 1190.74,
+  "end": 1191.7,
+  "text": "if there's no question."
+ },
+ {
+  "start": 1194.9,
+  "end": 1198.24,
+  "text": "OK, anyway, so let's move on to unspressed learning."
+ },
+ {
+  "start": 1198.24,
+  "end": 1200.0,
+  "text": "So what does that mean?"
+ }
+]

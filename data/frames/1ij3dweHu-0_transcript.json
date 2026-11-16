@@ -1,0 +1,277 @@
+[
+ {
+  "start": 0.0,
+  "end": 13.6,
+  "text": "Okay. Hi, everyone."
+ },
+ {
+  "start": 13.6,
+  "end": 17.84,
+  "text": "Welcome back to lecture five on deep reinforcement learning."
+ },
+ {
+  "start": 17.84,
+  "end": 23.04,
+  "text": "Today, we're going to be talking about yet another paradigm of machine learning."
+ },
+ {
+  "start": 23.04,
+  "end": 24.8,
+  "text": "So, in the past few days,"
+ },
+ {
+  "start": 24.8,
+  "end": 26.92,
+  "text": "we've talked a lot about supervised learning."
+ },
+ {
+  "start": 26.92,
+  "end": 29.96,
+  "text": "Then yesterday, we've talked a lot about unsupervised learning."
+ },
+ {
+  "start": 29.96,
+  "end": 331.94,
+  "text": "Thank you. yet another paradigm of machine learning. So in the past few days, we've talked a lot about supervised learning. Then yesterday, we talked a lot about unsupervised learning. Today, reinforcement learning is yet another paradigm that we'll learn about. And specifically, we'll focus on the subset of reinforcement learning, which focuses on deep reinforcement learning, meaning that we train reinforcement learning models using deep neural networks. So I think actually one of the reasons why this field as a whole is so exciting is because it moves away from really everything that we've seen in this course so far. And like I mentioned, so far we've really been dealing in this world where we have pre-collected data sets. Either we have labels with those data sets or we have no labels in the unsupervised case. But in the reinforcement learning world, we actually have neither. And actually, we're oftentimes looking at situations where we are actively collecting data while the model is learning, which means that we're really trying to learn in very dynamic environments, which, if you think about it, is much more similar and much more aligned with how we as humans also learn as well. We learn by interacting with our world and learning from those interactions. Now, this obviously has very huge implications in many different fields that touch the real world, right? And you can imagine that, for example, in robotics, reinforcement learning plays a massive role in training robots how to also interact in our world, just like we learn in the same world as well. But a lot of the actual original advances and breakthroughs in reinforcement learning, especially deep reinforcement learning, have come in the field of gameplay. And the reason for this is because in the world of games, games are perfectly defined worlds in many right? They're much less uncertain than our own world and much more predictable than our own world. So a lot of the huge breakthroughs that we'll actually use as case studies in the class today will actually focus on games and strategies as a case study. And then we'll see actually how this has extended into the more recent advances with language modeling, because again, in language modeling, things are a lot more predictable than they are in the real world and we'll see how these deep reinforcement learning algorithms can also extend to massively improve the preferences and the alignment of language models to interact with humans as well. So to start let's actually summarize and set in place where reinforcement learning lives with respect to all of the other types of learning paradigms and learning problems that we've seen over the first few days of this course. We'll start first with supervised learning. The first three lectures that we had were all focused on supervised learning. And the paradigm here is that you have two things. You have a data set that has Xs and Y's. The x's are your inputs. The y's are your outputs. And importantly, this is a paired data set, meaning that for every x, you have a paired y. For every input, you have a paired label that is associated to that input. So for example, let's say you show a picture of an apple. That's your x, your input. The y, the label, be that a classification that this is an apple right now in the last lecture lecture four we saw an extension of this to unsupervised learning which all that means is that now we only have X's without associated wise so we only have a bunch of examples of things that look like apples and things other things in the world as well and unsupervised learning algorithms should just learn from that unstructured data not that this thing is an apple but this thing is probably like this other thing that it sees and it learns relationships between the distributions of the data that it that it's shown. Now reinforcement learning. How does this compare to reinforcement learning? So with reinforcement learning, we have data in the form of triplets. Now, we have states, actions, and rewards. So every piece of data, every sample of data, has these three components associated to it. And the objective function, the goal of of any reinforcement learning algorithm is to take those triplets and to take your your actor in the environment and to be able to maximize these rewards which is one of the pieces of your triplet and to maximize that reward over time right so naturally reinforcement learning is a temporal process? You're learning something over a sequence always, and you're trying to maximize rewards over the course of that horizon of the sequence. So for example, the same apple example that I gave earlier, the analogy would be that you don't necessarily need labels that this is an apple or that apples are good to eat, but just by observing and some apples and eating some other let's say not healthy food you could observe that apples make you live longer so apples are probably a good thing that you should eat in the future right this would be the connection to kind of place mentally and intuitively between these three different paradigms so today we'll focus on the third paradigm will only focus on on RL, and we'll focus on how we can build new algorithms to train RL models from scratch."
+ },
+ {
+  "start": 332.72,
+  "end": 343.52,
+  "text": "So before we go any further, let's set some foundations with terminology, because a lot of the terminology in RL is slightly different than the terminology that we've seen before."
+ },
+ {
+  "start": 343.52,
+  "end": 468.08,
+  "text": "But there's actually a lot of overlap as well, and we'll see that. And I tried to even show that hint at some of that in the first slide that we just walked through. So starting first with an agent, right? The agent is the thing that is taking actions in your world, right? So for example, if you're trying to train a drone to make deliveries, the drone is is the agent if you're trying to train a Super Mario character in an arcade game Super Mario is the agent right in the real world each of you are the agents acting in the world right now for every agent there's also an associated environment in which that agent lives and interacts in right? So this is where the agent exists and where it moves. Between these two paradigms, between the agent and the environment, the agent can always send actions to the environment, right? This is things that it can execute on or it can act on. Let's say, for example, movements in the environment, right? And these are typically defined within, let's say, for simplicity, a finite set of actions. So you could have a vocabulary of different actions that the agent could act upon within any given environment, and it can do this at any time step. So for example, in this very simplified example, let's say you're in a two-dimensional world, and your actions could be moving forwards, moving backwards, left, right. Let's say there's only four actions in this very simplified environment that this agent could take. So, the action space, or what's called capital A here on the bottom, is simply just the set of possible actions that this agent can take. So, here, the set of capital A is just covering four different actions Now going back in the other direction The environment also responds every time the agent takes an action the environment responds in kind With a new observation of what that agent should see so for example if the agent moves forward takes a step forward Its world what it sees around it changes as a result of that, right? So for every action, if the agent moves forward, takes a step forward, its world, what it sees around it, changes as a result of that, right?"
+ },
+ {
+  "start": 468.1,
+  "end": 475.98,
+  "text": "So for every action, there is a corresponding new observation that comes back in the form of what's called a state, right?"
+ },
+ {
+  "start": 476.22,
+  "end": 480.1,
+  "text": "So state is another key component of that triplet, if you remember."
+ },
+ {
+  "start": 480.22,
+  "end": 529.22,
+  "text": "There's actions and states that actions are being sent from the agent to the environment states are getting sent back as a result of those actions and every time you make an action let's say a time T let's say action of T so a of T the environment will respond back with a state of T plus 1 okay along with the state you'll also get a reward associated to the action that you just took. Okay, so for simplicity again, let's say that you're collecting coins in this two-dimensional world. Every time you move in one direction you may collect one coin or you may collect no coins, right? The coin you can think of here is roughly as a reward, but oftentimes you may have very sparse rewards, what's called. So you may not get any reward on any step. So for example,"
+ },
+ {
+  "start": 529.22,
+  "end": 535.0,
+  "text": "you're playing a game of chess. You may get no reward until you go to the last step in the game,"
+ },
+ {
+  "start": 535.04,
+  "end": 538.88,
+  "text": "and then you get all the reward or you get none of the reward. So those are called very delayed"
+ },
+ {
+  "start": 538.88,
+  "end": 543.52,
+  "text": "time horizons for rewards. And a big thing with rewards is that you don't need to receive them"
+ },
+ {
+  "start": 543.52,
+  "end": 606.22,
+  "text": "in a dense fashion. They can be extremely sp sparse and that's one of the big challenges now the total reward or what's also called the return of the agent is simply going to be defined as the sum of all rewards that this agent gets starting from the current time T so capital R of T that you can think of is just the sum of everything that you collect from this time point going forward. But in general, actually, we can actually expand this out, write it out like this, but there's a key point here is that oftentimes it's actually useful to not just consider the sum of all rewards that you take from this point on but also to discount some of the future things that you could get in the future let me give an example so if I could offer you five dollars today or five dollars in a year from now the reward is the same it's still five dollars but obviously you would rather the five dollars today because you discount the future reward. So what we say here"
+ },
+ {
+  "start": 606.22,
+  "end": 624.56,
+  "text": "is that capital R is not just a function of the sum of all future rewards, but you actually discount the future rewards by some gamma, and that gamma compounds over time. So as rewards go forward into time, you actually discount them, and that is actually your total return from this point on."
+ },
+ {
+  "start": 624.56,
+  "end": 625.52,
+  "text": "OK, any questions?"
+ },
+ {
+  "start": 625.52,
+  "end": 626.02,
+  "text": "Yes?"
+ },
+ {
+  "start": 626.02,
+  "end": 627.52,
+  "text": "Would it be negative?"
+ },
+ {
+  "start": 627.52,
+  "end": 628.46,
+  "text": "Absolutely."
+ },
+ {
+  "start": 628.46,
+  "end": 667.02,
+  "text": "So a simplistic example would be let's say again going back to the game of chess you win or you lose you could say positive reward plus one if you win negative reward negative one if you lose and oftentimes it's actually quite helpful to define like a normalization of rewards so even to even if let's say like in the natural framing of a problem let's say collecting coins for example it could be you could say this is a reward of 0 or 1 if you collect a coin in the world or not sometimes it's actually helpful to make it a negative reward just to encourage a penalty it's more of like a penalty in that framing to the algorithm as well. Yes? In the game of chess, you get the reward at the end."
+ },
+ {
+  "start": 667.38,
+  "end": 672.0,
+  "text": "So how do you measure reward with the discount pattern?"
+ },
+ {
+  "start": 672.64,
+  "end": 673.22,
+  "text": "Okay, great."
+ },
+ {
+  "start": 673.32,
+  "end": 676.16,
+  "text": "So the question is, in the game of chess, you get the reward all the way at the end,"
+ },
+ {
+  "start": 676.22,
+  "end": 679.42,
+  "text": "and you get nothing in between the current time point and the future."
+ },
+ {
+  "start": 680.0,
+  "end": 681.82,
+  "text": "So the question is, how do you measure that, right?"
+ },
+ {
+  "start": 681.9,
+  "end": 684.02,
+  "text": "And the answer is that it's still measured in this."
+ },
+ {
+  "start": 684.12,
+  "end": 685.36,
+  "text": "You'll just get it all the way at the end."
+ },
+ {
+  "start": 685.36,
+  "end": 689.48,
+  "text": "So one of these time points, somewhere far on the right-hand side,"
+ },
+ {
+  "start": 947.96,
+  "end": 949.1,
+  "text": "We'll be right back. So the question is how do you measure that, right? And the answer is that it's still measured in this. You'll just get it all the way at the end. So one of these time points, somewhere far on the right-hand side, will be a positive one or a negative one. And just you discount that back all the way into the future and that turns into your total return. But we'll see actually how the agent has to learn from that. So the tricky part is that even though it's coming from a very far time horizon in the future you still have to learn what to do today right and that's the hard part so we'll see more about that later through the lecture yes we'll get to all of these questions so right now just definitions. Are all the definitions clear in terms of what each of these terminologies mean for now? OK, good. Yeah, we'll get to all of the how questions in a second. What's the difference between state and reward? OK, great question. Yes, so the difference between state and reward. So state is, think of this as just a snapshot of your environment, right? If you're playing a game of chess, it's where all the pieces are. Reward is telling you what the result, what the penalty or the reward, I guess you could say, on that action is. So both happen at every time step. Some may, like rewards may be zero, of course. You may have sparse rewards, but each one you'll get at every time step think of the state as a snapshot of your environment though so state importantly does not depend on the goodness of your action right you will see a state regardless of what action you take unless you lose the game entirely of course right but rewards will directly depend on the goodness of of action okay excellent so let's continue a little bit with some of these definitions and then we'll go into more of the learning side in a second there's this very important function in reinforcement learning called the Q function right and actually almost at least half of today's lecture will be focused on this, this Q function. So we already learned about the R of T, capital R of T, which is the return from this point T onto the future. And that's the total return discounted by future rewards. Q, or the Q function, is going to be a function of two things. It's a function of the state and the action. And importantly, this is a function of the state at time t, the current state, and the action that you take at time t when you see that state. And all the Q function tells you is that if you're in this state and you take this action, what is your expected total return that you should receive as a result of that action in that state? So obviously, if you take a very good action in that state the Q function should should demonstrate that the that this was a good action it would be a higher total return if it's a bad action then you would also see that reflected as well okay so now let me pose this as is question which is let's assume that I give you this magical Q function I haven't told you how to learn it yet we'll get to that in a second let's assume I just give you this function so you can plug in any state and any action and I give this to you it's a black box and the question for all of you is, if you find yourself in some state, and in some state, you observe that state, is there an algorithm that you can think of? Is there a step-by-step process that you could think of in order to determine what the optimal action should be if you're in that state? Any ideas? Yes. You can maximize the Q function. Yes, exactly. So the answer is you can maximize the Q function. All that means is you would plug in all possible actions. Let's say you have a list of possible actions. You plug them all in. And you see which one maximizes the Q function. You pick the action that does that. And you continue. Excellent, OK. So that's exactly right. Ultimately, though, what we really need for an agent is what's called a policy. It's doing exactly what was just mentioned. A policy is nothing more than now a function off of just the state. So policy is what's here called pi. Pi of S is going to be resulting in the action that you should take for any given input state. So if you're given a state,"
+ },
+ {
+  "start": 949.1,
+  "end": 950.38,
+  "text": "what is the corresponding action"
+ },
+ {
+  "start": 950.38,
+  "end": 951.4,
+  "text": "that you should take at that state?"
+ },
+ {
+  "start": 951.4,
+  "end": 952.62,
+  "text": "Yes?"
+ },
+ {
+  "start": 952.62,
+  "end": 955.78,
+  "text": "How does Q make sense without the future actions?"
+ },
+ {
+  "start": 958.38,
+  "end": 961.96,
+  "text": "So Q, actually, so if you look at the output here,"
+ },
+ {
+  "start": 961.96,
+  "end": 966.72,
+  "text": "so you're expected, so this is your expected return"
+ },
+ {
+  "start": 966.72,
+  "end": 969.96,
+  "text": "if you take this action in this current state."
+ },
+ {
+  "start": 969.96,
+  "end": 1086.5,
+  "text": "Thank you. If you look at the output here, right, so you're expected, right? So, like, this is your expected return if you take this action in this current state. Exactly. So, like, some actions, even though, let's say, again, go back to the game of chess, there are some actions that very concretely, if you take this action, you're in a bad result of the game, right? And, like, there's always going to be this expected return that even a good action or a bad action will take. Some actions are in the middle. They keep you in the spread of the distribution. But importantly, this does not capture the spread of the distribution. It's the expected value of the returns that you'll get for all future times. Okay, so now maybe going back to the strategy that was mentioned mentioned earlier right if you wanted to define this policy and that's just simply saying for any given action how do you pick the right excuse me for any given state how do you pick the right action that's your policy function the strategy as as was mentioned should just choose the action that maximizes your future reward, right? You do this by simply maximizing, doing a search over all possible actions, plug in all possible actions, find the maximum reward that comes out, and pick the action that yielded that maximum reward. Okay, so this is all, yep ahead so the expected value it's the mean of the of the reward future rewards that you would get if you take this action from this state. So it's effectively measuring the goodness of this action from your current state in time. So the randomness is coming from the fact that your policy is random, and also the environment that generates these actions is also random?"
+ },
+ {
+  "start": 1086.5,
+  "end": 1088.78,
+  "text": "The randomness is coming from a few things."
+ },
+ {
+  "start": 1088.78,
+  "end": 1091.24,
+  "text": "Number one is that you could take future bad actions"
+ },
+ {
+  "start": 1091.24,
+  "end": 1092.66,
+  "text": "in the future."
+ },
+ {
+  "start": 1092.66,
+  "end": 1094.2,
+  "text": "So there's a full distribution of things"
+ },
+ {
+  "start": 1094.2,
+  "end": 1096.38,
+  "text": "that you could take after this time, as well, that"
+ },
+ {
+  "start": 1096.38,
+  "end": 1098.16,
+  "text": "will spread the distribution."
+ },
+ {
+  "start": 1098.16,
+  "end": 1100.38,
+  "text": "But some things, even at this one time,"
+ },
+ {
+  "start": 1100.38,
+  "end": 1102.9,
+  "text": "will impact that distribution and cut off certain parts of it"
+ },
+ {
+  "start": 1102.9,
+  "end": 1104.14,
+  "text": "for you already."
+ },
+ {
+  "start": 1104.14,
+  "end": 1104.64,
+  "text": "Right?"
+ },
+ {
+  "start": 1104.64,
+  "end": 1108.4,
+  "text": "It's just a distribution of actions."
+ },
+ {
+  "start": 1108.4,
+  "end": 1109.86,
+  "text": "That's what you're doing here."
+ },
+ {
+  "start": 1109.86,
+  "end": 1186.78,
+  "text": "Thank you for watching. time will impact that distribution and cut off certain parts of it for you already, right? Correct, yes, but given the current action and given the current state that you're in right now. Yes, yes, correct, correct. Okay, last question and then we'll push forward. For that policy though, you're not like, a search in the entire space and then coming back. I'm assuming you have a policy that's, like, good enough. Right, so right now, exactly. So right now I have told you nothing about how to actually compute R of T. I said I just give you this magical Q function. We're going to get to actually learning this function in the next part. And that's actually the whole part of the lecture, actually, is, like, how to learn course if you had this q function it's trivial right it's like you just literally plug in every action and you pick the one that's the best result okay so that's exactly what we'll focus on for the rest of the class we'll focus on two different ways to learn that policy function one does this by learning the q function and then basically plug in every action exactly as we saw before and picking the action that results in the highest total return. And then the second way is going to be something called policy learning algorithms, which try to directly learn the policy and skip over the Q function, right? So there's two different ways of doing this. We'll see both ways over over the course of the class but let's first focus on what's called value"
+ },
+ {
+  "start": 1186.78,
+  "end": 1190.26,
+  "text": "learning which basically what means that you want to learn the value of the Q"
+ },
+ {
+  "start": 1190.26,
+  "end": 1196.24,
+  "text": "function and then we'll use that in the way that we previously saw okay so let's"
+ },
+ {
+  "start": 1196.24,
+  "end": 1200.0,
+  "text": "start by just building up a bit more intuition on the Q function because I can"
+ }
+]

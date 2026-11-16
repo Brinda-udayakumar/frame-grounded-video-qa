@@ -1,0 +1,297 @@
+[
+ {
+  "start": 0.0,
+  "end": 26.86,
+  "text": "It was about 1953 when a noted philosopher here at MIT named Hubert Dreyfus wrote a paper about 1963"
+ },
+ {
+  "start": 26.86,
+  "end": 46.52,
+  "text": "in which he alleged had a heading titled Computers Can't Play Chess. Of course, he was subsequently invited over to the Artificial Intelligence Laboratory to play the Greenblatt chess machine, and of course he lost."
+ },
+ {
+  "start": 46.52,
+  "end": 52.06,
+  "text": "Whereupon Seymour Papert wrote a rebuttal to Dreyfus' famous"
+ },
+ {
+  "start": 52.06,
+  "end": 56.1,
+  "text": "paper, which had a subject heading, Dreyfus can't play"
+ },
+ {
+  "start": 56.1,
+  "end": 57.36,
+  "text": "chess either."
+ },
+ {
+  "start": 59.92,
+  "end": 62.28,
+  "text": "But in a strange sense, Dreyfus might have been right"
+ },
+ {
+  "start": 62.28,
+  "end": 165.56,
+  "text": "and would have been right if he were to have said, computers can't play chess the way humans play chess yet. In any case, around about 1968, a chess master named David Levy bet noted founder of artificial intelligence, John McCarthy, that no computer would beat the world champion within 10 years. And five years later, McCarthy gave up because it had already become clear that no computer would win in a way that McCarthy wanted it to win. That is to say, by playing chess the way humans play chess. But then 20 years after that, in 1997, Deep Blue beat the world champion, and chess suddenly became uninteresting. But we're going to talk about games today because there are elements of game play that do model some of the things that go on in our head. And if they don't model things that go on in our head, they do model some kind of intelligence. And if we're to have a general understanding of what intelligence is all about, we have to understand that kind of intelligence, too. So we'll start off by talking about various ways that we might design a computer program to play a game, like chess. And we'll conclude by talking a little bit about what Deep Blue adds to the mix other than tremendous speed. So that's our agenda. By the end of the hour, you'll understand and be able to write your own Deep Blue if you feel like it. First, we want to talk about how it might be possible for a computer to play chess."
+ },
+ {
+  "start": 165.56,
+  "end": 225.78,
+  "text": "Let's talk about several approaches that might be possible. Approach number one is that the machine might make a description of the board, same way a human would. Talk about pawn structure, king safety, whether it's a good time to castle, that sort of thing. So it would be analysis and perhaps some strategy mixed up with some tactics. And all that would get mixed up and finally result in some kind of move. So if this is the game board, the move, the next thing to do would be determined by some process like that. And the trouble is, no one knows how to do it. And so in that sense, Dreyfus is right. None of the game playing programs today incorporate any of that kind of stuff. So since nobody knows how to do that, we can't talk about it, so we can talk about other ways, though,"
+ },
+ {
+  "start": 225.78,
+  "end": 226.88,
+  "text": "that we might try."
+ },
+ {
+  "start": 226.88,
+  "end": 326.76,
+  "text": "For example, we could have if-then rules. How would that work? That would work this way. You look at the board, represented by this node here, And you say, well, if it's possible to move the queen pawn forward by one, then do that. So it doesn't do any evaluation of the board. It doesn't try anything. It just says, let me look at the board and select a move on that basis. So that would be a way of approaching a game situation like this. Here's the situation. Here are the possible moves. And one is selected on the basis of an if-then rule like so. And nobody can make a very strong chess player that works like that. Curiously enough, someone has made a pretty good checkers playing program that works like that. Checks to see what moves are available on the board, ranks them, picks the highest one that's available. But in general, that's not a very good approach. It's not very powerful. You couldn't make it. Well, when I say couldn't, it means I can't think of any way that you could make a strong chess playing program that way. So the third way to do this is to look ahead and evaluate. What that means is you look ahead like so, you see"
+ },
+ {
+  "start": 326.76,
+  "end": 330.24,
+  "text": "all the possible consequences of moves, and you say, which"
+ },
+ {
+  "start": 330.24,
+  "end": 334.3,
+  "text": "of these board situations is best for me?"
+ },
+ {
+  "start": 334.3,
+  "end": 337.08,
+  "text": "So that would be an approach that comes in here like so and"
+ },
+ {
+  "start": 337.08,
+  "end": 341.8,
+  "text": "says, which one of those three situations is best?"
+ },
+ {
+  "start": 341.8,
+  "end": 506.08,
+  "text": "And to do that, we have to have some way of evaluating the situation, deciding which of those is best. And to do that, we have to have some way of evaluating the situation, deciding which of those is best. Now, I want to do a little brief aside, because I want to talk about the mechanisms that are popularly used to do that kind of evaluation. In the end, there are lots of features of the chess board. Let's call them F1, F2, and so on. And we might form some function of those features. And that overall is called the static value. So it's static because you're not exploring any consequences of what might happen. You're just looking at the board as it is, checking the kink safety, checking the pawn structure. Each of those produces a number, feeds into this function, out comes a value. And that is a value of the board seen from your perspective. Now normally, this function, g, is reduced to a linear polynomial. So in the end, the most popular kind of way of forming a static value is to take f1, multiply it times some constant c1, add c2, multiply it times f2, and that is a is a linear scoring polynomial. So we could use that function to produce numbers from each of these things, and then pick the highest number, and that would be a way of playing the game. Actually, a scoring polynomial is a little bit more than we need, because all we really need is a method that looks at those three boards and says, I like this one best. It doesn't have to rank them. It doesn't have to give them numbers. All it has to do is say which one it likes best. So one way of doing that is to use a linear scoring polynomial, but it's not the only way of doing that. So that's number two and number three. But now what else might we do? Well, if we reflect back on some of the searches we talked about, what's the base case against which everything else is compared? What's the way of doing search that doesn't require any intelligence, just brute force? We could use the British Museum algorithm and simply evaluate the entire tree of possibilities. I move, you move, I move, you move, all the way down to what?"
+ },
+ {
+  "start": 506.08,
+  "end": 508.86,
+  "text": "Maybe 100, 50 moves."
+ },
+ {
+  "start": 508.86,
+  "end": 511.82,
+  "text": "You do 50 things, I do 50 things."
+ },
+ {
+  "start": 511.82,
+  "end": 515.54,
+  "text": "So before we can decide if that's a good idea or not, we"
+ },
+ {
+  "start": 515.54,
+  "end": 538.04,
+  "text": "probably ought to develop some vocabulary. So consider this tree of moves."
+ },
+ {
+  "start": 538.04,
+  "end": 542.54,
+  "text": "There'll be some number of choices"
+ },
+ {
+  "start": 542.54,
+  "end": 544.74,
+  "text": "considered at each level."
+ },
+ {
+  "start": 544.74,
+  "end": 547.28,
+  "text": "And there'll be some number of levels."
+ },
+ {
+  "start": 547.28,
+  "end": 549.94,
+  "text": "So the standard language for this is to call this the"
+ },
+ {
+  "start": 549.94,
+  "end": 545.32,
+  "text": "We'll be some"
+ },
+ {
+  "start": 545.32,
+  "end": 725.24,
+  "text": "number of levels. So the standard language for this is to call this the branching factor. And in this particular case, b is equal to 3. This is the depth of the tree. And in this case, d is 2. So now that produces a certain number of terminal or leaf nodes. How many of those are there? Well, that's a pretty simple computation, right? It's just b to the d. Right, Christopher, b to the d? So if you have b to the d at this level, you have 1. b to the d at this level, you have b. b to the d at this level, you have b squared. So b to the d, in this particular case, is 9. So now we can use this vocabulary we've developed to talk about whether it's reasonable to just do the British Museum algorithm, be done with it, forget about chess, and go home. Well, let's see, it's pretty deep down there. If we think about chess, and we think about a standard game which each person does 50 things, that gives a d of about 100. And if you think about the branching factor in chess, it's generally presumed to be, depending on the stage of the game and so on and so forth, it varies, but it might average around 14 or 15. If it were just 10, that would be 10 to the 100th, right? But it's a little more than that, because the branching factor is more than 10. So in the end, it looks like, according to Claude Shannon, there are about 10 to the 120th leaf nodes down there. And if you're going to do a British Museum treatment of this tree, you'd have to do 10 to the 120th static evaluations down there at the bottom, if you're going to see which one of the moves is best at the top. So is that a reasonable number? You know, it didn't used to seem practicable. It used to seem impossible. But now we've got cloud computing everything, and maybe we could actually do that. Right? What do you think, Manasa? Can you do that? Getting the computers going in the cloud? No? You're not sure? Should we work it out? Let's work it out. I need some help, especially from any of you who are studying cosmology."
+ },
+ {
+  "start": 727.72,
+  "end": 729.82,
+  "text": "So we'll start with how many atoms are there in the"
+ },
+ {
+  "start": 729.82,
+  "end": 731.06,
+  "text": "universe?"
+ },
+ {
+  "start": 733.6,
+  "end": 734.92,
+  "text": "Volunteers?"
+ },
+ {
+  "start": 734.92,
+  "end": 739.32,
+  "text": "10 to the 38th has been offered."
+ },
+ {
+  "start": 739.32,
+  "end": 742.66,
+  "text": "That's way too low."
+ },
+ {
+  "start": 742.66,
+  "end": 766.76,
+  "text": "Last time I looked, it was about 10 to the 80th atoms in the universe. The next thing I'd like to know is how many seconds are there in a year? It's a good number to have memorized. And that number is approximately pi times"
+ },
+ {
+  "start": 766.76,
+  "end": 768.0,
+  "text": "10 to the seventh."
+ },
+ {
+  "start": 773.34,
+  "end": 776.18,
+  "text": "So how many nanoseconds in a second?"
+ },
+ {
+  "start": 776.18,
+  "end": 777.44,
+  "text": "That gives us 10 to the ninth."
+ },
+ {
+  "start": 783.06,
+  "end": 886.66,
+  "text": "And at last, how many years are there in the history of the universe? She offers something on the order of 10 billion, maybe 14 billion, but we'll say 10 billion to make our calculation simple. So that's 10 to the 10th years. So if we add all that up, 80, 90 plus 16, that's 10 to the 106th year, 10 to the 106th nanoseconds in the history of the universe multiplied times the number of atoms in the universe. So if all of the atoms in the universe were doing static evaluations at nanosecond speeds since the beginning of the Big Bang, it would still be 14 orders of magnitude short. So it would be a pretty good cloud, would have to harness together lots of universes. So the British Museum algorithm we're going to have to do is we're going to have to put some things together and hope for the best. So the fifth way is the way we're actually going to do it."
+ },
+ {
+  "start": 886.66,
+  "end": 893.36,
+  "text": "And what we're going to do is we're going to look ahead,"
+ },
+ {
+  "start": 893.36,
+  "end": 1126.6,
+  "text": "not just one level, but as far as possible. So, we consider not only the situation that we've developed here, but we'll try to push that out as far as we can, and look at the static values of the leaf nodes down here, and somehow use that as a way of playing the game. So that is number five. Number four is going all the way down there. And this, in the end, is all that we can do. This idea is multiply invented, most notably by Claude Shannon, and also by Alan Turing, who I found out from a friend of mine spent a lot of lunchtime conversations. They spent a lot of lunchtime conversations talking with each other about how a computer might play chess against the future when there would be computers. So Donald Mickey and Alan Turing also invented this over lunch while they were taking some time off from cracking the German codes. Well, what is the method? I want to illustrate the method with the simplest possible tree. So we're going to have a branching factor of 2, not 14, and we're going to have a depth of 2, not something highly serious. So here's the game tree, and there are going to be some numbers down here at the bottom, and these are going to be the value of the board from the perspective of the player at the top. And let us say that the player at the top would like to drive the play as much as possible toward the big numbers. So we're going to call that player the maximizing player. He would like to get over here to the 8, because that's the biggest number. There's another player, his opponent, which we'll call the minimizing player. And he's hoping that the play will go down to the board situation that's as small as possible, because his view is the opposite of the maximizing player. Hence the name Minimax. But how does it work? Do you see which way the play is going to go? How would you decide which way the play is going to go? Well, it's not obvious at a glance. Do you see which way it's going to go? It's not obvious at a glance. But if we do more than a glance, if we look at the situation from the perspective of the minimizing player here at the middle level, it's pretty clear that if the minimizing player finds himself in that situation, he's going to choose to go that way. And so the value of this situation from the perspective of the minimizing player is 2. It'd never go over there to the 7. Similarly, if the minimizing player is over here, with a choice between going toward a 1 or toward an 8, he'll obviously go toward a 1. And so the value of that board situation, from the perspective of the minimizing player, is 1. So now we've taken the scores down here at the bottom of the tree, and we've backed them up one level. And you see how we can just keep doing this? Now the maximizing player can see that if he goes to the left, he gets a score of 2. If he goes to the right, he only gets a score of 1. So he's going to go to the left. And so overall then, the maximizing player is going to have a 2 as"
+ },
+ {
+  "start": 1126.6,
+  "end": 1130.62,
+  "text": "the perceived value of that situation there at the top."
+ },
+ {
+  "start": 1130.62,
+  "end": 1131.96,
+  "text": "So that's the minimax algorithm."
+ },
+ {
+  "start": 1131.96,
+  "end": 1133.42,
+  "text": "It's very simple."
+ },
+ {
+  "start": 1133.42,
+  "end": 1136.28,
+  "text": "You go down to the bottom of the tree, you compute static"
+ },
+ {
+  "start": 1136.28,
+  "end": 1140.6,
+  "text": "values, you back them up level by level, and then you decide"
+ },
+ {
+  "start": 1140.6,
+  "end": 1142.06,
+  "text": "where to go."
+ },
+ {
+  "start": 1142.06,
+  "end": 1145.42,
+  "text": "And in this particular situation, the maximizer goes"
+ },
+ {
+  "start": 1145.42,
+  "end": 1147.9,
+  "text": "to the left and the minimizer goes to the left, too."
+ },
+ {
+  "start": 1147.9,
+  "end": 1149.88,
+  "text": "So the play ends up here."
+ },
+ {
+  "start": 1149.88,
+  "end": 1145.38,
+  "text": "Thank you. And then you decide where to go. And in this particular situation, the maximizer goes"
+ },
+ {
+  "start": 1145.38,
+  "end": 1147.88,
+  "text": "to the left, and the minimizer goes to the left, too."
+ },
+ {
+  "start": 1147.88,
+  "end": 1151.94,
+  "text": "So the play ends up here, far short of the 8 that the"
+ },
+ {
+  "start": 1151.94,
+  "end": 1154.62,
+  "text": "maximizer wanted, and less than the 1 that the"
+ },
+ {
+  "start": 1154.62,
+  "end": 1155.66,
+  "text": "minimizer wanted."
+ },
+ {
+  "start": 1155.66,
+  "end": 1157.12,
+  "text": "But this is an adversarial game."
+ },
+ {
+  "start": 1157.12,
+  "end": 1159.04,
+  "text": "You're competing with each other, so you don't expect to"
+ },
+ {
+  "start": 1159.04,
+  "end": 1160.3,
+  "text": "get what you want."
+ },
+ {
+  "start": 1163.94,
+  "end": 1186.44,
+  "text": "So maybe we ought to see if we can make that work. There's a game tree. Do you see how it goes? Let's see if the system can figure it out. So there it goes, crawling its way through the tree."
+ },
+ {
+  "start": 1186.44,
+  "end": 1189.4,
+  "text": "This is a branching factor of two, just like our sample, but"
+ },
+ {
+  "start": 1189.4,
+  "end": 1191.62,
+  "text": "now four levels."
+ },
+ {
+  "start": 1191.62,
+  "end": 1193.74,
+  "text": "You can see that it's got quite a lot of work to do."
+ },
+ {
+  "start": 1193.74,
+  "end": 1200.0,
+  "text": "That's two to the fourth, that's one, two, three,"
+ }
+]

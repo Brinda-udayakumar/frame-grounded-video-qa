@@ -1,0 +1,27 @@
+# YouTube IDs of the 25 videos collected (first 20 minutes of each are used).
+# The 14 marked * were selected for question generation.
+1ij3dweHu-0 *
+2fq9wYslV0A *
+40Ql7hdaJfU
+8478mtwiToM *
+8rXD5-xhemo
+Bl4Feh_Mjvo
+DATnpGoGhM8 *
+DzpHeXVSC5I *
+II4giR4vOOo *
+NDaQhV9UR2c
+PMaCgrH5lH4
+STjW3eH0Cik *
+TjZBTDzGeGg
+YItZfWDobck
+aVJy4O5TOk8 *
+alfdI7S6wCY *
+b80by3Xk_A8 *
+d02VkQ9MP44 *
+dyNGd06MWn4
+fyc0Jzr74y4 *
+jGwO_UgTS7I
+pqIcoskUuWs *
+pwQ0l4hFCVI
+rmVRLeJRkl4 *
+zbHXQRUNlH0

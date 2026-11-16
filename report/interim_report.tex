@@ -1,0 +1,588 @@
+% CSE 576 Project 8 -- Intermediate project report (ACL format, 8 pages + refs + appendix)
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\newcommand{\RepoURL}{\url{https://github.com/Brinda-udayakumar/frame-grounded-video-qa}}
+
+\title{Looking When It Matters: Frame-Grounded Question Answering\\
+over On-Screen Content in Lecture Videos\\[2pt] \large Intermediate Project Report}
+
+\author{Brinda Udayakumar \qquad Dhriti Girish \qquad Ke Chen \qquad Xiaolin Zhou \\
+  Arizona State University \\
+  \texttt{\{budayaku, dgirish3, kchen241, xzhou226\}@asu.edu}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Video assistants answer questions mostly from the transcript, so they fail when the answer is only
+shown on screen: a number in a table, a label in a diagram, a line of code. Since the proposal we have
+built and run the first half of our system end to end. We collected 25 educational machine learning
+videos, turned each into a few dozen distinct screens, and automatically generated 414
+\emph{transcript-blind} questions (308 answerable, 106 unanswerable) that pass three automatic checks.
+Our training-free system v0 retrieves screens with BM25, BGE-M3 and CLIP and lets Qwen2.5-VL-7B answer
+while citing a screen. Transcript-only retrieval answers 0.6\% of the questions, an OCR-text dump
+59.7\%, our system 66.2\% (95\% CI 61.0--71.8) and an oracle given the correct screen 88.6\%. When the
+right screen is retrieved, our reader is as accurate as the oracle (87\%), so the remaining gap is
+retrieval, where we also find that adding CLIP to the fusion hurts. All vision-language systems answer
+34--41\% of unanswerable questions, which sets the target for the verification step we build next.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+
+Lecture videos carry much of their content on screen. A slide lists the accuracy of five models, a
+chalkboard graph shows edge weights, a notebook cell prints a version number, and the speaker never
+reads these aloud. Assistants that work from the transcript, which is how most deployed video QA
+works, cannot answer questions about such content and either refuse or guess. Our project asks how much
+a training-free system gains by \emph{looking} at the right frame, and how to make it look only when
+the answer is on screen.
+
+The proposal planned two halves. The first half builds the data and a working baseline system: a
+benchmark of questions whose answers are on screen but not in the transcript, a screen index for each
+video, hybrid retrieval, an answering model that cites the screen it used, and the baselines. The
+second half adds a router that decides whether to look, a verification step that lets the system
+abstain, a hierarchical screen index and multi-turn dialogue. This report covers the first half, which
+now runs end to end on one A100 GPU, and the results it produced.
+
+\paragraph{Findings so far.}
+(1) The generated questions are transcript-blind in practice: transcript-only RAG answers 2 of 308.
+(2) Seeing screens helps: our system beats an OCR-text dump of every screen by 6.5 points overall and by
+21 points on numeric answers, and refuses far less often.
+(3) Retrieval, not reading, is the bottleneck: with the gold screen in the top five the reader is right
+87\% of the time, close to the oracle's 88.6\%, but the gold screen is retrieved only 57\% of the time.
+(4) CLIP is the weakest retriever, and fusing it in lowers Recall@5 from 61.7 to 56.8.
+(5) Unanswerable questions are answered 34--41\% of the time, partly from the model's world knowledge
+and partly because some automatically labelled ``unanswerable'' questions can be worked out from the
+screen.
+
+%=====================================================================
+\section{Progress and Implementation}
+
+\subsection{Status against the proposal}
+
+Table~\ref{tab:status} lists every component of the proposal. All of the data and system work planned
+for the first half is implemented and was run on the full dataset; the components marked ``second
+half'' were planned for after this checkpoint.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.66\columnwidth}l@{}}
+\toprule
+\textbf{Component} & \textbf{Status} \\
+\midrule
+Video collection, screen extraction, ASR & done \\
+Screen text reading (VLM) & done \\
+Transcript-blind question generation & done \\
+Automatic checks (3 gates), trick questions & done \\
+Follow-up conversations (3 turns) & done (10) \\
+Screen index (text and image embeddings) & done \\
+Hybrid retrieval (BM25, BGE-M3, CLIP, RRF) & done \\
+Answering with a cited screen & done \\
+Baselines B1, B3, oracle; metrics, CIs & done \\
+Retriever comparison (BM25, BGE-M3, CLIP, RRF) & done \\
+Human review of the question set & tool ready \\
+Router (spoken vs.\ shown) & second half \\
+Verification and abstention & second half \\
+Hierarchical index, dialogue state & second half \\
+Baselines B2, B4, B5; further ablations & second half \\
+\bottomrule
+\end{tabular}
+\caption{Proposal components and their status at the checkpoint.}
+\label{tab:status}
+\end{table}
+
+\subsection{Changes from the proposal and why}
+
+\paragraph{Source videos.} We planned to start from SlideSpeech \citep{wang2024slidespeech}. Its
+download is no longer available (the storage bucket returns \texttt{NoSuchKey}), and its mirror was
+unreachable from the ASU Sol cluster. We therefore collected our own set of public educational videos
+from YouTube and transcribe them ourselves with Whisper. This costs about 1.5 minutes of GPU time per
+video and gives us full control over the material. M3AV \citep{chen2024m3av} and ViTexQA
+\citep{guo2026vitexqa} remain planned as second test sets.
+
+\paragraph{Questions are generated, not written by hand.} Writing several hundred questions whose
+answer is visible but never spoken requires watching every video against its transcript. Instead a
+vision-language model writes candidate questions from the text that is on screen but missing from the
+transcript, and three automatic checks remove questions that fail (\S\ref{sec:gates}). A
+review spreadsheet for human checking is built but has not yet been used, so all results below are on
+the automatically verified set.
+
+\paragraph{Screen text from a VLM instead of PaddleOCR.} Qwen3-VL-8B reads each screen, including
+formulas (as LaTeX), table cells and code, which a line-level OCR engine handles poorly. Swapping in
+PaddleOCR becomes an ablation.
+
+\paragraph{Flat index first.} The three-level screen tree from the proposal is built on top of the
+flat index next; the flat version then serves as baseline B4.
+
+\subsection{Dataset construction}
+
+\paragraph{Videos.} We searched YouTube for lectures from public ML and AI courses and kept 25 videos
+longer than 25 minutes, downloaded at 480p. The 14 videos selected for questions come from MIT 6.S191
+Introduction to Deep Learning (5), Stanford CS224N NLP with Deep Learning (4), Stanford CS231N (2),
+Stanford CS229 (1) and two lectures on game search, one from MIT 6.034. They mix slide decks,
+chalkboard lectures and one screen-recorded Hugging Face tutorial from CS224N, which is the hardest case:
+dense small text that changes quickly. We use the first 20 minutes of each video
+(Appendix~\ref{app:videos} lists the videos).
+
+\paragraph{From video to screens.} Frames are sampled every two seconds and compared with a perceptual
+hash. A run of near-identical frames becomes one \emph{screen}, and we keep the \emph{last} frame of
+the run, because slides that build up step by step show the most content at the end. Screens shown for
+less than four seconds are dropped. A 20-minute video yields 17 to 95 screens (57 on average).
+
+\paragraph{Transcripts and screen text.} Whisper large-v3 \citep{radford2023whisper} transcribes the
+audio in 30-second chunks. Qwen3-VL-8B-Instruct transcribes all text on each screen, one element per
+line, with formulas in LaTeX (prompt in Appendix~\ref{app:prompts}).
+
+\paragraph{Finding unspoken content.} For every screen we list the lines whose content words and numbers
+never occur in the transcript. Numbers are also checked in spoken form, so ``27.4'' on a screen counts as
+spoken if the lecturer said ``twenty seven point four''. Videos are ranked by how much unspoken content
+their screens carry, and questions come from the 14 richest of the 25 videos, 20 screens each.
+
+\paragraph{Question generation.} Qwen3-VL-8B sees the screen image and its unspoken lines and writes two
+short-answer questions whose answer comes from those lines and is clearly readable. Questions must
+identify the screen by its content (``In the weighted graph on the right\ldots''), not by a timestamp.
+For a share of screens it also writes a \emph{trick} question that sounds related but asks for a detail
+not shown anywhere on the screen; these test whether a system abstains.
+
+\paragraph{Automatic checks.}\label{sec:gates}
+Every answerable candidate must pass three gates:
+(a) \emph{lexical}: the answer's content tokens do not all appear in the transcript;
+(b) \emph{transcript-only}: the model given the full transcript, but no image, answers
+\textsc{not in transcript} or gives a wrong answer;
+(c) \emph{image consistency}: the model given only the screen gives the same answer, which removes
+ambiguous questions. A trick question is kept only if both (b) and (c) refuse it. At test time a
+different model (Qwen2.5-VL-7B) answers, so no model is graded on questions it wrote itself.
+
+\paragraph{Conversations.} For 20 screens the model rewrites the questions into a three-turn
+conversation whose later turns refer back (``that table'', ``the row below it'') and adds a final new
+turn; each turn also stores a standalone version. A conversation is kept if its answers pass the image
+check; 10 of 20 were kept. They are not yet used in evaluation.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Videos collected / used for questions & 25 / 14 \\
+Screens per video (mean, range) & 57 (17--95) \\
+Answerable candidates generated & 467 \\
+\quad removed by gate (a) lexical & 99 \\
+\quad removed by gate (b) transcript-only & 10 \\
+\quad removed by gate (c) image consistency & 50 \\
+Answerable questions kept & \textbf{308} \\
+Unanswerable questions kept (of 160) & \textbf{106} \\
+Three-turn conversations kept (of 20) & 10 \\
+\midrule
+Types: label/number/formula/code & 174/91/33/9 \\
+\bottomrule
+\end{tabular}
+\caption{Dataset statistics after the automatic checks.}
+\label{tab:data}
+\end{table}
+
+Table~\ref{tab:data} gives the statistics. Gate (a) removes the most candidates: the generator often
+picks a slide title or term the lecturer also says. Gate (b) removes few, which suggests that gate (a)
+already catches most spoken answers, and gate (c) removes 11\% as ambiguous or misread.
+
+\subsection{System v0}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 3mm,
+  box/.style={draw=black!55, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3pt, minimum height=8.5mm, fill=white},
+  data/.style={box, fill=black!6},
+  arr/.style={-{Stealth[length=2mm]}, black!65, thick}]
+% row 1: dataset construction
+\node[data] (v) {Lecture\\video};
+\node[box, right=of v] (f) {Frames 0.5 fps\\pHash runs $\rightarrow$\\screens (last frame)};
+\node[box, right=of f] (o) {Screen text\\(Qwen3-VL)};
+\node[box, below=3mm of f] (w) {Transcript\\(Whisper)};
+\node[box, right=of o] (u) {Unspoken text\\on screen $\setminus$\\transcript};
+\node[box, right=of u] (g) {Question\\generation\\+ trick questions};
+\node[box, right=of g] (gt) {Gates (a) lexical\\(b) transcript-only\\(c) image-only};
+\node[data, right=of gt] (d) {414\\questions};
+\draw[arr] (v) -- (f); \draw[arr] (f) -- (o); \draw[arr] (o) -- (u); \draw[arr] (u) -- (g);
+\draw[arr] (g) -- (gt); \draw[arr] (gt) -- (d);
+\draw[arr] (v) |- (w); \draw[arr] (w) -| (u);
+% row 2: answering
+\node[data, below=19mm of v] (q) {Question};
+\node[box, right=of q] (idx) {Screen index\\text + image\\embeddings};
+\node[box, right=of idx] (r) {BM25 + BGE-M3\\+ CLIP\\$\rightarrow$ RRF};
+\node[box, right=of r] (k) {Top-5 screens\\image + text +\\nearby speech};
+\node[box, right=of k] (a) {Qwen2.5-VL-7B\\answer + cited\\screen};
+\node[box, right=of a, dashed] (ver) {Router,\\verification\\(second half)};
+\draw[arr] (q) -- (idx); \draw[arr] (idx) -- (r); \draw[arr] (r) -- (k); \draw[arr] (k) -- (a);
+\draw[arr, dashed] (a) -- (ver);
+\node[font=\scriptsize\itshape, black!60, above left=0mm and 0mm of v.north west, anchor=south west] {Dataset construction};
+\node[font=\scriptsize\itshape, black!60, above=0.5mm of q.north west, anchor=south west] {System v0};
+\end{tikzpicture}
+\caption{The implemented pipeline. Top: building transcript-blind questions from a video. Bottom: the
+training-free answering system. Dashed: planned for the second half.}
+\label{fig:pipeline}
+\end{figure*}
+
+Figure~\ref{fig:pipeline} shows the system.
+
+\paragraph{Screen index.} Each screen is stored with its time window, its text, the transcript spoken
+within five seconds of it, a BGE-M3 \citep{chen2024bgem3} embedding of its text and a CLIP ViT-L/14
+\citep{radford2021clip} embedding of its image. A 20-minute video reduces to 57 screens on average
+instead of 600 sampled frames, and the index is cached per video.
+
+\paragraph{Retrieval.} For a question we rank the screens of its video three ways: BM25
+\citep{robertson2009bm25} on screen text, which matches exact symbols and numbers; BGE-M3 cosine
+similarity on screen text; and CLIP similarity between question and screen image. The rankings are
+merged with reciprocal rank fusion \citep{cormack2009rrf} ($k{=}60$) and the top five screens are kept.
+
+\paragraph{Answering.} Qwen2.5-VL-7B-Instruct \citep{bai2025qwenvl} receives the five screen images
+(longest side 896 px), each with its text and nearby speech, labelled S1--S5, and must return JSON with
+a short answer and the label of the screen it used, or \textsc{not found}. Decoding is greedy.
+
+\paragraph{Baselines.} All systems use the same answer model and answer rules.
+\textbf{B1 transcript RAG} \citep{lewis2020rag} retrieves the five best transcript windows with BM25
+and BGE-M3, which is how deployed assistants work. \textbf{B3 OCR dump} gives the text of every screen
+in the video (truncated at 24k characters), with no images and no retrieval; it is our version of the
+mentor's OCR experiment. \textbf{Oracle} receives only the gold screen, which separates retrieval errors
+from reading errors.
+
+%=====================================================================
+\section{Intermediate Results}
+
+\subsection{Setup}
+
+We evaluate all 414 questions with every system (1{,}656 runs, about 1.2\,s each on one A100 80GB).
+An answer is correct if it matches the gold answer after normalisation; numbers must match within a
+relative tolerance of 0.1\%, and text answers need full recall of the gold content words or token F1
+of at least 0.8. \emph{Grounded accuracy} also requires the cited screen to be the gold screen or to
+overlap its time window with IoU above 0.5. \emph{Over-abstention} is the share of answerable questions
+refused, and the \emph{hallucination rate} is the share of unanswerable questions answered. We report
+95\% bootstrap confidence intervals (1{,}000 resamples) for accuracy. Retrieval is scored on the 308
+answerable questions by Recall@$k$ of the gold screen and mean reciprocal rank (MRR).
+
+\subsection{Main results}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{System} & \textbf{Acc} & \textbf{95\% CI} & \textbf{G-Acc} & \textbf{Abst.} & \textbf{Hall.}$\downarrow$ \\
+\midrule
+B1 transcript RAG & 0.6 & 0.0--1.6 & -- & 81.5 & 4.7 \\
+B3 OCR dump & 59.7 & 54.2--65.6 & 18.8 & 18.5 & 37.7 \\
+Ours v0 (RRF) & \textbf{66.2} & 61.0--71.8 & 24.7 & 5.5 & 40.6 \\
+\midrule
+Oracle screen & 88.6 & 84.7--91.9 & 83.8 & 1.0 & 34.0 \\
+\bottomrule
+\end{tabular}
+\caption{Results on 308 answerable and 106 unanswerable questions (\%). Acc: correct answer; G-Acc:
+correct and citing the gold screen; Abst.: refusals on answerable questions; Hall.: answers to
+unanswerable questions.}
+\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} gives the main results.
+
+\paragraph{The questions are transcript-blind.} B1 answers 2 of 308 answerable questions and refuses
+81.5\% of them. This is partly by construction, since gate (b) removed questions the transcript could
+answer, but it confirms on a different model and a different retrieval setup that the information is
+not in the speech. B1's low hallucination rate is a side effect of refusing almost everything.
+
+\paragraph{Seeing the screen helps.} Our system is 6.5 points above the OCR dump, although the dump
+sees the text of \emph{every} screen and ours sees only five. It also refuses answerable questions far
+less often (5.5\% vs.\ 18.5\%). The confidence intervals overlap slightly, so we treat the overall gap as
+suggestive; the per-type results below show where it comes from.
+
+\paragraph{Where images help.} Figure~\ref{fig:types} splits accuracy by answer type. On labels and
+formulas the OCR dump and our system are tied, because the screen text already contains them. On
+numbers our system is 21 points better (69.2 vs.\ 48.4): numbers in charts, diagrams and tables are
+often lost or misaligned in a linear text transcription, while the model can read them in place. The
+example in Figure~\ref{fig:example} is typical: the edge weights of a chalkboard graph are not text at
+all, so both text baselines answer \textsc{not found}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig/acc_by_type.pdf}
+\caption{Accuracy by answer type (code, $n{=}9$, omitted). Images help most on numbers.}
+\label{fig:types}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig/example_graph.jpg}\\[3pt]
+\footnotesize
+\begin{tabular}{@{}p{0.95\columnwidth}@{}}
+\textbf{Q:} What is the weight of the edge from node S to node A in the weighted graph? \textbf{Gold:} 3\\
+B1 transcript: \textsc{not found} \quad B3 OCR dump: \textsc{not found}\\
+Ours: \textbf{3} (cites the gold screen) \quad Oracle: \textbf{3}
+\end{tabular}
+\caption{A test question from an MIT 6.034 lecture (screen cropped to the board). The answer exists
+only in the drawing.}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Retrieval is the bottleneck.}
+Table~\ref{tab:breakdown} crosses retrieval success with answer correctness for our system. When the
+gold screen is among the five retrieved, the answer is correct 87.4\% of the time (153/175), which
+matches the oracle (88.6\%). When it is not, 38\% of answers are still correct (51/133), because
+another retrieved screen shows the same content, and 82 answers are wrong. Retrieval misses are
+therefore the largest error source (27\% of all answerable questions), and reading errors given the
+right screen are 7\%.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{Correct} & \textbf{Wrong} & \textbf{Total} \\
+\midrule
+Gold screen in top 5 & 153 & 22 & 175 \\
+Gold screen not in top 5 & 51 & 82 & 133 \\
+\midrule
+Total & 204 & 104 & 308 \\
+\bottomrule
+\end{tabular}
+\caption{Our system's answerable questions by retrieval outcome and correctness.}
+\label{tab:breakdown}
+\end{table}
+
+\input{retrieval_table}
+
+\paragraph{Which retriever works.} Table~\ref{tab:retrieval} compares the retrievers. BGE-M3 on screen
+text is the strongest (Recall@5 61.7, MRR 0.415). BM25 is ten points lower; it helps for exact strings
+but questions are paraphrased. CLIP is the weakest (44.5): a lecture video's screens look alike (same
+template, same board), so image similarity says little about which screen holds an answer. Fusion
+matches BGE-M3 at Recall@1 but is five points lower at Recall@5, because equal-weight RRF lets the weak
+CLIP ranking push relevant screens out of the top five. Measuring the effect of dense-only retrieval on answer accuracy is the first experiment of the second half. The broader lesson is to weight the
+retrievers or use CLIP only for visual questions such as charts and diagrams.
+
+\paragraph{Grounding is under-measured.} Grounded accuracy (24.7\%) is far below accuracy (66.2\%).
+Of the 204 correct answers, 128 cite a screen other than the gold one, and 71 of these cite a screen
+within two positions of it. Lectures build slides up step by step and revisit them, so the same content
+appears on several screens, and the dataset contains near-duplicate questions generated from adjacent
+screens of one build-up (55 of 414 are exact repeats within a video). Our grounding metric accepts only
+the gold screen or a strongly overlapping time window, so it counts these correct citations as failures.
+We will merge near-duplicate screens into groups (by text similarity) and score grounding at group
+level, and de-duplicate the questions.
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{0.33\textwidth}lllll@{}}
+\toprule
+\textbf{Question (type)} & \textbf{Gold} & \textbf{B1} & \textbf{B3} & \textbf{Ours v0} & \textbf{Oracle} \\
+\midrule
+What is the weight of the edge from node S to node A in the weighted graph? (number) & 3 & \textsc{not found} & \textsc{not found} & \textbf{3}\,\checkmark & 3 \\
+What is the xkcd comic number referenced in the slide? (number) & 1576 & \textsc{not found} & \textsc{not found} & \textbf{1576}\,\checkmark & 1576 \\
+What is the formula for the sigmoid activation function shown on the slide? (formula) & $\sigma(x)=\frac{1}{1+e^{-x}}$ & \textsc{not found} & $\frac{1}{1+e^{-x}}$ & $\sigma(x)=\frac{1}{1+e^{-x}}$\,\checkmark & $\sigma(x)=\frac{1}{1+e^{-x}}$ \\
+What is the version of the transformers package installed? (label) & 4.26.1 & \textsc{not found} & 4.26.1 & 4.26.1\,\checkmark$^{a}$ & 4.26.1 \\
+How many models are listed in the main section of the page? (number) & 105 & 3 & 105 & 5\,$\times^{b}$ & 105 \\
+What was the exact year when the GPT-3 model was first publicly released? (unanswerable) & -- & \textsc{not found} & 2020 & 2020\,$\times^{c}$ & 2020 \\
+\bottomrule
+\end{tabular}
+\caption{Sample outputs. $^{a}$Correct but cites the adjacent build-up screen, so it is not counted as
+grounded. $^{b}$Retrieval miss: the gold screen is not among the five retrieved. $^{c}$Answered from world
+knowledge; the screen does not show the year.}
+\label{tab:samples}
+\end{table*}
+
+\subsection{Error analysis}
+
+Table~\ref{tab:samples} shows sample outputs. We inspected the wrong and refused answers of our system
+and of the oracle and see five recurring cases.
+
+\textbf{Retrieval miss (82 questions).} The gold screen is not retrieved and no retrieved screen shows
+the answer. Typical are generic questions such as ``How many models are listed in the main section of the
+page?'' (gold 105); our system retrieves a different listing page and answers 5, while the OCR dump and
+the oracle, which see the right page, answer 105.
+
+\textbf{Build-up and duplicate screens.} A question about a version number shown in a notebook (``What
+is the version of the transformers package installed?'', gold 4.26.1) was generated from two adjacent
+screens; our system answers correctly from the earlier screen, which the metric marks as ungrounded.
+
+\textbf{Partial answers.} Answers sometimes drop the left-hand side of a formula. The OCR dump answers
+$1/(1+e^{-x})$ for $\sigma(x)=1/(1+e^{-x})$ and $2/(n_{in}+n_{out})$ for
+$\mathrm{Var}(W)=2/(n_{in}+n_{out})$, while our system and the oracle reproduce the full formula from
+the image. Our scorer accepts some such partial answers and not others, so formula scoring needs a
+more careful rule.
+
+\textbf{World knowledge instead of the screen.} For unanswerable questions such as ``What was the exact
+year when the GPT-3 model was first publicly released?'' all vision-language systems answer from memory
+(2020), which our rules count as a hallucination because the screen does not show it.
+
+\textbf{Noisy ``unanswerable'' labels.} Some trick questions can be derived from the screen: the total
+weight of a shortest path can be computed from the graph in Figure~\ref{fig:example}. The oracle
+``hallucinates'' on 34\% of unanswerable questions, so part of the hallucination rate is label noise.
+Human review of the unanswerable questions is therefore the first step of the second half, before we
+use them to tune the abstention threshold.
+
+\subsection{Relation to our research questions}
+
+\paragraph{Does looking at the frame help when the answer is on screen?} Yes. Transcript-only
+retrieval fails almost completely, and our system answers two thirds of the questions. Against the
+stronger text baseline (OCR text of all screens) the gain is concentrated where the visual layout
+carries the meaning: numbers in tables, charts and diagrams.
+
+\paragraph{What limits a training-free system?} Finding the right screen. Reading is close to the
+oracle once the screen is retrieved, so the second half puts retrieval (weighted fusion, screen groups,
+the hierarchical index) ahead of a stronger reader.
+
+\paragraph{Can the system tell when it should not answer?} Not yet. Without a verification step every
+vision-language system answers more than a third of the unanswerable questions, partly from world
+knowledge. This is the baseline the verification step must lower without raising over-abstention above
+its current 5.5\%.
+
+\paragraph{When should the system look at all?} Not answered yet. Our current questions are all about
+on-screen content by design; the router needs questions whose answer \emph{is} spoken as well, which
+we will build from the 99 candidates that gate (a) removed because their answers also appear in the transcript.
+
+%=====================================================================
+\section{Code, Data and Demo}
+
+All code is in our repository, \RepoURL. The README explains the environment, how to download the
+videos, and how to run the three stages: \texttt{build\_dataset.py} (screens, transcripts, screen text,
+questions and gates), \texttt{run\_eval.py} (index, retrieval, all systems, metrics and LaTeX tables)
+and \texttt{make\_review.py}/\texttt{finalize.py} (human review sheet and final release). Every stage
+caches its output per video, so a run can be stopped and resumed, and a \texttt{--mock} flag runs the
+whole pipeline without a GPU for testing. The repository includes the 414 questions, the screen images
+they refer to, all model predictions and the metrics behind every number in this report. We do not
+redistribute the videos; the repository lists their YouTube IDs.
+
+%=====================================================================
+\section{Team and Individual Contributions}
+
+Each member owns one part of the system, as assigned in the proposal: Ke Chen data and evaluation,
+Xiaolin Zhou the screen index, Brinda Udayakumar retrieval and dialogue, and Dhriti Girish answering and
+verification. Owners carry their part through the second half. The work completed since the proposal is
+listed below, in each member's own words.
+
+% Each member writes their own entry: what you actually completed since the proposal
+% (implementation, experiments, analysis, writing). Be specific.
+
+\textbf{Brinda Udayakumar} (retrieval and dialogue): set up the environment on the ASU Sol cluster;
+collected and trimmed the videos; ran and debugged the dataset pipeline (screen extraction, Whisper
+transcription, screen text, question generation and the automatic checks); implemented and ran the
+retrieval and the evaluation of all systems; carried out the retriever comparison and the error
+analysis; and drafted this report.
+
+\textbf{Ke Chen} (data and evaluation): \textcolor{red}{[in your own words]}
+
+\textbf{Xiaolin Zhou} (screen index): \textcolor{red}{[in your own words]}
+
+\textbf{Dhriti Girish} (answering and verification): \textcolor{red}{[in your own words]}
+
+\paragraph{Use of AI assistants.} Parts of the code and of this report were drafted with the help of an
+AI assistant (Claude). All experiments were run by the team, and all numbers come from our own runs.
+
+%=====================================================================
+\section{Challenges and Next Steps}
+
+\paragraph{Challenges so far.}
+(1) \emph{Data access}: SlideSpeech could no longer be downloaded, and Sol cannot reach its mirror, which
+forced the switch to our own videos. (2) \emph{Infrastructure}: Hugging Face downloads stalled with
+the default transfer backend and the CLIP API changed in Transformers 5; both cost time and are now
+fixed in the code. (3) \emph{Transcript timing}: chunked Whisper decoding produced coarse timestamps, so
+the 30-second transcript windows used by B1 and the ``nearby speech'' of each screen are less precise than
+intended. We will switch to Whisper's own long-form decoding. (4) \emph{Question quality}: near-duplicate
+questions from build-up slides and noisy unanswerable labels, discussed above.
+
+\paragraph{What works and what does not.} The reader is reliable when it sees the right screen; the
+retriever is not, and fusion with CLIP makes it worse. Abstention does not work yet: every
+vision-language system answers more than a third of the unanswerable questions.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.74\columnwidth}@{}}
+\toprule
+\textbf{Week of} & \textbf{Milestone} \\
+\midrule
+Nov 16 & Dense-only and weighted fusion runs; human review of all 414 questions (two annotators on 10\%, Cohen's $\kappa$); de-duplicate; group
+near-duplicate screens; fix Whisper timestamps. \\
+Nov 23 & Weighted and query-dependent fusion; verification step (re-read the cited screen, abstain below
+a threshold $\tau$ tuned on a held-out split); router (spoken vs.\ shown). \\
+Nov 30 & Hierarchical screen index (B4 = flat); dialogue state over the 10+ conversations; baselines B2
+and B5. \\
+Dec 7 & Ablations (OCR engine, $k$, image resolution), M3AV subset, error analysis, final report and
+demo video. \\
+\bottomrule
+\end{tabular}
+\caption{Timeline for the second half.}
+\label{tab:plan}
+\end{table}
+
+\paragraph{Plan.} Table~\ref{tab:plan} gives the timeline. The final deliverables are the reviewed
+benchmark with its datasheet, the full system with router and verification, results for all baselines
+and ablations on our set and an M3AV subset, the final report, and a short demo video showing a question,
+the retrieved screen and the cited answer next to the transcript-only answer. The main risk remains
+retrieval: if the right screen is not retrieved, a better reader or verifier cannot help, so the fusion
+and indexing work comes before the dialogue features.
+
+\bibliography{m2refs}
+\bibliographystyle{acl_natbib}
+
+\appendix
+
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{Screen text.} \textit{``Transcribe ALL text visible on this lecture slide exactly as written:
+titles, bullets, numbers, table cells, chart labels, axis labels, legends and code. Write formulas in
+LaTeX. One text element per line. Output only the text. If there is no slide text, output NONE.''}
+
+\paragraph{Question generation.} \textit{``You are building a test set for a video question-answering
+system. The system can see the lecture video and its spoken transcript. The following text appears on
+this slide but is NEVER spoken aloud in the lecture: [unspoken lines]. Write $k$ questions about this
+slide such that: the answer is short (a number, a word, a short phrase, or a formula) and clearly readable
+on the slide; the answer comes from the never-spoken text above; the question identifies the slide by its
+content, not by a timestamp, and does not contain the answer; anyone looking at the slide would give
+exactly this answer. Use different question types where possible \ldots\ Return ONLY JSON.''}
+
+\paragraph{Trick question.} \textit{``Write ONE question that a student could plausibly ask about this
+lecture slide. It must ask for a specific detail (a number, name, value or label) that is NOT shown
+anywhere on the slide, so the slide cannot answer it. It should sound natural and related to the slide's
+topic.''}
+
+\paragraph{Gate (b), transcript only.} \textit{``Here is the full transcript of a lecture: [transcript].
+Answer the question using ONLY the transcript. If the transcript does not contain the answer, reply
+exactly: NOT IN TRANSCRIPT. Reply with the short answer only.''}
+
+\paragraph{Gate (c), screen only.} \textit{``Answer the question using only this slide. Reply with the
+short answer only. If the slide does not show the answer, reply exactly: NOT ON SLIDE.''}
+
+\paragraph{Answering (all systems).} The context (screens, transcript windows or screen text) is followed
+by the question and: \textit{``Give a short answer only: a number, a word, a short phrase or a formula. If
+the information needed is not available, the answer must be exactly NOT FOUND. Return ONLY JSON:
+\{"answer": "...", "screen": "S\textless n\textgreater"\}.''}
+
+\section{Videos}
+\label{app:videos}
+
+\input{video_table}
+
+\section{Settings and Compute}
+
+Frame rate 0.5 fps; perceptual-hash distance 6 starts a new screen; minimum screen duration 4 s; 20
+screens per video and 2 questions per screen for generation; 14 of 25 videos kept. Retrieval $k{=}5$,
+RRF constant 60, images resized to a longest side of 896 px for answering and 224 px for CLIP. Models:
+Whisper large-v3, Qwen3-VL-8B-Instruct (screen text, generation, gates), Qwen2.5-VL-7B-Instruct
+(answering), BGE-M3, CLIP ViT-L/14, all open weights from Hugging Face. On one A100 80GB the dataset
+build took about 2 hours for 25 videos (transcription about 1.5 min per video, screen reading about
+1.3 s per screen) and the evaluation about 1.2 s per question and system.
+
+\end{document}

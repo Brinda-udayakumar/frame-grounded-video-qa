@@ -1,0 +1,12 @@
+torch>=2.3
+transformers>=5.0
+accelerate
+sentence-transformers
+rank_bm25
+numpy
+pillow
+imagehash
+num2words
+imageio-ffmpeg
+yt-dlp
+openpyxl

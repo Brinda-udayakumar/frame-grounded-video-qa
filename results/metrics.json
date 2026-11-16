@@ -1,0 +1,113 @@
+{
+ "ours": {
+  "n_answerable": 308,
+  "n_unanswerable": 106,
+  "accuracy": 66.2,
+  "accuracy_ci95": [
+   61.0,
+   71.8
+  ],
+  "grounded_accuracy": 24.7,
+  "over_abstention": 5.5,
+  "hallucination_rate": 40.6,
+  "accuracy_by_type": {
+   "code": 77.8,
+   "formula": 72.7,
+   "label": 62.6,
+   "number": 69.2,
+   "other": 100.0
+  }
+ },
+ "b1": {
+  "n_answerable": 308,
+  "n_unanswerable": 106,
+  "accuracy": 0.6,
+  "accuracy_ci95": [
+   0.0,
+   1.6
+  ],
+  "grounded_accuracy": null,
+  "over_abstention": 81.5,
+  "hallucination_rate": 4.7,
+  "accuracy_by_type": {
+   "code": 0.0,
+   "formula": 6.1,
+   "label": 0.0,
+   "number": 0.0,
+   "other": 0.0
+  }
+ },
+ "b3": {
+  "n_answerable": 308,
+  "n_unanswerable": 106,
+  "accuracy": 59.7,
+  "accuracy_ci95": [
+   54.2,
+   65.6
+  ],
+  "grounded_accuracy": 18.8,
+  "over_abstention": 18.5,
+  "hallucination_rate": 37.7,
+  "accuracy_by_type": {
+   "code": 66.7,
+   "formula": 72.7,
+   "label": 62.6,
+   "number": 48.4,
+   "other": 100.0
+  }
+ },
+ "oracle": {
+  "n_answerable": 308,
+  "n_unanswerable": 106,
+  "accuracy": 88.6,
+  "accuracy_ci95": [
+   84.7,
+   91.9
+  ],
+  "grounded_accuracy": 83.8,
+  "over_abstention": 1.0,
+  "hallucination_rate": 34.0,
+  "accuracy_by_type": {
+   "code": 77.8,
+   "formula": 90.9,
+   "label": 87.9,
+   "number": 90.1,
+   "other": 100.0
+  }
+ },
+ "_retrieval": {
+  "bm25": {
+   "R@1": 19.8,
+   "R@3": 41.2,
+   "R@5": 51.6,
+   "MRR": 0.325
+  },
+  "dense": {
+   "R@1": 26.3,
+   "R@3": 51.6,
+   "R@5": 61.7,
+   "MRR": 0.415
+  },
+  "clip": {
+   "R@1": 20.1,
+   "R@3": 34.7,
+   "R@5": 44.5,
+   "MRR": 0.306
+  },
+  "fused": {
+   "R@1": 26.3,
+   "R@3": 49.4,
+   "R@5": 56.8,
+   "MRR": 0.401
+  }
+ },
+ "_info": {
+  "questions_file": "/scratch/budayaku/vqa/dataset/candidates.jsonl",
+  "n_questions": 414,
+  "n_videos": 14,
+  "answer_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "k": 5,
+  "text_encoder": "BAAI/bge-m3",
+  "image_encoder": "openai/clip-vit-large-patch14"
+ }
+}

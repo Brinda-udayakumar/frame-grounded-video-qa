@@ -1,0 +1,137 @@
+[
+ {
+  "start": 0.0,
+  "end": 145.46,
+  "text": "This is CS231N, and I'm Professor Fei-Fei Li from the Computer Science Department. I will be co-teaching this quarter with Professor Ishan Adeli and my graduate student, Zeng. So you'll meet them, as well as our wonderful TA team that you will meet later. So I want to get started yeah so this is what excites me that AI has become such an interdisciplinary field that what you're going to learn in this class of course it's very technical it's about computer vision and deep learning but I really do hope that you take it to whichever discipline you work in and are passionate about and apply it. So we hear a lot about the field of AI. So how do we position computer vision and the scope of this class? If you consider AI as this big bubble, computer vision is very much an integral part of AI. Some of you have heard me saying that not only vision is part of intelligence, it's a cornerstone to intelligence. Unlocking the mystery of visual intelligence is unlocking the mystery of intelligence. But one of the most important tools, mathematical tools, to solving AI is machine learning, or some people call statistical machine learning. And this is exactly what we will be talking about. Within the field of machine learning, in the past 10 plus years, we have seen a major revolution called deep learning. And I'll explain a little bit of what deep learning is. Deep learning is a set of algorithmic techniques that is built around a family of algorithms called neural networks. And so if you ask me to pinpoint the scope of this class, we'll not be able to cover the entirety of computer vision, we'll not be able to cover the entirety of machine learning or deep learning, but we're going to cover the core intersection of these two fields. And of course, just like the entirety of AI, computer vision is becoming more and more an interdisciplinary field. A lot of the techniques we use,"
+ },
+ {
+  "start": 145.46,
+  "end": 147.62,
+  "text": "as well as the problems we work with,"
+ },
+ {
+  "start": 147.62,
+  "end": 152.3,
+  "text": "intersect with many different other fields like natural language processing,"
+ },
+ {
+  "start": 152.3,
+  "end": 155.18,
+  "text": "speech recognition, robotics,"
+ },
+ {
+  "start": 155.18,
+  "end": 160.52,
+  "text": "and AI as a whole is a field that intersects with mathematics,"
+ },
+ {
+  "start": 160.52,
+  "end": 164.12,
+  "text": "neuroscience, computer science, psychology, physics, biology,"
+ },
+ {
+  "start": 164.12,
+  "end": 166.88,
+  "text": "and many application areas from medicine to law,"
+ },
+ {
+  "start": 166.88,
+  "end": 169.88,
+  "text": "to education, and business, and so on."
+ },
+ {
+  "start": 169.88,
+  "end": 306.4,
+  "text": "We'll be right back. mathematics, neuroscience, computer science, psychology, physics, biology, and many application areas from medicine to law to education and business and so on. So what you will get for this lecture, our first lecture, is I'll give a very brief history of computer vision and deep learning, and then Professor Adele will go over the overview of this course and lay the groundwork of how this course is set up and what our expectations are. So, you know, the history of vision did not begin when you were born or humanity was born. The history of vision began 540 million years ago. You might ask what happened 540 million years ago? Why are we pinpointing a relatively specific date or year in evolution? Well it's because a lot of fossil studies have shown us there is a mystery period called Cambrian explosion. The The fossil studies showed about 10 million years in evolution during that time, which is a very short period of time for evolution. We see the explosion of animal species in the fossil study, which means before Cambrian Explosion, life on Earth was pretty chill. It was actually in the water. There's no land yet, no animals on the land yet, and animals just float around. So what caused this explosion in animal speciation? There were many theories from climate to chemical composition of the ocean water, but the most compelling, one of the most compelling theories was the onset of ice. The first animal, a trilobite, they gained photosensitive cells. So the eyes we were talking about were not sophisticated lenses and retinas and nerve cells. It was literally a very simple pinhole. that pinhole collected light once you collected light life is completely different without senses life is metabolism it's very passive it is just metabolism and you come and go senses, you become an integral part of an environment"
+ },
+ {
+  "start": 306.4,
+  "end": 314.26,
+  "text": "that you might want to change, you might want to actually survive in it. Some animals become your,"
+ },
+ {
+  "start": 314.32,
+  "end": 320.38,
+  "text": "or plants become your dinner, and you become someone else's dinner. So evolutionary forces"
+ },
+ {
+  "start": 320.38,
+  "end": 366.24,
+  "text": "drives intelligence to evolve because of the onset of senses, because of the onset of vision, A long time ago, there was a woman who was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a womanizer, and she was a woman senses, because of the onset of vision, along with haptics or tactile sensing. Those are the two most, the oldest senses for animals. So that entire course of 540 million years of evolution of vision is the evolution of intelligence. Vision as one of the primary senses of animals drove the development of nervous system, the development of intelligence. Almost all animals on earth today we know of have vision or use vision as one of the primary senses, humans are especially visual animals."
+ },
+ {
+  "start": 366.7,
+  "end": 381.46,
+  "text": "More than half of our cortical cells are involved in visual processing, and we have a very complex and convoluted visual system. So this is what excites me to enter the field of vision, And I hope it excites you."
+ },
+ {
+  "start": 382.38,
+  "end": 409.32,
+  "text": "So now let's just fast forward from a Cambrian explosion to actually human civilization. Humans does innovate. And not only we see, we want to build machines that see. So here's a drawing by a couple of drawings by, of course, Leonardo da Vinci, who was just forever curious about everything."
+ },
+ {
+  "start": 409.52,
+  "end": 586.82,
+  "text": "He studied camera obscura for how to make seeing machines. In fact, that even way before him in ancient Greece and in ancient China, we have seen documents about, you know, thinkers, philosophers thinking about how to make, how to project objects through pinholes and to create images of objects. And of course, in our modern life, cameras have truly exploded. But cameras are not enough for seeing, just like eyes are not enough for seeing. These are apparatus. We need to understand how visual intelligence happens. And that's really the crux of this course. So let's just talk about a little bit of the history that brought us to this intersection of deep learning and computer vision. So let me go back to the 1950s. The 1950s, a set of very critically important experiments happened in neuroscience, and that was the study of the visual pathways of mammals, especially the seminal work by Hubel and Wiesel. They used electrodes to put into live cats, anesthetized, and then they study the receptive field of neurons that are in the primary visual cortex. What they have learned to their surprise are two very important things. One is that neurons that are responsible for seeing in the primary visual cortex have their own individual receptive fields. Receptive fields means that for every neuron there is a part of space it actually sees. It's not all the space, it's not very big, it tends to be a very confined patch of the space, and within that space it sees specialized patterns, simple patterns when you're measuring from the early part of the visual pathway. And by and large, in the primary visual cortex, which is around here in the back of the head, not near your eyes, it's oriented edges or moving oriented edges. So every neuron, some neuron will be seeing the edge like this, some will be seeing an edge like this or this. And that's how vision computation in the brain begins. The second thing they learned is that visual pathway is hierarchical. As you move beyond the visual pathway,"
+ },
+ {
+  "start": 586.82,
+  "end": 606.48,
+  "text": "the neurons feed into other neurons. And these, the neurons in the higher layers or deeper layers of the visual hierarchy have more complex receptive fields. So if you begin with you might feed into a corner receptor."
+ },
+ {
+  "start": 606.48,
+  "end": 925.58,
+  "text": "You might feed into an object receptor. I'm overly simplifying, but that's the concept, is that neurons feed into each other, and then they create this big network of computation. Of course, most of you sitting here are already thinking the way I've been describing this will have a profound impact on the modeling, the neural network modeling of visual algorithms. Let's keep going. That's year 1959. It's very early studies of seeing. By the way, about 30 years later, maybe not quite, 20-something years later, Hugo Wiesel won the Nobel Prize in Medicine for studying this, uncovering the principles of visual processing. Another milestone in the early history of computer vision was the first PhD thesis of computer vision. Most people attribute Larry Roberts in 1963, writing the first PhD thesis, just studying shape. And this is a very, very character representation of the world. And the idea is that can we take a shape like this and understand that the services and the corners and features of this shape it's intuitive that humans do so an entire PhD thesis is developed is devoted to this and that's the beginning of computer vision and and around that time in 1966, an MIT professor created a summer project in MIT and asked to hire a few undergrads, very smart ones, to study vision. And the goal was pretty much solve computer vision or solve vision for one summer of course just like the rest of the history of ai we tend to be over optimistic of what we can do in a short period of time so vision did not get solved in in that summer fact, it has blossomed into an incredible computer science field. If you go to our annual conferences every year now, it has more than 10,000 people attending. But 1960s is where, you know, between Larry Roberts' PhD thesis as well as this kind of project. We, in our field, consider that the beginning of the field of computer vision. A seminal book was written in the 1970s by David Barr, who unfortunately died too early. He wanted to study vision systematically and start to consider how visual processing happens. Even though this is not explicitly stated, but there is a lot of inspiration from neuroscience and cognitive science. He was thinking about, if you take an input image, how do we visually process and understand the image? Maybe the first layer is more like edges, just like we saw, he calls it primal sketch. And then there is a two and a half D sketch, which separates different depths of the objects in the image. So the ball is the foreground object, and the the the grass here oh no not grass the floor ground here is the background so he does these two and a half d sketch and then finally he he believes david marr believes the the the grand holy grail victory of solving vision is to know the entire full 3d representation and that is actually a um the hardest thing of vision let me digress for 20 seconds because um if you think about vision right for all animals it's a ill-posed problem Since the early trilobites who collected light from underwater, light, the world through photons, is projected on something on the surface more or less 2D. At that time it was just, I don't know, some patch in the animal, but right now for us it's a retina. But the actual world is 3D. So recovering 3D information, the entire 3D world from 2D images is the fundamental problem nature had to solve and computer vision has to solve. And mathematically that's an ill ill-posed problem. So what did nature do? Anybody have a wild guess? Yes, the trick that nature did is develop multiple eyes, mostly two. Some animals have more than two."
+ },
+ {
+  "start": 927.94,
+  "end": 928.28,
+  "text": "And then you triangulate information."
+ },
+ {
+  "start": 929.62,
+  "end": 929.76,
+  "text": "But two eyes are not enough."
+ },
+ {
+  "start": 932.9,
+  "end": 933.24,
+  "text": "You actually have to understand correspondences and all that."
+ },
+ {
+  "start": 934.94,
+  "end": 935.08,
+  "text": "We'll touch on some of these topics,"
+ },
+ {
+  "start": 939.32,
+  "end": 941.74,
+  "text": "but there are other computer vision classes in Stanford offers that also specifically talk about 3D vision."
+ },
+ {
+  "start": 942.48,
+  "end": 1185.36,
+  "text": "But the point is, it's a very hard problem. And we have to solve it. Nature has solved it. Humans have solved it, but not to extreme precision. In fact, humans are not that precise. You know, I roughly know the 3D shapes, but I don't have, you know, geometric precision of all the shapes. So that's one thing to consider and appreciate how hard this problem is. Another thing that is very different for computer vision and language is actually something philosophically subtle. Language doesn't exist in nature. You cannot point to something and say there is language. Language is a purely generated thing. I don't even know what word to use, right? It comes through our brain, it's generated, it's 1D, it's sequential. So this actually has profound implication in the latest wave of Gen-AI algorithms. This is why these LLMs, which is outside of the scope of this class, is so powerful because we can model language that way. But vision is not generated. There is actually a physical world out there respecting the laws of physics and materials and all that. So vision has very different tasks. So I just want you to appreciate the difference between language and vision and actually frankly appreciate nature, how it solved this problem. Okay, let's keep going. 1970s, the early pioneers of computer vision without data, without really much of powerful computers, without the mathematical advances we have seen today, are already beginning to solve some of the harder problems of computer vision. For example, recognition of objects. Here in Stanford, one of the pioneering work is called Generalized Cylinders by Rodney Brooke and Tom Binford. And ironically, Rodney Brooks today is on campus, actually, over there giving a talk at the robotics conference. And he went on to become one of the greatest roboticists of our time and was founder of Roomba and many other robots. And then not very far from us in another part of Palo Alto, researchers have worked on these also compositional models of human body and objects. And then in the 1980s, digital photos start to appear, at least photos start to appear and people can digitize that a little bit. And then there are some great work in edge detection. You look at all this and probably feel a sense of disappointment, right? Like, I mean, it's kind of trivial to get some sketches and edges, and it's not really going anywhere if that's how computer vision works at that time. And in fact, you're not so wrong. That was around the time before many of you were born that we entered AI winter. The field entered AI winter because the enthusiasm and hence funding for AI research has really dwindled. A lot of things didn't deliver. Computer vision didn't deliver. Expert systems didn't deliver. Robotics didn't deliver. But under the hood of this winter, a lot of things, a lot of research start to grow from different fields like computer vision, NLP, robotics. So let's also look at another strand of research that had a profound implication in computer vision is that cognitive and neuroscience"
+ },
+ {
+  "start": 1185.36,
+  "end": 1187.34,
+  "text": "continue to blossom."
+ },
+ {
+  "start": 1187.34,
+  "end": 1192.4,
+  "text": "And what is really important, especially for the field of computer vision, is cognitive"
+ },
+ {
+  "start": 1192.4,
+  "end": 1197.72,
+  "text": "and neuroscience is starting to point to us the North Star problems we should work on."
+ },
+ {
+  "start": 1197.72,
+  "end": 1200.0,
+  "text": "For example, psychologists have told us."
+ }
+]

@@ -1,7 +1,7 @@
 # Frame-Grounded Question Answering over On-Screen Content in Lecture Videos
 
 CSE 576 (Topics in NLP, Fall 2026, Arizona State University), Project 8.
-Team: Brinda Udayakumar, Dhriti Girish, Ke Chen, Xiaolin Zhou. Mentor: Manan Roy Choudhury.
+Team: Brinda Udayakumar, Dhriti Girish, Ke Chen, Xiaolin Zhou. Mentor: Prof. Vivek Gupta.
 
 Video assistants answer from the transcript, so they fail when the answer is only **shown** on screen: a number
 in a table, a label in a diagram, a line of code. This repository contains a training-free pipeline that

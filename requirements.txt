@@ -10,3 +10,6 @@ num2words
 imageio-ffmpeg
 yt-dlp
 openpyxl
+pandas
+pyarrow
+huggingface_hub

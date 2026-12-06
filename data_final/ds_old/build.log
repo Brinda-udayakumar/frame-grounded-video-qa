@@ -1,0 +1,84 @@
+[11:18:24] Found 25 videos
+[11:18:24] Kaldi transcripts found for 0 recordings
+[11:18:24] 1ij3dweHu-0: 27 slides, 55 transcript segments
+[11:18:24] 2fq9wYslV0A: 78 slides, 27 transcript segments
+[11:18:24] 40Ql7hdaJfU: 21 slides, 66 transcript segments
+[11:18:24] 8478mtwiToM: 95 slides, 45 transcript segments
+[11:18:24] 8rXD5-xhemo: 43 slides, 35 transcript segments
+[11:18:24] Bl4Feh_Mjvo: 34 slides, 25 transcript segments
+[11:18:24] DATnpGoGhM8: 73 slides, 23 transcript segments
+[11:18:24] DzpHeXVSC5I: 61 slides, 13 transcript segments
+[11:18:24] II4giR4vOOo: 49 slides, 32 transcript segments
+[11:18:24] NDaQhV9UR2c: 28 slides, 63 transcript segments
+[11:18:24] PMaCgrH5lH4: 18 slides, 56 transcript segments
+[11:18:24] STjW3eH0Cik: 91 slides, 59 transcript segments
+[11:18:24] TjZBTDzGeGg: 81 slides, 80 transcript segments
+[11:18:24] YItZfWDobck: 21 slides, 120 transcript segments
+[11:18:24] aVJy4O5TOk8: 51 slides, 19 transcript segments
+[11:18:24] alfdI7S6wCY: 36 slides, 19 transcript segments
+[11:18:24] b80by3Xk_A8: 87 slides, 15 transcript segments
+[11:18:24] d02VkQ9MP44: 30 slides, 26 transcript segments
+[11:18:24] dyNGd06MWn4: 44 slides, 12 transcript segments
+[11:18:24] fyc0Jzr74y4: 69 slides, 85 transcript segments
+[11:18:24] jGwO_UgTS7I: 62 slides, 29 transcript segments
+[11:18:24] pqIcoskUuWs: 36 slides, 25 transcript segments
+[11:18:24] pwQ0l4hFCVI: 89 slides, 35 transcript segments
+[11:18:24] rmVRLeJRkl4: 17 slides, 6 transcript segments
+[11:18:24] zbHXQRUNlH0: 52 slides, 38 transcript segments
+[11:19:11] Loading Qwen/Qwen3-VL-8B-Instruct
+[11:19:52] Chosen videos: b80by3Xk_A8(4721), STjW3eH0Cik(1865), 8478mtwiToM(1746), alfdI7S6wCY(858), fyc0Jzr74y4(800), II4giR4vOOo(740), d02VkQ9MP44(685), pqIcoskUuWs(565), aVJy4O5TOk8(561), DzpHeXVSC5I(480), DATnpGoGhM8(478), 1ij3dweHu-0(471), 2fq9wYslV0A(467), rmVRLeJRkl4(462), dyNGd06MWn4(347), 8rXD5-xhemo(340), TjZBTDzGeGg(321), pwQ0l4hFCVI(305), zbHXQRUNlH0(301), 40Ql7hdaJfU(292), NDaQhV9UR2c(236), YItZfWDobck(168), PMaCgrH5lH4(156), Bl4Feh_Mjvo(151), jGwO_UgTS7I(6)
+[12:40:38] Found 25 videos
+[12:40:38] Kaldi transcripts found for 0 recordings
+[12:40:38] 1ij3dweHu-0: 27 slides, 55 transcript segments
+[12:40:39] 2fq9wYslV0A: 78 slides, 27 transcript segments
+[12:40:39] 40Ql7hdaJfU: 21 slides, 66 transcript segments
+[12:40:39] 8478mtwiToM: 95 slides, 45 transcript segments
+[12:40:39] 8rXD5-xhemo: 43 slides, 35 transcript segments
+[12:40:39] Bl4Feh_Mjvo: 34 slides, 25 transcript segments
+[12:40:39] DATnpGoGhM8: 73 slides, 23 transcript segments
+[12:40:40] DzpHeXVSC5I: 61 slides, 13 transcript segments
+[12:40:40] II4giR4vOOo: 49 slides, 32 transcript segments
+[12:40:40] NDaQhV9UR2c: 28 slides, 63 transcript segments
+[12:40:40] PMaCgrH5lH4: 18 slides, 56 transcript segments
+[12:40:40] STjW3eH0Cik: 91 slides, 59 transcript segments
+[12:40:40] TjZBTDzGeGg: 81 slides, 80 transcript segments
+[12:40:40] YItZfWDobck: 21 slides, 120 transcript segments
+[12:40:41] aVJy4O5TOk8: 51 slides, 19 transcript segments
+[12:40:41] alfdI7S6wCY: 36 slides, 19 transcript segments
+[12:40:41] b80by3Xk_A8: 87 slides, 15 transcript segments
+[12:40:41] d02VkQ9MP44: 30 slides, 26 transcript segments
+[12:40:42] dyNGd06MWn4: 44 slides, 12 transcript segments
+[12:40:42] fyc0Jzr74y4: 69 slides, 85 transcript segments
+[12:40:42] jGwO_UgTS7I: 62 slides, 29 transcript segments
+[12:40:42] pqIcoskUuWs: 36 slides, 25 transcript segments
+[12:40:42] pwQ0l4hFCVI: 89 slides, 35 transcript segments
+[12:40:42] rmVRLeJRkl4: 17 slides, 6 transcript segments
+[12:40:42] zbHXQRUNlH0: 52 slides, 38 transcript segments
+[12:40:56] Loading Qwen/Qwen3-VL-8B-Instruct
+[12:41:56] Chosen videos: b80by3Xk_A8(4721), STjW3eH0Cik(1865), 8478mtwiToM(1746), alfdI7S6wCY(858), fyc0Jzr74y4(800), II4giR4vOOo(740), d02VkQ9MP44(685), pqIcoskUuWs(565), aVJy4O5TOk8(561), DzpHeXVSC5I(480), DATnpGoGhM8(478), 1ij3dweHu-0(471), 2fq9wYslV0A(467), rmVRLeJRkl4(462), dyNGd06MWn4(347), 8rXD5-xhemo(340), TjZBTDzGeGg(321), pwQ0l4hFCVI(305), zbHXQRUNlH0(301), 40Ql7hdaJfU(292), NDaQhV9UR2c(236), YItZfWDobck(168), PMaCgrH5lH4(156), Bl4Feh_Mjvo(151), jGwO_UgTS7I(6)
+[12:45:45] Generated b80by3Xk_A8: 100 candidates, 61 passed automatic gates
+[12:47:47] Generated STjW3eH0Cik: 54 candidates, 28 passed automatic gates
+[12:50:14] Generated 8478mtwiToM: 74 candidates, 51 passed automatic gates
+[12:53:34] Generated alfdI7S6wCY: 97 candidates, 69 passed automatic gates
+[12:57:02] Generated fyc0Jzr74y4: 96 candidates, 53 passed automatic gates
+[13:00:24] Generated II4giR4vOOo: 100 candidates, 59 passed automatic gates
+[13:03:09] Generated d02VkQ9MP44: 87 candidates, 59 passed automatic gates
+[13:06:34] Generated pqIcoskUuWs: 100 candidates, 65 passed automatic gates
+[13:10:02] Generated aVJy4O5TOk8: 97 candidates, 61 passed automatic gates
+[13:11:36] Generated DzpHeXVSC5I: 56 candidates, 25 passed automatic gates
+[13:13:58] Generated DATnpGoGhM8: 71 candidates, 40 passed automatic gates
+[13:16:40] Generated 1ij3dweHu-0: 71 candidates, 47 passed automatic gates
+[13:19:00] Generated 2fq9wYslV0A: 74 candidates, 48 passed automatic gates
+[13:20:37] Generated rmVRLeJRkl4: 43 candidates, 27 passed automatic gates
+[13:24:29] Generated dyNGd06MWn4: 100 candidates, 67 passed automatic gates
+[13:26:18] Generated 8rXD5-xhemo: 55 candidates, 36 passed automatic gates
+[13:27:27] Generated TjZBTDzGeGg: 35 candidates, 10 passed automatic gates
+[13:30:47] Generated pwQ0l4hFCVI: 82 candidates, 37 passed automatic gates
+[13:33:11] Generated zbHXQRUNlH0: 71 candidates, 39 passed automatic gates
+[13:35:33] Generated 40Ql7hdaJfU: 70 candidates, 46 passed automatic gates
+[13:37:55] Generated NDaQhV9UR2c: 77 candidates, 59 passed automatic gates
+[13:39:23] Generated YItZfWDobck: 44 candidates, 22 passed automatic gates
+[13:41:25] Generated PMaCgrH5lH4: 43 candidates, 31 passed automatic gates
+[13:43:13] Generated Bl4Feh_Mjvo: 41 candidates, 22 passed automatic gates
+[13:43:24] Generated jGwO_UgTS7I: 3 candidates, 2 passed automatic gates
+[13:49:18] DONE {"videos_scanned": 25, "videos_chosen": 25, "answerable_generated": 1524, "answerable_passed": 911, "unanswerable_generated": 217, "unanswerable_passed": 153, "dropped_lexical": 389, "dropped_transcript_only": 40, "dropped_image_mismatch": 184, "conversations_generated": 40, "conversations_passed": 25, "model": "Qwen/Qwen3-VL-8B-Instruct"}

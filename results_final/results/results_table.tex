@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System} & \textbf{Acc} & \textbf{G-Acc} & \textbf{Abst.} & \textbf{Hall.} \\
+\midrule
+B1 transcript RAG & 0.6 & -- & 81.5 & 4.7 \\
+B3 OCR dump & 59.7 & 18.8 & 18.5 & 37.7 \\
+Ours v0 (top-5) & 66.2 & 24.7 & 5.5 & 40.6 \\
+Ours, dense only & 63.3 & 24.7 & 14.0 & 41.5 \\
+Oracle screen & 88.6 & 83.8 & 1.0 & 34.0 \\
+\bottomrule
+\end{tabular}
+\caption{Preliminary results on 308 answerable and 106 unanswerable questions (\%). Acc: answer correct; G-Acc: correct and citing the gold screen; Abst.: refusals on answerable questions; Hall.: answers given to unanswerable questions (lower is better).}
+\label{tab:prelim}
+\end{table}

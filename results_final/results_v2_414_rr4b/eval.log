@@ -1,0 +1,44 @@
+[13:39:34] 414 questions from candidates.jsonl (308 answerable, 106 unanswerable)
+[13:39:34] 1ij3dweHu-0: 27 screens, 9 transcript windows
+[13:39:35] 2fq9wYslV0A: 78 screens, 8 transcript windows
+[13:39:35] 8478mtwiToM: 95 screens, 9 transcript windows
+[13:39:35] DATnpGoGhM8: 73 screens, 7 transcript windows
+[13:39:35] DzpHeXVSC5I: 61 screens, 4 transcript windows
+[13:39:35] II4giR4vOOo: 49 screens, 8 transcript windows
+[13:39:36] STjW3eH0Cik: 91 screens, 13 transcript windows
+[13:39:36] aVJy4O5TOk8: 51 screens, 7 transcript windows
+[13:39:36] alfdI7S6wCY: 36 screens, 7 transcript windows
+[13:39:36] b80by3Xk_A8: 87 screens, 4 transcript windows
+[13:39:36] d02VkQ9MP44: 30 screens, 9 transcript windows
+[13:39:37] fyc0Jzr74y4: 69 screens, 12 transcript windows
+[13:39:37] pqIcoskUuWs: 36 screens, 5 transcript windows
+[13:39:37] rmVRLeJRkl4: 17 screens, 4 transcript windows
+[13:39:49] Loading Qwen/Qwen3-Embedding-0.6B and openai/clip-vit-large-patch14
+[13:43:29] Index ready
+[13:43:29] 414 system x question runs to do (0 cached)
+[13:43:29] Loading Qwen/Qwen2.5-VL-7B-Instruct
+[13:44:32] Loading re-ranker Qwen/Qwen3-Reranker-4B
+[13:48:45]   20/414 done, 12.7s each, ~83 min left
+[13:50:23]   40/414 done, 8.8s each, ~55 min left
+[13:51:36]   60/414 done, 7.1s each, ~42 min left
+[13:52:27]   80/414 done, 5.9s each, ~33 min left
+[13:53:41]   100/414 done, 5.5s each, ~29 min left
+[13:54:40]   120/414 done, 5.1s each, ~25 min left
+[13:55:51]   140/414 done, 4.9s each, ~22 min left
+[13:57:05]   160/414 done, 4.7s each, ~20 min left
+[13:58:23]   180/414 done, 4.6s each, ~18 min left
+[13:59:36]   200/414 done, 4.5s each, ~16 min left
+[14:00:46]   220/414 done, 4.4s each, ~14 min left
+[14:01:49]   240/414 done, 4.3s each, ~13 min left
+[14:02:44]   260/414 done, 4.2s each, ~11 min left
+[14:03:37]   280/414 done, 4.1s each, ~9 min left
+[14:04:41]   300/414 done, 4.0s each, ~8 min left
+[14:05:48]   320/414 done, 4.0s each, ~6 min left
+[14:06:41]   340/414 done, 3.9s each, ~5 min left
+[14:07:44]   360/414 done, 3.9s each, ~3 min left
+[14:08:27]   380/414 done, 3.8s each, ~2 min left
+[14:09:38]   400/414 done, 3.8s each, ~1 min left
+[14:10:28]   414/414 done, 3.8s each, ~0 min left
+[14:10:31] RESULTS {"v2": {"accuracy": 75.0, "grounded_accuracy": 30.8, "over_abstention": 1.0, "hallucination_rate": 45.3}}
+[14:10:32] RETRIEVAL {"v2:bm25": {"R@1": 19.8, "R@3": 41.2, "R@5": 51.6, "R@10": 62.0, "R@20": 79.5, "MRR": 0.342}, "v2:dense": {"R@1": 26.6, "R@3": 51.9, "R@5": 61.7, "R@10": 71.1, "R@20": 80.2, "MRR": 0.422}, "v2:clip": {"R@1": 20.1, "R@3": 34.7, "R@5": 44.5, "R@10": 58.8, "R@20": 73.7, "MRR": 0.32}, "v2:fused": {"R@1": 27.6, "R@3": 50.3, "R@5": 58.8, "R@10": 72.1, "R@20": 84.7, "MRR": 0.424}, "v2:wfused": {"R@1": 28.2, "R@3": 51.3, "R@5": 58.8, "R@10": 71.8, "R@20": 86.4, "MRR": 0.432}, "v2:rerank": {"R@1": 33.4, "R@3": 64.3, "R@5": 77.3, "R@10": 85.7, "R@20": 89.6, "MRR": 0.518}}
+[14:10:32] DONE

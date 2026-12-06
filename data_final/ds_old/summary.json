@@ -1,0 +1,14 @@
+{
+ "videos_scanned": 25,
+ "videos_chosen": 25,
+ "answerable_generated": 1524,
+ "answerable_passed": 911,
+ "unanswerable_generated": 217,
+ "unanswerable_passed": 153,
+ "dropped_lexical": 389,
+ "dropped_transcript_only": 40,
+ "dropped_image_mismatch": 184,
+ "conversations_generated": 40,
+ "conversations_passed": 25,
+ "model": "Qwen/Qwen3-VL-8B-Instruct"
+}

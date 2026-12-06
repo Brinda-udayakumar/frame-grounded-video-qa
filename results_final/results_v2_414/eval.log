@@ -1,0 +1,102 @@
+[11:18:08] 414 questions from candidates.jsonl (308 answerable, 106 unanswerable)
+[11:18:08] 1ij3dweHu-0: 27 screens, 9 transcript windows
+[11:18:09] 2fq9wYslV0A: 78 screens, 8 transcript windows
+[11:18:09] 8478mtwiToM: 95 screens, 9 transcript windows
+[11:18:10] DATnpGoGhM8: 73 screens, 7 transcript windows
+[11:18:10] DzpHeXVSC5I: 61 screens, 4 transcript windows
+[11:18:10] II4giR4vOOo: 49 screens, 8 transcript windows
+[11:18:10] STjW3eH0Cik: 91 screens, 13 transcript windows
+[11:18:10] aVJy4O5TOk8: 51 screens, 7 transcript windows
+[11:18:11] alfdI7S6wCY: 36 screens, 7 transcript windows
+[11:18:11] b80by3Xk_A8: 87 screens, 4 transcript windows
+[11:18:11] d02VkQ9MP44: 30 screens, 9 transcript windows
+[11:18:11] fyc0Jzr74y4: 69 screens, 12 transcript windows
+[11:18:11] pqIcoskUuWs: 36 screens, 5 transcript windows
+[11:18:11] rmVRLeJRkl4: 17 screens, 4 transcript windows
+[11:19:18] Loading Qwen/Qwen3-Embedding-0.6B and openai/clip-vit-large-patch14
+[11:32:49] 414 questions from candidates.jsonl (308 answerable, 106 unanswerable)
+[11:32:49] 1ij3dweHu-0: 27 screens, 9 transcript windows
+[11:32:49] 2fq9wYslV0A: 78 screens, 8 transcript windows
+[11:32:49] 8478mtwiToM: 95 screens, 9 transcript windows
+[11:32:49] DATnpGoGhM8: 73 screens, 7 transcript windows
+[11:32:49] DzpHeXVSC5I: 61 screens, 4 transcript windows
+[11:32:49] II4giR4vOOo: 49 screens, 8 transcript windows
+[11:32:49] STjW3eH0Cik: 91 screens, 13 transcript windows
+[11:32:49] aVJy4O5TOk8: 51 screens, 7 transcript windows
+[11:32:49] alfdI7S6wCY: 36 screens, 7 transcript windows
+[11:32:49] b80by3Xk_A8: 87 screens, 4 transcript windows
+[11:32:49] d02VkQ9MP44: 30 screens, 9 transcript windows
+[11:32:49] fyc0Jzr74y4: 69 screens, 12 transcript windows
+[11:32:49] pqIcoskUuWs: 36 screens, 5 transcript windows
+[11:32:49] rmVRLeJRkl4: 17 screens, 4 transcript windows
+[11:33:01] Loading Qwen/Qwen3-Embedding-0.6B and openai/clip-vit-large-patch14
+[11:33:37] Index ready
+[11:33:37] 1242 system x question runs to do (2070 cached)
+[11:33:37] Loading Qwen/Qwen2.5-VL-7B-Instruct
+[11:34:18] Loading re-ranker Qwen/Qwen3-Reranker-0.6B
+[11:34:59]   20/1242 done, 2.1s each, ~42 min left
+[11:35:29]   40/1242 done, 1.8s each, ~36 min left
+[11:35:55]   60/1242 done, 1.6s each, ~32 min left
+[11:36:21]   80/1242 done, 1.5s each, ~30 min left
+[11:36:47]   100/1242 done, 1.5s each, ~28 min left
+[11:37:12]   120/1242 done, 1.5s each, ~27 min left
+[11:37:37]   140/1242 done, 1.4s each, ~26 min left
+[11:38:05]   160/1242 done, 1.4s each, ~26 min left
+[11:38:32]   180/1242 done, 1.4s each, ~25 min left
+[11:39:01]   200/1242 done, 1.4s each, ~25 min left
+[11:39:29]   220/1242 done, 1.4s each, ~24 min left
+[11:39:55]   240/1242 done, 1.4s each, ~23 min left
+[11:40:20]   260/1242 done, 1.4s each, ~23 min left
+[11:40:44]   280/1242 done, 1.4s each, ~22 min left
+[11:41:10]   300/1242 done, 1.4s each, ~22 min left
+[11:41:36]   320/1242 done, 1.4s each, ~21 min left
+[11:42:01]   340/1242 done, 1.4s each, ~21 min left
+[11:42:26]   360/1242 done, 1.4s each, ~20 min left
+[11:42:53]   380/1242 done, 1.4s each, ~19 min left
+[11:43:21]   400/1242 done, 1.4s each, ~19 min left
+[11:43:49]   420/1242 done, 1.4s each, ~19 min left
+[11:44:15]   440/1242 done, 1.4s each, ~18 min left
+[11:44:40]   460/1242 done, 1.4s each, ~18 min left
+[11:45:02]   480/1242 done, 1.3s each, ~17 min left
+[11:45:24]   500/1242 done, 1.3s each, ~16 min left
+[11:45:50]   520/1242 done, 1.3s each, ~16 min left
+[11:46:14]   540/1242 done, 1.3s each, ~16 min left
+[11:46:39]   560/1242 done, 1.3s each, ~15 min left
+[11:47:05]   580/1242 done, 1.3s each, ~15 min left
+[11:47:30]   600/1242 done, 1.3s each, ~14 min left
+[11:47:55]   620/1242 done, 1.3s each, ~14 min left
+[11:48:19]   640/1242 done, 1.3s each, ~13 min left
+[11:48:42]   660/1242 done, 1.3s each, ~13 min left
+[11:49:08]   680/1242 done, 1.3s each, ~12 min left
+[11:49:31]   700/1242 done, 1.3s each, ~12 min left
+[11:49:55]   720/1242 done, 1.3s each, ~11 min left
+[11:50:20]   740/1242 done, 1.3s each, ~11 min left
+[11:50:43]   760/1242 done, 1.3s each, ~10 min left
+[11:51:07]   780/1242 done, 1.3s each, ~10 min left
+[11:51:33]   800/1242 done, 1.3s each, ~10 min left
+[11:51:59]   820/1242 done, 1.3s each, ~9 min left
+[11:52:39]   840/1242 done, 1.3s each, ~9 min left
+[11:53:24]   860/1242 done, 1.3s each, ~8 min left
+[11:54:09]   880/1242 done, 1.4s each, ~8 min left
+[11:54:47]   900/1242 done, 1.4s each, ~8 min left
+[11:55:30]   920/1242 done, 1.4s each, ~7 min left
+[11:56:09]   940/1242 done, 1.4s each, ~7 min left
+[11:56:52]   960/1242 done, 1.4s each, ~7 min left
+[11:57:28]   980/1242 done, 1.4s each, ~6 min left
+[11:58:13]   1000/1242 done, 1.4s each, ~6 min left
+[11:58:58]   1020/1242 done, 1.5s each, ~5 min left
+[11:59:44]   1040/1242 done, 1.5s each, ~5 min left
+[12:00:20]   1060/1242 done, 1.5s each, ~4 min left
+[12:01:11]   1080/1242 done, 1.5s each, ~4 min left
+[12:01:56]   1100/1242 done, 1.5s each, ~4 min left
+[12:02:40]   1120/1242 done, 1.5s each, ~3 min left
+[12:03:18]   1140/1242 done, 1.5s each, ~3 min left
+[12:04:04]   1160/1242 done, 1.5s each, ~2 min left
+[12:04:47]   1180/1242 done, 1.6s each, ~2 min left
+[12:05:24]   1200/1242 done, 1.6s each, ~1 min left
+[12:06:10]   1220/1242 done, 1.6s each, ~1 min left
+[12:06:48]   1240/1242 done, 1.6s each, ~0 min left
+[12:06:52]   1242/1242 done, 1.6s each, ~0 min left
+[12:06:53] RESULTS {"v2": {"accuracy": 71.4, "grounded_accuracy": 30.5, "over_abstention": 2.6, "hallucination_rate": 44.3}, "v2_k5": {"accuracy": 70.1, "grounded_accuracy": 27.9, "over_abstention": 2.9, "hallucination_rate": 44.3}, "video": {"accuracy": 52.6, "grounded_accuracy": null, "over_abstention": 8.1, "hallucination_rate": 58.5}, "ours": {"accuracy": 66.2, "grounded_accuracy": 24.7, "over_abstention": 5.5, "hallucination_rate": 40.6}, "b1": {"accuracy": 0.6, "grounded_accuracy": null, "over_abstention": 81.5, "hallucination_rate": 4.7}, "b3": {"accuracy": 59.7, "grounded_accuracy": 18.8, "over_abstention": 18.5, "hallucination_rate": 37.7}, "oracle": {"accuracy": 88.6, "grounded_accuracy": 83.8, "over_abstention": 1.0, "hallucination_rate": 34.0}}
+[12:06:53] RETRIEVAL {"ours:bm25": {"R@1": 19.8, "R@3": 41.2, "R@5": 51.6, "R@10": 62.0, "R@20": 62.0, "MRR": 0.325}, "ours:dense": {"R@1": 26.3, "R@3": 51.6, "R@5": 61.7, "R@10": 73.1, "R@20": 73.1, "MRR": 0.415}, "ours:clip": {"R@1": 20.1, "R@3": 34.7, "R@5": 44.5, "R@10": 58.8, "R@20": 58.8, "MRR": 0.306}, "ours:fused": {"R@1": 26.3, "R@3": 49.4, "R@5": 56.8, "R@10": 71.4, "R@20": 71.4, "MRR": 0.401}, "v2:bm25": {"R@1": 19.8, "R@3": 41.2, "R@5": 51.6, "R@10": 62.0, "R@20": 79.5, "MRR": 0.337}, "v2:dense": {"R@1": 26.6, "R@3": 51.9, "R@5": 61.7, "R@10": 71.1, "R@20": 80.2, "MRR": 0.419}, "v2:clip": {"R@1": 20.1, "R@3": 34.7, "R@5": 44.5, "R@10": 58.8, "R@20": 73.7, "MRR": 0.316}, "v2:fused": {"R@1": 27.6, "R@3": 50.3, "R@5": 58.8, "R@10": 72.1, "R@20": 84.7, "MRR": 0.42}, "v2:wfused": {"R@1": 28.2, "R@3": 51.3, "R@5": 58.8, "R@10": 71.8, "R@20": 86.4, "MRR": 0.429}, "v2:rerank": {"R@1": 29.9, "R@3": 59.7, "R@5": 66.9, "R@10": 78.2, "R@20": 86.4, "MRR": 0.469}}
+[12:06:53] DONE

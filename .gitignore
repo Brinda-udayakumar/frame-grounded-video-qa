@@ -5,3 +5,9 @@ results/index/
 __pycache__/
 *.wav
 *.mp4
+data/videos*/
+data/shard*/
+data/slidevqa/
+results*/index/
+results*/vframes/
+*.pid

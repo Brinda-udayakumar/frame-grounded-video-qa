@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System} & \textbf{Acc} & \textbf{G-Acc} & \textbf{Abst.} & \textbf{Hall.} \\
+\midrule
+B1 transcript RAG & 1.2 & -- & 77.8 & 4.8 \\
+B3 OCR dump & 55.9 & 17.0 & 21.6 & 20.4 \\
+Video VLM (48 frames) & 47.0 & -- & 11.4 & 60.4 \\
+\bottomrule
+\end{tabular}
+\caption{Preliminary results on 2348 answerable and 442 unanswerable questions (\%). Acc: answer correct; G-Acc: correct and citing the gold screen; Abst.: refusals on answerable questions; Hall.: answers given to unanswerable questions (lower is better).}
+\label{tab:prelim}
+\end{table}

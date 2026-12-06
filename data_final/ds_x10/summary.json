@@ -1,0 +1,32 @@
+{
+ "videos": 98,
+ "questions_kept": 2790,
+ "answerable_kept": 2348,
+ "unanswerable_kept": 442,
+ "candidates_total": 5180,
+ "exact_duplicates_removed": 1128,
+ "conversations_kept": 44,
+ "by_type": {
+  "chart": 26,
+  "code": 133,
+  "date": 3,
+  "formula": 146,
+  "label": 1364,
+  "number": 510,
+  "other": 38,
+  "table": 128,
+  "unanswerable": 442
+ },
+ "shards": {
+  "ds_old": {
+   "state": "finished",
+   "videos": 25,
+   "candidates": 1741
+  },
+  "ds_new1": {
+   "state": "finished",
+   "videos": 73,
+   "candidates": 4567
+  }
+ }
+}

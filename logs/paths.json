@@ -1,0 +1,6 @@
+{
+ "DATA": "/scratch/budayaku/vqa/dataset",
+ "OLD_RES": "/scratch/budayaku/vqa/results",
+ "VIDS_OLD": "/scratch/budayaku/vqa/data/videos",
+ "VIDS_NEW": "/scratch/budayaku/vqa/data/videos_new"
+}

@@ -1,0 +1,358 @@
+image,video,slide_id,model_text,human_text
+d02VkQ9MP44_s012.jpg,d02VkQ9MP44,s012,"Sequences in the Wild
+6 . S I 9 I
+word: Introduc
+p Learning
+MIT Deep Learning
+IntroToDeepLearning.com
+1/5/26
+MIT Introduction to Deep Learning
+introtodeeplearning.com @MITDeepLearning
+Massachusetts
+Institute of
+Technology",Sequences in the Wild 6.S191 word: Introduction to Deep Learning MIT Deep Learning IntroToDeepLearning.com MIT Introduction to Deep Learning introtodeeplearning.com @MITDeepLearning 1/5/26
+fyc0Jzr74y4_s012.jpg,fyc0Jzr74y4,s012,Stanford,Stanford
+2fq9wYslV0A_s056.jpg,2fq9wYslV0A,s056,"1959
+Hubel & W
+Fei-Fei
+Stanford",1959 Hubel & W Fei-Fei Stanford
+TjZBTDzGeGg_s009.jpg,TjZBTDzGeGg,s009,"UNIT 13.17
+REPRESENTATIONAL RIGHT
+NO IS NOT RIGHT
+SAMPLE OF SCIENTIFIC
+KONSTANTINUS PERSIEP",
+rmVRLeJRkl4_s002.jpg,rmVRLeJRkl4,s002,"Lecture Plan
+Lecture 1: Introduction and Word Vectors
+1. The course (10 mins)
+2. Human language and word meaning (15 mins)
+3. Word2vec introduction (15 mins)
+4. Word2vec objective function gradients (25 mins)
+5. Optimization basics (5 mins)
+6. Looking at word vectors (10 mins or less)
+Key learning today: The (really surprising!) result that word meaning can be represented rather well by a large vector of real numbers
+2
+Stanford",Lecture Plan Lecture 1: Introduction and Word Vectors 1. The course (10 mins) 2. Human language and word meaning (15 mins) 3. Word2vec introduction (15 mins) 4. Word2vec objective function gradients (25 mins) 5. Optimization basics (5 mins) 6. Looking at word vectors (10 mins or less) Key learning today: The (really surprising!) result that word meaning can be represented rather well by a large vector of real numbers 2 Stanford
+pwQ0l4hFCVI_s039.jpg,pwQ0l4hFCVI,s039,"LLM
+Tokenization:
+{ ""a"", ""dig"" ""-dog"", ...
+runs)
+2568
+unhappiness
+globlastems
+Stanford",LLM Tokenization: runs 2568 unhappiness Stanford
+dyNGd06MWn4_s023.jpg,dyNGd06MWn4,s023,"Regularization -
+L(W) = \frac{1}{N} \sum_{i=1}^{N} L_i(f(x_i, W), y_i)
+Data loss: Model predictions
+should match training data
+Stanford
+Stanford CS231n","Regularization - L(W) = 1/N sum_{i=1}^{N} L_i(f(x_i, W), y_i) Data loss: Model predictions should match training data Stanford Stanford CS231n"
+aVJy4O5TOk8_s019.jpg,aVJy4O5TOk8,s019,"Other Normalization Layers
+Batch Norm
+Layer Norm
+Instance Norm
+Group Norm
+H, W
+C
+N
+H, W
+C
+N
+H, W
+C
+N
+H, W
+C
+N
+Wu and He, ""Group Normalization"", ECCV 2018
+Stanford
+Stanford CS231n","Other Normalization Layers Batch Norm Layer Norm Instance Norm Group Norm H, W C N H, W C N H, W C N H, W C N Wu and He, ""Group Normalization"", ECCV 2018 Stanford Stanford CS231n"
+pwQ0l4hFCVI_s020.jpg,pwQ0l4hFCVI,s020,"LLM
+Tokenization:
+LLMrification
+Stanford",LLM Tokenization: LLMification Stanford
+b80by3Xk_A8_s044.jpg,b80by3Xk_A8,s044,"Hugging Face Transformers Tutorial
+File Edit View Insert Runtime Tools Help All changes saved
++ Code + Text
+print(f'Ids: {inputs.ids}')
+print(f'Tokens: {inputs.tokens}')
+print(f'Special tokens mask: {inputs.special_tokens_mask}')
+print()
+print(f'char_to_word gives the wordpiece of a character in the input')
+char_idx = 8
+print(f'For example, the (char_idx + 1)th character of the string is {input_str[char_idx]}', f'and it's part of wordpiece {inputs.char_to_token(char_idx)}, {inputs.tokens[inputs.char_to_token(char_idx)]}')
+Hugging Face Transformers is great!
+------
+Number of tokens: 9
+Ids: [10, 20164, 10932, 10289, 25267, 1110, 1632, 106, 102]
+Tokens: ['[CLS]', 'Hu', '#gging', 'Face', 'Transformers', 'is', 'great', '!', '[SEP]']
+Special tokens mask: [1, 0, 0, 0, 0, 0, 0, 1]
+char_to_word gives the wordpiece of a character in the input
+For example, the 9th character of the string is 'F', and it's part of wordpiece 3, 'Face'
+# Other cool tricks
+# The tokenizer can return pytorch tensors
+model_inputs = tokenizer(""Hugging Face Transformers is great!"", return_tensors=""pt"")
+print(""PyTorch Tensors:"")
+print_encoding(model_inputs)
+# You can pass multiple strings into the tokenizer and pad them as you need
+model_inputs = tokenizer(""Hugging Face Transformers is great!"",
+""The quick brown fox jumps over the lazy dog."",
+""Stanford""
+Os completed at 3:43 PM","Hugging Face Transformers Tutorial File Edit View Insert Runtime Tools Help All changes saved Comment Share + Code + Text print(f""Ids: {inputs.ids}"") print(f""Tokens: {inputs.tokens}"") print(f""Special tokens mask: {inputs.special_tokens_mask}"") print() print(""char_to_word gives the wordpiece of a character in the input"") char_idx = 8 Hugging Face Transformers is great! Number of tokens: 9 Ids: [101, 20164, 10932, 10289, 25267, 1110, 1632, 106, 102] Tokens: ['[CLS]', 'Hu', '##gging', 'Face', 'Transformers', 'is', 'great', '!', '[SEP]'] Special tokens mask: [1, 0, 0, 0, 0, 0, 0, 0, 1] Other cool tricks: The tokenizer can return pytorch tensors model_inputs = tokenizer(""Hugging Face Transformers is great!"", return_tensors=""pt"") print(""PyTorch Tensors:"") print_encoding(model_inputs) Stanford"
+NDaQhV9UR2c_s024.jpg,NDaQhV9UR2c,s024,"Alternative: Incremental update
+• Alternative: adjust the function at one training point at a time
+– Keep adjustments small
+19",Alternative: Incremental update Alternative: adjust the function at one training point at a time Keep adjustments small 19
+pwQ0l4hFCVI_s077.jpg,pwQ0l4hFCVI,s077,"P_θ(x_t | x_1, ..., x_{t-1})
+x_t → e_{x_t} ∈ ℝ^d
+e_{x_0} ↑ x_0
+e_{x_1} ↑ x_1
+...
+e_{x_T} ↑ x_T
+[ ... e_1 ... ]
+[ ... e_2 ... ]
+[ ... : ... ]
+[ ... e_{l} ... ]
+∈ ℝ^d
+Stanford","P_theta(x_t | x_1, ..., x_{t-1}) x_t -> e_{x_t} in R^d e_{x0} e_{x1} e_{x2} e_{xT} x_0 x_1 ... x_T e_1 e_2 ... e_|V| in R^{M x d} Stanford"
+DATnpGoGhM8_s039.jpg,DATnpGoGhM8,s039,"Housing Price Prediction
+Given: a dataset that contains $n$ samples
+$(x^{(1)}, y^{(1)}), \dots (x^{(n)}, y^{(n)})$
+price
+square feet
+Stanford","Housing Price Prediction Given: a dataset that contains n samples (x(1), y(1)), ... (x(n), y(n)) price square feet 4.0 3.5 3.0 2.5 2.0 1.5 1.0 0.5 0.0 0 500 1000 1500 2000 2500 3000 Stanford"
+TjZBTDzGeGg_s076.jpg,TjZBTDzGeGg,s076,"MODELS THREATENED BY
+THINKING PERCEPTUAL ACTION
+SIMPLE OR TRIVIAL
+RUDIMENTAL PRINCIPLE
+WHAT IS IT
+DEFINITIONS
+ENABLES
+SOME ARE
+INHERENTLY
+GREAT AND TRUE
+G → T",
+DATnpGoGhM8_s040.jpg,DATnpGoGhM8,s040,"Housing Price Prediction
+Given: a dataset that contains n samples
+(x^(1), y^(1)), ... (x^(n), y^(n))
+Task: if a residence has x square feet, predict its price?
+4.0
+3.5
+3.0
+2.5
+2.0
+1.5
+1.0
+0.5
+0.0
+0   500  1000  1500  2000  2500  3000
+price
+square feet
+x = 800
+y = ?
+15th sample
+(x^(15), y^(15))
+Stanford","Housing Price Prediction Given: a dataset that contains n samples (x(1), y(1)), ... (x(n), y(n)) Task: if a residence has x square feet, predict its price? price square feet 4.0 3.5 3.0 2.5 2.0 1.5 1.0 0.5 0.0 0 500 1000 1500 2000 2500 3000 15th sample (x(15), y(15)) x = 800 y = ? Stanford"
+8rXD5-xhemo_s017.jpg,8rXD5-xhemo,s017,"What's different this year?
+Lectures (including guest lectures) covering new material: character models, transformers, safety/fairness, multitask learn.
+5x one-week assignments instead of 3x two-week assignments
+Assignments covering new material (NMT with attention, ConvNets, subword modeling)
+Using PyTorch rather than TensorFlow
+Assignments due before class (4:30pm) not at midnight!
+Gentler but earlier ramp-up
+First assignment is easy, but due one week from today!
+No midterm
+5",
+STjW3eH0Cik_s075.jpg,STjW3eH0Cik,s075,"MAX
+2018",
+zbHXQRUNlH0_s028.jpg,zbHXQRUNlH0,s028,"Self-Supervised Learning: DINO
+Similar in spirit to MoCo, but matches features using KL divergence
+instead of dot product, and uses Vision Transformers instead of ResNets
+loss: - p2 log p1
+p1
+softmax
+student gθs
+x1
+x
+x2
+p2
+sg
+softmax
+centering
+teacher gθt
+ema
+Teacher
+minibatch
+Centering + Sharpening
+EMA
+Student
+backprop
+θteacher ← τ · θteacher + (1 − τ) · θstudent
+Caron et al. 2021 Emerging Properties in Self-Supervised Vision Transformers
+Stanford CS231n",
+DATnpGoGhM8_s054.jpg,DATnpGoGhM8,s054,"Regression vs Classification
+regression: if $y \in \mathbb{R}$ is a continuous variable
+e.g., price prediction
+classification: the label is a discrete variable
+e.g., the task of predicting the types of residence
+(size, lot size) → house or townhouse?
+lot size (10³ sq.ft.)
+0.5 1.0 1.5 2.0 2.5 3.0
+house
+townhouse
+y = house or
+townhouse?
+Stanford",
+aVJy4O5TOk8_s033.jpg,aVJy4O5TOk8,s033,"Dropout: Test time
+def predict(X):
+    # ensembled forward pass
+    H1 = np.maximum(0, np.dot(W1, X) + b1) * p  # NOTE: scale the activations
+    H2 = np.maximum(0, np.dot(W2, H1) + b2) * p  # NOTE: scale the activations
+    out = np.dot(W3, H2) + b3
+At test time all neurons are active always
+=> We must scale the activations so that for each neuron:
+output at test time = expected output at training time
+Stanford
+Stanford CS231n",
+8rXD5-xhemo_s025.jpg,8rXD5-xhemo,s025,"High-Level Plan for Problem Sets
+• HW1 is hopefully an easy on ramp – an IPython Notebook
+7",
+8478mtwiToM_s049.jpg,8478mtwiToM,s049,"DEPTH
+FIRST
+S
+A B
+B C E
+D G
+BREADTH
+FIRST
+S
+A B
+D A C",
+alfdI7S6wCY_s023.jpg,alfdI7S6wCY,s023,"Labs and Prizes
+All due Thursday 1/09 at 1:59pm ET. Instructions: bit.ly/deeplearning-syllabus
+Music Generation
+Build a neural network that can learn the genre of Irish folk songs and use it to generate brand new songs!
+Prize:
+MIT Introduction to Deep Learning
+introto deeplearning.com  @MITDeepLearning
+1/6/25
+IntroToDeepLearning.com
+MIT Deep Learning
+NONE",
+pwQ0l4hFCVI_s010.jpg,pwQ0l4hFCVI,s010,"LLM
+Tokenization:",
+8rXD5-xhemo_s029.jpg,8rXD5-xhemo,s029,"High-Level Plan for Problem Sets
+• HW1 is hopefully an easy on ramp – an IPython Notebook
+• HW2 is pure Python (numpy) but expects you to do
+(multivariate) calculus so you really understand the basics
+• HW3 introduces PyTorch
+• HW4 and HW5 use PyTorch on a GPU (Microsoft Azure)
+• Libraries like PyTorch, Tensorflow (and Chainer, MXNet,
+CNTK, Keras, etc.) are becoming the standard tools of DL
+• For FP, you either
+• Do the default project, which is SQuAD question answering
+• Open-ended but an easier start; a good choice for most
+• Propose a custom final project, which we approve
+• You will receive feedback from a mentor (TA/prof/postdoc/PhD)
+• Can work in teams of 1–3; can use any language
+7",
+b80by3Xk_A8_s035.jpg,b80by3Xk_A8,s035,"Hugging Face Transformers Tutorial
+File Edit View Insert Runtime Tools Help All changes saved
++ Code + Text
+DistilBertTokenizerFast(name_or_path='distilbert-base-cased', vocab_size=28996, model_max_length=512, is_fast=True, padding_side='right',
+# This is how you call the tokenizer
+input_str = ""Hugging Face Transformers is great!""
+tokenized_inputs = tokenizer(input_str)
+print(""Vanilla Tokenization"")
+print_encoding(tokenized_inputs)
+print()
+# Two ways to access:
+print(tokenized_inputs.input_ids)
+print(tokenized_inputs[""input_ids""])
+Vanilla Tokenization
+{
+input_ids:
+[101, 20164, 10932, 10289, 25267, 1110, 1632, 106, 102]
+attention_mask:
+[1, 1, 1, 1, 1, 1, 1, 1, 1]
+}
+[101, 20164, 10932, 10289, 25267, 1110, 1632, 106, 102]
+[101, 20164, 10932, 10289, 25267, 1110, 1632, 106, 102]
+Stanford
+Os completed at 3:41 PM",
+fyc0Jzr74y4_s040.jpg,fyc0Jzr74y4,s040,"We have models with many parameters! Regularization!
+• A full loss function includes regularization over all parameters θ, e.g., L2 regularization:
+J(θ) = 1/N ∑_{i=1}^N -log( e^{y_i} / ∑_{c=1}^C e^{y_c} ) + λ ∑_{k} θ_k^2
+• Classic view: Regularization works to prevent overfitting when we have a lot of features
+(or later a very powerful/deep model, etc.)
+• Now: Regularization produces models that generalize well when we have a “big” model
+• We do not care that our models overfit on the training data, even though they are hugely overfit
+error
+Test error
+Training error
+overfitting
+model ""power""
+0
+60
+40
+20
+Zero-one loss (%)
+Test
+Train
+Stanford",
+aVJy4O5TOk8_s045.jpg,aVJy4O5TOk8,s045,"Components of CNNs
+Convolution Layers
+Pooling Layers
+Fully-Connected Layers
+224x224x64
+pool
+112x112x64
+224
+downsampling
+112
+Normalization Layers
+Dropout (sometimes)
+Goal: Introduce non-
+linearities to our model!
+Activation Functions
+-10
+10
+Stanford
+Stanford CS231n",
+II4giR4vOOo_s042.jpg,II4giR4vOOo,s042,"The Perceptron: Forward Propagation
+MIT Deep Learning
+x₁
+w₁
+x₂
+w₂
+xₘ
+wₘ
+Σ
+ŷ
+Inputs Weights Sum Non-Linearity Output
+Output
+Linear combination
+of inputs
+ŷ = g ( ∑ xᵢ wᵢ )
+i=1
+m
+Non-linear
+activation function
+Massachusetts
+Institute of
+Technology
+MIT Introduction to Deep Learning
+introto deeplearning.com @MITDeepLearning
+1/5/26
+IntroToDeepLearning.com",
+fyc0Jzr74y4_s059.jpg,fyc0Jzr74y4,s059,"Dropout (Srivastava, Hinton, Krizhevsky, Sutskever, & Salakhutdinov 2012/JMLR 2014)
+Why does it work?
+Prevents Feature Co-adaptation = Good Regularization! Use it everywhere!
+Let's talk through an example..
+• Training time: at each instance of evaluation (in online SGD-training), randomly set ~50% (p%) of the inputs to each neuron to 0 (less for the first layer)
+• Test time: halve the model weights (now twice as many)
+• No co-adaptation: A feature cannot only be useful in the presence of particular other features
+In a single layer: A kind of middle-ground between Naïve Bayes (all feature weights set independently) and logistic regression models (weights are set in the context of all others)
+• Can be thought of as a form of model bagging (i.e., like an ensemble model)
+• Nowadays usually thought of as strong, feature-dependent regularizer
+[Wager, Wang, & Liang 2013]
+Stanford",

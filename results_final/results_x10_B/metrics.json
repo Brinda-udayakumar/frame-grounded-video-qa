@@ -1,0 +1,107 @@
+{
+ "b1": {
+  "n_answerable": 2348,
+  "n_unanswerable": 442,
+  "accuracy": 1.2,
+  "accuracy_ci95": [
+   0.9,
+   1.7
+  ],
+  "grounded_accuracy": null,
+  "over_abstention": 77.8,
+  "hallucination_rate": 4.8,
+  "accuracy_by_type": {
+   "chart": 0.0,
+   "code": 2.3,
+   "date": 0.0,
+   "formula": 4.8,
+   "label": 1.0,
+   "number": 1.0,
+   "other": 0.0,
+   "table": 0.0
+  },
+  "avg_secs_per_question": 0.68,
+  "avg_images_per_question": 0.0
+ },
+ "b3": {
+  "n_answerable": 2348,
+  "n_unanswerable": 442,
+  "accuracy": 55.9,
+  "accuracy_ci95": [
+   53.7,
+   57.9
+  ],
+  "grounded_accuracy": 17.0,
+  "over_abstention": 21.6,
+  "hallucination_rate": 20.4,
+  "accuracy_by_type": {
+   "chart": 34.6,
+   "code": 48.1,
+   "date": 100.0,
+   "formula": 60.3,
+   "label": 57.1,
+   "number": 55.7,
+   "other": 34.2,
+   "table": 57.0
+  },
+  "avg_secs_per_question": 1.45,
+  "avg_images_per_question": 0.0
+ },
+ "video": {
+  "n_answerable": 404,
+  "n_unanswerable": 96,
+  "accuracy": 47.0,
+  "accuracy_ci95": [
+   42.3,
+   52.0
+  ],
+  "grounded_accuracy": null,
+  "over_abstention": 11.4,
+  "hallucination_rate": 60.4,
+  "accuracy_by_type": {
+   "chart": 33.3,
+   "code": 34.6,
+   "formula": 56.0,
+   "label": 50.8,
+   "number": 43.4,
+   "other": 57.1,
+   "table": 25.0
+  },
+  "avg_secs_per_question": 5.21,
+  "avg_images_per_question": 48.0
+ },
+ "_retrieval": {},
+ "_timing": {
+  "index_secs": {},
+  "avg_index_secs_per_video": null
+ },
+ "_video_subset": {
+  "b1": {
+   "n": 404,
+   "accuracy": 0.7
+  },
+  "b3": {
+   "n": 404,
+   "accuracy": 57.7
+  },
+  "video": {
+   "n": 404,
+   "accuracy": 47.0
+  }
+ },
+ "_info": {
+  "questions_file": "/scratch/budayaku/vqa/ds_x10/candidates.jsonl",
+  "n_questions": 2790,
+  "n_videos": 98,
+  "answer_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "k": 5,
+  "text_encoder": "Qwen/Qwen3-Embedding-0.6B",
+  "image_encoder": "openai/clip-vit-large-patch14",
+  "reranker": "Qwen/Qwen3-Reranker-0.6B",
+  "pool": 20,
+  "w_clip": 0.3,
+  "dyn_hi": 0.8,
+  "dyn_ratio": 0.5,
+  "video_frames": 48
+ }
+}

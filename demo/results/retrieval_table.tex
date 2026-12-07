@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Retriever} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5} & \textbf{MRR} \\
+\midrule
+v2 BM25 (text) & 50.0 & 50.0 & 50.0 & 0.500 \\
+v2 Dense (text) & 0.0 & 0.0 & 0.0 & 0.033 \\
+v2 CLIP (image) & 0.0 & 0.0 & 50.0 & 0.125 \\
+v2 RRF fusion & 0.0 & 0.0 & 50.0 & 0.100 \\
+v2 Weighted RRF & 0.0 & 0.0 & 50.0 & 0.100 \\
+v2 LLM re-rank & 0.0 & 0.0 & 50.0 & 0.100 \\
+\bottomrule
+\end{tabular}
+\caption{Screen retrieval on answerable questions: share of questions whose gold screen is in the top $k$ (\%), and mean reciprocal rank.}
+\label{tab:retrieval}
+\end{table}

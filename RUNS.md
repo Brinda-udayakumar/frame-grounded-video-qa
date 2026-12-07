@@ -38,3 +38,7 @@ Indexing time per video is under `_timing` in each `metrics.json`; seconds per q
 - NotebookLM (about 3%, 40 questions, 14 videos): run by hand in the NotebookLM web interface, one notebook per video. `evals/notebooklm/nlm_eval.csv`
 - OCR quality (word recall 90.3%, precision 88.1%): 15 screens transcribed by hand and compared with the Qwen3-VL screen text (scoring cell in `notebooks/status.ipynb`). `evals/ocr/`
 - SlideVQA (EM 64.4, F1 72.7; oracle EM 67.8, F1 77.1): `python benchmark/prepare_slidevqa.py && python benchmark/slidevqa_eval.py 0`. `evals/slidevqa/`, `logs/slidevqa.log`
+
+## 5. Demo shown in the video
+
+`python code_v2/run_eval_v2.py --data ds_x10 --questions demo/demo_questions.jsonl --results demo/results --video_dir VIDEOS --systems v2 b1 b3 oracle`. Outputs and log: `demo/results/`.

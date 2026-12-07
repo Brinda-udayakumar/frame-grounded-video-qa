@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System} & \textbf{Acc} & \textbf{G-Acc} & \textbf{Abst.} & \textbf{Hall.} \\
+\midrule
+B1 transcript RAG & 0.0 & -- & 50.0 & 0.0 \\
+B3 OCR dump & 0.0 & 0.0 & 0.0 & 0.0 \\
+Ours v2, re-rank, dynamic k & 50.0 & 50.0 & 0.0 & 100.0 \\
+Oracle screen & 100.0 & 100.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\caption{Preliminary results on 2 answerable and 1 unanswerable questions (\%). Acc: answer correct; G-Acc: correct and citing the gold screen; Abst.: refusals on answerable questions; Hall.: answers given to unanswerable questions (lower is better).}
+\label{tab:prelim}
+\end{table}

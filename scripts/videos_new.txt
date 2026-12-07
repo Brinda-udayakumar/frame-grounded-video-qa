@@ -1,0 +1,155 @@
+# New videos found by fetch_video_ids.py  (id  # query | minutes | title)
+tHL5STNJKag  # pytorch tutorial code walkthrough | 31 min | Build Your First Pytorch Model In Minutes! [Tutorial + Code]
+uq7sbUlIDR8  # pytorch tutorial code walkthrough | 32 min | PyTorch Crash Course:  Deep Learning in Python
+r1bquDz5GGA  # pytorch tutorial code walkthrough | 62 min | PyTorch in 1 Hour
+FHdlXe1bSe4  # pytorch tutorial code walkthrough | 23 min | The StatQuest Introduction to PyTorch
+OIenNRt2bjg  # pytorch tutorial code walkthrough | 49 min | PyTorch Crash Course - Getting Started with Deep Learning
+o5gPABcGZwc  # pytorch tutorial code walkthrough | 29 min | PyTorch Tutorial
+QEaBAZQCtwE  # hugging face transformers tutorial | 14 min | Getting Started With Hugging Face in 15 Minutes | Transformers, Pipeline, Tokenizer, Model
+jan07gloaRg  # hugging face transformers tutorial | 21 min | The Hugging Face Transformers Library | Example Code + Chatbot UI with Gradio
+gzmVgBC1C8o  # hugging face transformers tutorial | 53 min | The Complete Hugging Face Guide: Models, Transformers v5, LoRA and Deployment
+1h6lfzJ0wZw  # hugging face transformers tutorial | 22 min | HuggingFace + Langchain | Run 1,000s of FREE AI Models Locally
+DkzbCJtFvqM  # hugging face transformers tutorial | 24 min | Tutorial 1-Transformer And Bert Implementation With Huggingface
+bFB4zqkcatU  # hugging face transformers tutorial | 31 min | #1-Getting Started Building Generative AI Using HuggingFace Open Source Models And Langcha
+EXIgjIBu4EU  # python pandas tutorial | 30 min | Learn Pandas in 30 Minutes - Python Pandas Tutorial
+2uvysYbKdjM  # python pandas tutorial | 94 min | Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)
+dcqPhpY7tWk  # python pandas tutorial | 10 min | What is Pandas? Why and How to Use Pandas in Python
+VXtjG_GzO7Q  # python pandas tutorial | 60 min | Learn Pandas in 1 hour! 🐼
+_BA5kFO7w44  # python pandas tutorial | 73 min | Complete Python Pandas Data Science Tutorial
+vtgDGrUiUKk  # python pandas tutorial | 66 min | Pandas Full Course (2025) | Python Pandas Tutorial For Beginners | Python Pandas Course |I
+zI5ducyfyNc  # numpy tutorial for beginners | 40 min | Learn NumPy in 40 Minutes - Python NumPy Tutorial
+QUT1VHiLmmI  # numpy tutorial for beginners | 58 min | Python NumPy Tutorial for Beginners
+xECXZ3tyONo  # numpy tutorial for beginners | 13 min | Learn NUMPY in 5 minutes - BEST Python Library!
+VXU4LSAQDSc  # numpy tutorial for beginners | 60 min | Learn NumPy in 1 hour! 🔢
+1qz7qUM6yUI  # numpy tutorial for beginners | 105 min | NumPy Full Course (2025) | NumPy Python Tutorial For Beginners | Learn NumPy in 2 Hours |I
+8h46xOkWVtI  # numpy tutorial for beginners | 64 min | Learn NumPy in 1 Hour (Beginner Tutorial)
+SIEaLBXr0rk  # scikit-learn machine learning tutorial | 93 min | Scikit-Learn Full Crash Course - Python Machine Learning
+0B5eIE_1vpU  # scikit-learn machine learning tutorial | 129 min | Scikit-learn Crash Course - Machine Learning Library for Python
+-IvNzmrcyUM  # scikit-learn machine learning tutorial | 23 min | Simple Machine Learning Code Tutorial for Beginners with Sklearn Scikit-Learn
+SW0YGA9d8y8  # scikit-learn machine learning tutorial | 37 min | Python Machine Learning for Dummies: Scikit-Learn Tutorial for Beginners
+7z8-QWlbmoo  # scikit-learn machine learning tutorial | 13 min | What Is Scikit-Learn | Introduction To Scikit-Learn | Machine Learning Tutorial | Intellip
+RiEpSd4j0vE  # scikit-learn machine learning tutorial | 57 min | Scikit Learn Tutorial | Scikit-Learn Workflow | Data Preprocessing In Machine Learning | I
+kbKty5ZVKMY  # SQL tutorial for beginners | 17 min | Learn Basic SQL in 15 Minutes | Business Intelligence For Beginners | SQL Tutorial For Beg
+h0nxCDiD-zg  # SQL tutorial for beginners | 44 min | SQL Tutorial for Beginners
+xiUTqnI6xk8  # SQL tutorial for beginners | 24 min | you need to learn SQL RIGHT NOW!! (SQL Tutorial for Beginners)
+wmiDdBG-yP4  # SQL tutorial for beginners | 16 min | Learn SQL Basics in Just 15 Minutes!
+_vxobA36UN4  # SQL tutorial for beginners | 16 min | Learn 12 Basic SQL Concepts in 15 Minutes (project files included!)
+ULdVndYtdYs  # SQL tutorial for beginners | 45 min | SQL Crash Course for Beginners
+edS_zozVk6U  # machine learning lecture slides | 24 min | Deep Learning Lecture 01 - Machine Learning vs Deep Learning
+7R52wiUgxZI  # machine learning lecture slides | 85 min | DeepMind x UCL | Deep Learning Lectures | 1/12 | Intro to Machine Learning & AI
+5vD51EuBlUA  # machine learning lecture slides | 66 min | Lecture 2. Introduction to Machine Learning
+VGFpV3Qj4as  # machine learning lecture slides | 60 min | AI Basics for Beginners
+M92-9-XMprM  # machine learning lecture slides | 11 min | Artificial Intelligence Lecture Slides Autosaved
+kyQ0CRkYhy4  # deep learning lecture university | 57 min | 1: Introduction to Neural Networks and Deep Learning; Training Deep NNs
+6FkRvTtUc-o  # deep learning lecture university | 60 min | Lec 01. Introduction to Deep Learning
+_NLHFoVNlbg  # deep learning lecture university | 60 min | Stanford CS230 | Autumn 2025 | Lecture 1: Introduction to Deep Learning
+9vM4p9NN0Ts  # deep learning lecture university | 104 min | Stanford CS229 I Machine Learning I Building Large Language Models (LLMs)
+AuZoDsNmG_s  # deep learning lecture university | 105 min | Stanford CS230 | Autumn 2025 | Lecture 9: Career Advice in AI
+MfIjxPh6Pys  # deep learning lecture university | 80 min | Lecture 10 - Introduction to Neural Networks | Stanford CS229: Machine Learning (Autumn 20
+OQQ-W_63UgQ  # natural language processing lecture | 71 min | Lecture 1 | Natural Language Processing with Deep Learning
+zlUpTlaxAKI  # natural language processing lecture | 47 min | Introduction to NLP | NLP Lecture 1 | End to End NLP Course
+-33oXx0TwHI  # natural language processing lecture | 118 min | Natural Language Processing (NLP) Full Course | Learn NLP in Deep Learning Tutorial
+IiD3YZkkCmE  # natural language processing lecture | 75 min | 7. Natural Language Processing (NLP), Part 1
+duBLxHjaecQ  # natural language processing lecture | 77 min | 5: Deep Learning for Natural Language – The Basics
+RPPxKqdEzLk  # natural language processing lecture | 110 min | Natural language processing | NLP | complete unit 1 | Btech | NLP Subject unit 1
+eWuPyV_Si0A  # computer vision lecture slides | 37 min | [Introduction to Computer Vision] 7. Recap & Overview
+MejChtX9vdc  # computer vision lecture slides | 43 min | [Introduction to Computer Vision] 14. Applications of 3D Computer Vision and Graphics
+CLOAswsxudo  # computer vision lecture slides | 53 min | MIT 6.S094: Computer Vision
+WkOgtaDIpa4  # computer vision lecture slides | 70 min | [Introduction to Computer Vision] 3. 2D Features and Matching (2)
+rHYFqx87wvE  # computer vision lecture slides | 66 min | [Introduction to Computer Vision] 4. Camera Calibration
+-rdf51lhovQ  # computer vision lecture slides | 63 min | [Introduction to Computer Vision] 5. Epipolar Geometry
+LPrJPZzzOm4  # statistics lecture slides | 22 min | BIA 2610 Chapter 1 PPT Slides V4
+9tfoWIKrumw  # statistics lecture slides | 66 min | IEE 475: Lecture J1 (2019-11-05) - Estimating Absolute Performance I [slides and audio ove
+Jb_gJ_C2Qp4  # statistics lecture slides | 72 min | IEE 475: Lecture J3 (2019-11-12) - Estimating Absolute Performance III [slides with audio 
+xRsZR5plmUc  # statistics lecture slides | 70 min | IEE 475: Lecture I (2019-10-31) - Statistical Reflections [slides with audio overlay]
+3Tk62Fbgi24  # statistics lecture slides | 65 min | IEE 475: Lecture H (2019-10-29) - Output Verification and Validation [slides and audio ove
+ClxeleJpcfg  # statistics lecture slides | 10 min | Chapter 2 2 Lecture Slides
+J7DzL2_Na80  # linear algebra lecture | 39 min | 1. The Geometry of Linear Equations
+MieZJ0bxv7k  # linear algebra lecture | 51 min | Linear Algebra 1: Systems of linear equations - Oxford Mathematics 1st Year Student Lectur
+pQhVDRojC1U  # linear algebra lecture | 53 min | Linear Algebra II: Oxford Mathematics 1st Year Student Lecture - James Maynard
+5oZ84mlt7tM  # linear algebra lecture | 29 min | Give Me 30 min, I will make Linear Algebra Click Forever
+lUUte2o2Sn8  # linear algebra lecture | 65 min | Gil Strang's Final 18.06 Linear Algebra Lecture
+QVKj3LADCnA  # linear algebra lecture | 47 min | 2. Elimination with Matrices.
+53nZY5udKHQ  # probability lecture university | 51 min | Probability Lecture 1: Events, probabilities & elementary combinatorics -  1st Year Studen
+KbB0FjPg0mw  # probability lecture university | 46 min | Lecture 1: Probability and Counting | Statistics 110
+Dxog83YCpB4  # probability lecture university | 48 min | BMA2102: PROBABILITY & STATISTICS II LESSON 1
+LgLgexX7iTs  # probability lecture university | 50 min | Probability Top 10 Must Knows (ultimate study guide)
+ZyDktXm6v-s  # probability lecture university | 67 min | Lecture 02: Fundamentals of Probability
+eG_aRPy1KVE  # probability lecture university | 80 min | 20. Option Price and Probability Duality
+6Iu45VZGQDk  # database systems lecture | 11 min | Introduction to Database Management Systems
+xOCaT4KYvqs  # database systems lecture | 55 min | Database Management Systems Crash Course in 1 Hour!
+4Z9KEBexzcM  # database systems lecture | 38 min | Database Lesson #1 of 8 - Introduction to Databases
+T7AxM7Vqvaw  # database systems lecture | 22 min | Lec 1:  Introduction to DBMS | Database Management System
+H9ICBRHz7Lo  # database systems lecture | 20 min | What is DBMS? full Explanation | DBMS Introduction | #dbms
+i3h7k7e2L5c  # database systems lecture | 14 min | Introduction to Data Base Management Systems || DBMS || Advantages || Purposes ||  Data ||
+JhPzxePUF10  # operating systems lecture | 51 min | DIT 1301: OPERATING SYSTEMS
+WpdKyLXa9SU  # operating systems lecture | 139 min | Operating System for Placements [Telugu] | Full Course for Beginners | Vamsi Bhavani
+8XBtAjKwCm4  # operating systems lecture | 71 min | Operating System In One Shot by Anuj Bhaiya 🔥
+WJ-UaAaumNA  # operating systems lecture | 18 min | L-1.1: Introduction to Operating System and its Functions with English Subtitles
+RozoeWzT7IM  # operating systems lecture | 23 min | Introduction to Operating System and its Functions | Operating System | Lecture 1
+vBURTt97EkA  # operating systems lecture | 16 min | Introduction to Operating Systems
+N_gy_LoTQIg  # computer networks lecture | 61 min | CIT1307: NETWORKING ESSENTIALS LESSON 1
+EN0efud3M5U  # computer networks lecture | 75 min | Networking Lecture 01 - Introduction
+kNKHM_isojI  # computer networks lecture | 81 min | Lecture - Networking
+QOtA76ga_fY  # computer networks lecture | 81 min | 13. Network Protocols
+Hizdc4XVJ1E  # computer networks lecture | 10 min | What is Computer Network? full Explanation | PAN, LAN, MAN and WAN Network
+3b_TAYtzuho  # computer networks lecture | 19 min | OSI and TCP IP Models - Best Explanation
+O9v10jQkm5c  # data structures and algorithms lecture | 15 min | Data Structures Explained for Beginners - How I Wish I was Taught
+RpLnQnurpLY  # data structures and algorithms lecture | 74 min | Learn Data Structures and Algorithms Visually – Crash Course
+Z_c4byLrNBU  # data structures and algorithms lecture | 75 min | Data Structure and Algorithm Patterns for LeetCode Interviews – Tutorial
+oz9cEqFynHU  # data structures and algorithms lecture | 16 min | Data Structures and Algorithms in 15 Minutes
+BBpAmxU_NQo  # data structures and algorithms lecture | 78 min | Data Structures and Algorithms for Beginners
+0euvEdPwQnQ  # data structures and algorithms lecture | 122 min | CS50x 2024 - Lecture 5 - Data Structures
+VnpRp7ZglfA  # reinforcement learning lecture | 93 min | The FASTEST introduction to Reinforcement Learning on the internet
+2pWv7GOvuf0  # reinforcement learning lecture | 88 min | RL Course by David Silver - Lecture 1: Introduction to Reinforcement Learning
+EvHRQhMX7_w  # reinforcement learning lecture | 52 min | Stanford CS224R Deep Reinforcement Learning | Spring 2025 | Lecture 1: Class Intro
+to-lHJfK4pw  # reinforcement learning lecture | 62 min | MIT 6.S191 (2025): Reinforcement Learning
+WsvFL-LjA6U  # reinforcement learning lecture | 79 min | Stanford CS234 Reinforcement Learning I Introduction to Reinforcement Learning I 2024 I Le
+3Vaj0Oka_t4  # reinforcement learning lecture | 103 min | Stanford CME295 Transformers & LLMs | Autumn 2026 | Lecture 4 - Reinforcement Learning wit
+o0oDwNguGwc  # econometrics lecture slides | 45 min | Heteroskedasticity Part 1 - Introduction to Econometrics Lecture
+eejjbqfhpNg  # econometrics lecture slides | 34 min | Ec2723 Chapter1 LectureModule2
+cErtzyDpHrc  # econometrics lecture slides | 10 min | Lab 01 · The Economic Question Comes First | Econometrics with OpenEconometrics
+QbWGNsd7hAQ  # econometrics lecture slides | 63 min | EDF9850_Lecture5_Part1
+hYCaAmWHmDg  # econometrics lecture slides | 10 min | Lab 20 · From Research Question to Finished Report | Econometrics with OpenEconometrics
+We12iDwwYEE  # econometrics lecture slides | 37 min | Teaching Undergraduate Econometrics at Oxford
+Rpa_UAciIeU  # financial accounting lecture slides | 18 min | FA1 - Introduction to Financial Accounting
+XWwp8WDV--s  # financial accounting lecture slides | 41 min | Financial Accounting Exam Focus Points/Areas (SESSION 2)
+ZE844lpvbug  # financial accounting lecture slides | 13 min | Video 2 Manage Finances BSBESB407  Lecture Slides No  11 to 20 Updated 28 07 2025
+4ym5bHf8Pjk  # financial accounting lecture slides | 14 min | Introduction to Financial Accounting - Lesson 1 Module Overview and Learning Goals
+wn6UgKeAFjg  # financial accounting lecture slides | 12 min | PPT1 Chapter 1 ACC 200 PPT Slides
+GvXmEP1q7mY  # financial accounting lecture slides | 44 min | Introduction to Financial Accounting - Lesson 2 Accounting Basic and Types of Business.
+Jl0Qk63z2ZY  # excel formulas tutorial | 12 min | Excel Formulas and Functions Tutorial
+ZwiQ0W5lTEg  # excel formulas tutorial | 11 min | Excel Formulas and Functions - Tutorial for Beginners
+Y8xhrUa3KH4  # excel formulas tutorial | 52 min | Excel Formulas and Functions | Full Course
+MeBYShlqsak  # excel formulas tutorial | 13 min | Top 10 Essential Excel Formulas for Analysts in 2026
+ShBTJrdioLo  # excel formulas tutorial | 27 min | Top 10 Most Important Excel Formulas - Made Easy!
+fbYI5qFIwR8  # excel formulas tutorial | 11 min | Top 15 Most Useful Excel Functions for Beginners to Advanced 🚀💯
+Fk2O0gsUtEU  # biology lecture slides university | 37 min | BIOL 100-03 17161 SP2021 SYLLABUS LECTURE slides
+BkUxxIlamyE  # biology lecture slides university | 32 min | Introduction to Biology|Classification of living organisms|Taxonomy|Importance
+tZE_fQFK8EY  # biology lecture slides university | 13 min | Introduction to Biology: Crash Course Biology #1
+5FacTipcAfA  # biology lecture slides university | 44 min | BIOL 101-03 18112 SP21 SYLLABUS LECTURE SLIDES
+WFgvnXYbsE8  # biology lecture slides university | 13 min | How I STUDY for my Biology Classes | Biomedical Science Major
+rCqWopLNLiA  # biology lecture slides university | 67 min | Bio 240 - Lesson 4 -  Lecture 2 ppt - slides 31 51
+QALaOw14CW0  # chemistry lecture slides | 50 min | Macromolecules lecture SLIDES
+LsqKL3pBVMA  # chemistry lecture slides | 21 min | Thermochemistry Equations & Formulas - Lecture Review & Practice Problems
+njYNZ84YldY  # chemistry lecture slides | 16 min | Chemistry Ch 3 Slides 6-9
+WRr1tNNljBQ  # chemistry lecture slides | 32 min | Chem 200 Ch9.1 Lecture Slides
+t9pLQNZ_nzY  # chemistry lecture slides | 80 min | B300 Chapter 2 Lecture Slides Video: Chemistry of Life
+IvekF8nXOP0  # chemistry lecture slides | 109 min | CH 1 Lecture Slides
+0m2qla0TM-c  # city council meeting budget presentation | 69 min | City Council Meeting - FY2022 Budget Presentation
+7EDzs_lQ1Ws  # city council meeting budget presentation | 73 min | City Council Meeting and Budget Hearing - September 21, 2026
+FDZp58hfiik  # city council meeting budget presentation | 98 min | 2/16/21 - City Council Budget Meeting
+ghvEk_HYRpw  # city council meeting budget presentation | 59 min | City Council Mid-Year Budget Review Workshop Meeting 11/9/2026
+r-q_y0GaxZo  # city council meeting budget presentation | 31 min | Mayor's Budget Presentation to City Council 6-14-2021
+aOcy_gYjcrQ  # city council meeting budget presentation | 39 min | City Council Budget Workshop Meeting 6/8/2026 5:15PM
+scCddGPz2Gw  # school board meeting budget presentation | 24 min | Annual Budget Hearing and Board of Education Meeting 5/5/26
+5s26nFRqARo  # school board meeting budget presentation | 40 min | May 6, 2026 – School Board Business Meeting - Budget Presentation
+1sgnG5mAW8I  # school board meeting budget presentation | 77 min | 2026-12-03 Regular School Board Meeting
+Zmij0uEYEo4  # school board meeting budget presentation | 97 min | April 7th, 2026 - Board of Education Meeting - Superintendents Recommended Budget (Part 1)
+nUxyHqdL6DI  # school board meeting budget presentation | 57 min | MCS School Board Meeting Budget Work Session 09/08/2026
+8qpN9DnPOvg  # school board meeting budget presentation | 60 min | 10.28.26 GDRH Budget Hearing @6pm and School Board Meeting @ 6:30pm Recording 1540x918
+ymGc66f4ovA  # quarterly earnings call presentation slides | 59 min | Five Below (FIVE) Q3 FY2026 Earnings Call | English Slides & Captions
+1SNziMedy8Q  # quarterly earnings call presentation slides | 46 min | American Outdoor Brands (AOUT) Q2 FY2027 Earnings Call | English Slides & Captions
+XcXCrnKqHJY  # quarterly earnings call presentation slides | 67 min | Victoria's Secret & Co. (VSXY) Q3 FY2026 Earnings Call | English Slides & Captions
+PAhD1bdXbts  # quarterly earnings call presentation slides | 61 min | The Kroger Co. (KR) Q3 FY2026 Earnings Call | English Slides & Captions
+41_7tkZXEd8  # quarterly earnings call presentation slides | 57 min | VinFast Auto (VFS) Q3 FY2026 Earnings Call | English Slides & Captions

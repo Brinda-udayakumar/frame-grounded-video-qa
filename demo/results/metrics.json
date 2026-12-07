@@ -1,0 +1,152 @@
+{
+ "v2": {
+  "n_answerable": 2,
+  "n_unanswerable": 1,
+  "accuracy": 50.0,
+  "accuracy_ci95": [
+   0.0,
+   100.0
+  ],
+  "grounded_accuracy": 50.0,
+  "over_abstention": 0.0,
+  "hallucination_rate": 100.0,
+  "accuracy_by_type": {
+   "label": 0.0,
+   "table": 100.0
+  },
+  "avg_secs_per_question": 2.05,
+  "avg_images_per_question": 5.0,
+  "avg_k": 5.0,
+  "gold_screen_shown": 50.0,
+  "accuracy_when_gold_shown": 100.0
+ },
+ "b1": {
+  "n_answerable": 2,
+  "n_unanswerable": 1,
+  "accuracy": 0.0,
+  "accuracy_ci95": [
+   0.0,
+   0.0
+  ],
+  "grounded_accuracy": null,
+  "over_abstention": 50.0,
+  "hallucination_rate": 0.0,
+  "accuracy_by_type": {
+   "label": 0.0,
+   "table": 0.0
+  },
+  "avg_secs_per_question": 0.44,
+  "avg_images_per_question": 0.0
+ },
+ "b3": {
+  "n_answerable": 2,
+  "n_unanswerable": 1,
+  "accuracy": 0.0,
+  "accuracy_ci95": [
+   0.0,
+   0.0
+  ],
+  "grounded_accuracy": 0.0,
+  "over_abstention": 0.0,
+  "hallucination_rate": 0.0,
+  "accuracy_by_type": {
+   "label": 0.0,
+   "table": 0.0
+  },
+  "avg_secs_per_question": 0.9,
+  "avg_images_per_question": 0.0
+ },
+ "oracle": {
+  "n_answerable": 2,
+  "n_unanswerable": 1,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+   100.0,
+   100.0
+  ],
+  "grounded_accuracy": 100.0,
+  "over_abstention": 0.0,
+  "hallucination_rate": 0.0,
+  "accuracy_by_type": {
+   "label": 100.0,
+   "table": 100.0
+  },
+  "avg_secs_per_question": 0.56,
+  "avg_images_per_question": 1.0,
+  "gold_screen_shown": 100.0,
+  "accuracy_when_gold_shown": 100.0
+ },
+ "_retrieval": {
+  "v2:bm25": {
+   "R@1": 50.0,
+   "R@3": 50.0,
+   "R@5": 50.0,
+   "R@10": 50.0,
+   "R@20": 50.0,
+   "MRR": 0.5
+  },
+  "v2:dense": {
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 0.0,
+   "R@10": 0.0,
+   "R@20": 50.0,
+   "MRR": 0.033
+  },
+  "v2:clip": {
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 50.0,
+   "R@10": 50.0,
+   "R@20": 50.0,
+   "MRR": 0.125
+  },
+  "v2:fused": {
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 50.0,
+   "R@10": 50.0,
+   "R@20": 50.0,
+   "MRR": 0.1
+  },
+  "v2:wfused": {
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 50.0,
+   "R@10": 50.0,
+   "R@20": 50.0,
+   "MRR": 0.1
+  },
+  "v2:rerank": {
+   "R@1": 0.0,
+   "R@3": 0.0,
+   "R@5": 50.0,
+   "R@10": 50.0,
+   "R@20": 50.0,
+   "MRR": 0.1
+  }
+ },
+ "_timing": {
+  "index_secs": {
+   "DATnpGoGhM8": 19.8,
+   "STjW3eH0Cik": 9.5,
+   "b80by3Xk_A8": 7.7
+  },
+  "avg_index_secs_per_video": 12.3
+ },
+ "_info": {
+  "questions_file": "/scratch/budayaku/vqa/demo/demo_questions.jsonl",
+  "n_questions": 3,
+  "n_videos": 3,
+  "answer_model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "k": 5,
+  "text_encoder": "Qwen/Qwen3-Embedding-0.6B",
+  "image_encoder": "openai/clip-vit-large-patch14",
+  "reranker": "Qwen/Qwen3-Reranker-0.6B",
+  "pool": 20,
+  "w_clip": 0.3,
+  "dyn_hi": 0.8,
+  "dyn_ratio": 0.5,
+  "video_frames": 48
+ }
+}
